@@ -517,5 +517,72 @@
     }, true);
   })();
 
+  /* ---------- Live conditions: Windansea tide + surf + clock ----------
+     Tide: NOAA CO-OPS predictions, station 9410230 (La Jolla, Scripps Pier),
+     MLLW datum, 6-minute series — current height, rising/falling, next turn.
+     Surf: Open-Meteo marine model, current significant wave height at
+     Windansea (32.830, -117.281). Both are free, keyless and CORS-open. */
+  (function conditions() {
+    var root = document.querySelector('[data-conditions]');
+    if (!root) return;
+    var clockEl = root.querySelector('[data-clock]');
+    var tideEl = root.querySelector('[data-tide]');
+    var surfEl = root.querySelector('[data-surf]');
+    var TZ = 'America/Los_Angeles';
+
+    var clockFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    var shortFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+    function tick() { clockEl.textContent = clockFmt.format(new Date()) + ' PT'; }
+    tick(); setInterval(tick, 1000);
+
+    function ymd(d) {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+      return p.replace(/-/g, '');
+    }
+    // NOAA "lst_ldt" times are La Jolla wall-clock; compare them as wall-clock too.
+    function wallNow() {
+      var parts = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+        .formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
+      return Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+    }
+    function parseWall(t) { var m = t.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/); return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]); }
+    function wallLabel(ms) { var d = new Date(ms); var h = d.getUTCHours(), m = d.getUTCMinutes(); return ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM'); }
+
+    function loadTide() {
+      var url = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9410230&product=predictions' +
+        '&datum=MLLW&interval=6&units=english&time_zone=lst_ldt&format=json&application=otoroclub&begin_date=' +
+        ymd(new Date(Date.now() - 864e5)) + '&range=72';
+      return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        var s = (d.predictions || []).map(function (p) { return { t: parseWall(p.t), v: parseFloat(p.v) }; });
+        var now = wallNow(), i = 0;
+        while (i < s.length - 1 && s[i + 1].t <= now) i++;
+        if (!s[i + 1]) return;
+        var cur = s[i].v, rising = s[i + 1].v > cur, next = null;
+        for (var k = i + 1; k < s.length - 1; k++) {
+          if (rising ? s[k + 1].v < s[k].v : s[k + 1].v > s[k].v) { next = s[k]; break; }
+        }
+        var txt = 'Tide ' + cur.toFixed(1) + ' ft ' + (rising ? 'rising' : 'falling');
+        if (next) txt += ' \u00b7 ' + (rising ? 'High ' : 'Low ') + wallLabel(next.t);
+        tideEl.textContent = txt; tideEl.hidden = false;
+      });
+    }
+    function loadSurf() {
+      var url = 'https://marine-api.open-meteo.com/v1/marine?latitude=32.830&longitude=-117.281' +
+        '&current=wave_height,wave_period&timezone=America%2FLos_Angeles';
+      return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        var c = d.current || {};
+        if (typeof c.wave_height !== 'number') return;
+        var ft = c.wave_height * 3.28084, lo = Math.max(0, Math.floor(ft)), hi = Math.max(1, Math.ceil(ft));
+        if (hi === lo) hi = lo + 1;
+        var txt = 'Surf ' + lo + '\u2013' + hi + ' ft';
+        if (c.wave_period) txt += ' @ ' + Math.round(c.wave_period) + 's';
+        surfEl.textContent = txt; surfEl.hidden = false;
+      });
+    }
+    function refresh() { loadTide().catch(function () {}); loadSurf().catch(function () {}); }
+    refresh(); setInterval(refresh, 10 * 60 * 1000);
+  })();
+
   /* The site has no forms — inquiries go by email (mailto). Nothing to wire. */
 })();

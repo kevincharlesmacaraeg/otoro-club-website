@@ -2799,3 +2799,33 @@ em, i, cite { font-style: normal; }
 /* Instrument Serif draws a true "@" (the Hamilton faces did not) */
 .is-address { font-family: var(--serif) !important; letter-spacing: 0.01em !important; }
 .mnav-trigger { font-size: 0.86rem; }
+
+/* ---------- Live conditions strip (utility bar, centre) ---------- */
+.utilbar-live {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--tag);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 243, 239, 0.78);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.utilbar-live .ul-item + .ul-item::before {
+  content: "|";
+  margin: 0 10px;
+  color: rgba(243, 243, 239, 0.32);
+}
+.utilbar-live [hidden] { display: none; }
+@media (max-width: 900px) {
+  .utilbar-loc, .utilbar-contact { display: none; }
+}
+@media (max-width: 420px) {
+  .utilbar-live { font-size: 8.5px; letter-spacing: 0.12em; }
+  .utilbar-live .ul-item + .ul-item::before { margin: 0 6px; }
+}

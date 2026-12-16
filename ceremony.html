@@ -37,6 +37,15 @@
 <div class="utilbar">
   <div class="utilbar-inner">
     <span class="utilbar-loc">La Jolla, Calif.</span>
+    <!-- Live conditions at Windansea: NOAA tide predictions (station 9410230,
+         La Jolla / Scripps Pier) + Open-Meteo marine wave height. Filled by
+         script.js; stays a plain clock if either feed is down. -->
+    <p class="utilbar-live" data-conditions aria-live="off">
+      <span class="ul-item">Windansea</span>
+      <span class="ul-item" data-tide hidden></span>
+      <span class="ul-item" data-surf hidden></span>
+      <span class="ul-item" data-clock></span>
+    </p>
     <span class="utilbar-contact">
       <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
       <span class="utilbar-dot" aria-hidden="true">&middot;</span>
