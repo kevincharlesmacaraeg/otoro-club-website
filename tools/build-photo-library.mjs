@@ -21,7 +21,8 @@ const GROUPS = [
   { key: "tuna-test-kitchen", title: "Tuna Test Kitchen" },
   { key: "popup-bagels", title: "Popup Bagels" },
   { key: "addison-bday-party", title: "Addison's Birthday" },
-  { key: "dsc", title: "Selects" },
+  { key: "kiku-room", title: "Kiku Room" },
+  { key: "roam-homeware", title: "ROAM Homeware" },
   { key: "", title: "Portraits" }, // everything else
 ];
 
