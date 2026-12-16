@@ -1094,7 +1094,7 @@ h3 {
    Everything above is the single-page homepage system, kept intact.
    ===================================================================== */
 :root {
-  --util-h: 34px;
+  --util-h: 40px;
   --nav-h: 76px;
   --header-h: calc(var(--util-h) + var(--nav-h));
 }
@@ -2828,4 +2828,46 @@ em, i, cite { font-style: normal; }
 @media (max-width: 420px) {
   .utilbar-live { font-size: 8.5px; letter-spacing: 0.12em; }
   .utilbar-live .ul-item + .ul-item::before { margin: 0 6px; }
+}
+
+/* Top bar legibility pass (Dec 16): bigger, brighter, calmer tracking */
+.utilbar-live {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+}
+.utilbar-live .ul-item + .ul-item::before { margin: 0 14px; color: rgba(243, 243, 239, 0.45); }
+.utilbar-loc { font-family: var(--tag); font-size: 11px; letter-spacing: 0.14em; color: rgba(243, 243, 239, 0.82); }
+.utilbar-contact .is-address { font-size: 14px; letter-spacing: 0.02em; color: rgba(243, 243, 239, 0.85); }
+@media (max-width: 1100px) {
+  .utilbar-loc { display: none; }
+}
+@media (max-width: 900px) {
+  .utilbar-live [data-tide-next] { display: none; }
+}
+@media (max-width: 600px) {
+  .utilbar-live { font-size: 10.5px; letter-spacing: 0.06em; }
+  .utilbar-live .ul-item + .ul-item::before { margin: 0 7px; }
+  .utilbar-live .ul-place { display: none; }
+  .utilbar-live .ul-place + .ul-item::before { content: none; }
+}
+
+/* Layout: live strip owns the centre; contacts sit right only when there is room */
+.utilbar-inner {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.utilbar-loc { display: none; }
+.utilbar-live { grid-column: 2; flex: none; }
+.utilbar-contact { grid-column: 3; justify-self: end; }
+@media (max-width: 1360px) {
+  .utilbar-inner { grid-template-columns: 1fr; }
+  .utilbar-live { grid-column: 1; }
+  .utilbar-contact { display: none; }
+}
+@media (max-width: 600px) {
+  .utilbar-inner { padding-inline: 12px; }
+  .utilbar-live .ul-period { display: none; }
 }

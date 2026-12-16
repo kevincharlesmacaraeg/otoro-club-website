@@ -562,9 +562,10 @@
         for (var k = i + 1; k < s.length - 1; k++) {
           if (rising ? s[k + 1].v < s[k].v : s[k + 1].v > s[k].v) { next = s[k]; break; }
         }
-        var txt = 'Tide ' + cur.toFixed(1) + ' ft ' + (rising ? 'rising' : 'falling');
-        if (next) txt += ' \u00b7 ' + (rising ? 'High ' : 'Low ') + wallLabel(next.t);
-        tideEl.textContent = txt; tideEl.hidden = false;
+        tideEl.textContent = 'Tide ' + cur.toFixed(1) + ' ft ' + (rising ? 'rising' : 'falling');
+        tideEl.hidden = false;
+        var nextEl = root.querySelector('[data-tide-next]');
+        if (next && nextEl) { nextEl.textContent = (rising ? 'High ' : 'Low ') + wallLabel(next.t); nextEl.hidden = false; }
       });
     }
     function loadSurf() {
@@ -576,8 +577,14 @@
         var ft = c.wave_height * 3.28084, lo = Math.max(0, Math.floor(ft)), hi = Math.max(1, Math.ceil(ft));
         if (hi === lo) hi = lo + 1;
         var txt = 'Surf ' + lo + '\u2013' + hi + ' ft';
-        if (c.wave_period) txt += ' @ ' + Math.round(c.wave_period) + 's';
-        surfEl.textContent = txt; surfEl.hidden = false;
+        surfEl.textContent = txt;
+        if (c.wave_period) {   /* no "@" here: Hamilton draws it as [at] */
+          var per = document.createElement('span');
+          per.className = 'ul-period';
+          per.textContent = ', ' + Math.round(c.wave_period) + ' sec';
+          surfEl.appendChild(per);
+        }
+        surfEl.hidden = false;
       });
     }
     function refresh() { loadTide().catch(function () {}); loadSurf().catch(function () {}); }
