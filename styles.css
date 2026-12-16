@@ -2871,3 +2871,57 @@ em, i, cite { font-style: normal; }
   .utilbar-inner { padding-inline: 12px; }
   .utilbar-live .ul-period { display: none; }
 }
+
+/* =====================================================================
+   SUSHI GLOSSARY — bottom-anchored tab + slide-up sheet (Dec 2026)
+   Overrides the original right-edge rail tab + side flyout above.
+   ===================================================================== */
+.gl-tab,
+.gl-rail .gl-tab {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 64;                 /* under the cookie bar (65) until it is answered */
+  padding: 11px 26px 10px;
+  border: 1px solid var(--rule-gold);
+  border-bottom: 0;
+  transition: background 240ms var(--ease), color 240ms var(--ease), transform 300ms var(--ease), opacity 200ms var(--ease);
+}
+.gl-tab:hover { transform: translateX(-50%) translateY(-2px); }
+.gl-tab-text {
+  writing-mode: horizontal-tb;
+  font-family: var(--tag);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.gl-open .gl-tab { opacity: 0; transform: translateX(-50%) translateY(100%); }
+
+.gl-panel {
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: 0;
+  width: min(960px, 100%);
+  height: min(78dvh, 760px);
+  border-left: 1px solid var(--rule-gold);
+  border-right: 1px solid var(--rule-gold);
+  border-top: 1px solid var(--rule-gold);
+  transform: translate(-50%, 100%);
+}
+.gl-open .gl-panel { transform: translate(-50%, 0); }
+
+@media (max-width: 620px) {
+  .gl-tab { display: flex; padding: 9px 20px 8px; }
+  .gl-tab-text { font-size: 10px; }
+  .gl-panel {
+    width: 100%;
+    height: 88dvh;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-panel, .gl-tab { transition: none; }
+}

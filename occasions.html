@@ -462,9 +462,9 @@
 <!-- ===================== SUSHI GLOSSARY (flyout) =====================
      Mounted globally by build.mjs, so it exists on every route.
 
-     Trigger is a vertical rail tab on the right edge — the same
-     writing-mode/letterspacing language as .rail, and it deliberately
-     avoids the bottom edge where .cookiebar lives.
+     Trigger is a tab anchored to the bottom edge, centred (Dec 2026).
+     The panel slides up from the bottom. The cookie bar sits above the
+     tab (higher z-index) until it is answered.
 
      Content is hardcoded below as JSON (#glossaryData). script.js parses
      it once and renders the panel body; nothing is fetched. Definitions
@@ -473,7 +473,7 @@
      definition. -->
 
 <button type="button" class="gl-tab" id="glossaryTab" aria-expanded="false" aria-controls="glossaryPanel">
-  <span class="gl-tab-text">Glossary</span>
+  <span class="gl-tab-text">Sushi Glossary</span>
 </button>
 
 <div class="gl-backdrop" id="glossaryBackdrop" inert></div>
