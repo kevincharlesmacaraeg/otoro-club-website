@@ -3846,3 +3846,4 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-be-badge { align-self: center; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50% !important; border: 1px solid var(--ald-line); background: #fff; margin-bottom: 4px; transition: transform 700ms var(--silk); }
 .bld-be-badge span { font-family: var(--serif); font-size: 17px; color: #9E2A2B; }
 .bld-opt:hover .bld-be-badge { transform: rotate(-4deg) scale(1.04); }
+.bld-opts--2 > .bld-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }

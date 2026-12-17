@@ -20,7 +20,7 @@
     core: { name: "Core", chefs: 4, foh: 3 },
     speed: { name: "Speed", chefs: 6, foh: 4 },
   };
-  const YIELD = 0.45, ARRIVAL = 20, CUT = 40, DISPLAY = 30, FINALE = 10, CO_FOUNDERS = 2;
+  const YIELD = 0.45, ARRIVAL = 20, CUT = 40, DISPLAY = 30, ROLLS = 60, FINALE = 10, CO_FOUNDERS = 2;
 
   const $ = (id) => document.getElementById(id);
   const val = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value;
@@ -66,10 +66,10 @@
       (has("inari") ? " Inari tofu pockets go around while the cutting runs." : ""), CUT);
     if (go.includes("Gyotaku prints")) ros.push({ at: t, name: "Live gyotaku", text: "Right after the breakdown, Jacelyn Rene paints a print from the fish, live." });
     if (has("display")) step("Grand sashimi display", "The full display goes out. The photo moment.", DISPLAY);
-    const extras = [has("board") && "the caviar tasting board"].filter(Boolean);
+    const extras = [has("board") && "the caviar tasting board", has("rolls") && "additional sushi rolls"].filter(Boolean);
     step(fmt.short === "all you can eat" ? "All you can eat" : "Cocktail hour",
       (fmt.short === "all you can eat" ? "Sashimi and temaki until the room is full." : "Sashimi, nigiri and temaki, passed and stationed.") +
-      (extras.length ? " With " + extras.join(" and ") + "." : ""), service);
+      (extras.length ? " With " + extras.join(" and ") + "." : ""), service + (has("rolls") ? ROLLS : 0));
     if (fishKey === "bluefin") step("Grand finale", "Ōtoro, the fattiest part of the belly.", FINALE);
     ros.push({ at: t, name: "Departure", text: go.length ? go.join(" and ") + " go home with your guests." : "Guests head out." });
 
@@ -81,7 +81,7 @@
     $("bldRos").innerHTML = ros.map((r) =>
       `<li><span class="bld-ros-t">${clock(r.at)}</span><span class="bld-ros-n">${r.name}</span><span class="bld-ros-d">${r.text}</span></li>`).join("");
 
-    const addNames = { caviar: "Caviar service (bumps on arrival)", board: "Caviar tasting board", inari: "Inari tofu pockets", display: "Grand sashimi display" };
+    const addNames = { caviar: "Caviar service (bumps on arrival)", board: "Caviar tasting board", inari: "Inari tofu pockets", display: "Grand sashimi display", rolls: "Additional sushi rolls (+1 hour of service)" };
     const body = [
       "Date:", "Venue:", "Guests:", "",
       "My ceremony",
