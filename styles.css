@@ -3323,3 +3323,62 @@ html.drawer-open { overflow: hidden; }
    section padding is halved. */
 #caviar { border-bottom: 1px solid var(--ald-line); padding-bottom: calc(var(--section-pad, 96px) * 0.75); }
 #caviar + #gyotaku { padding-top: calc(var(--section-pad, 96px) * 0.75); }
+
+/* =====================================================================
+   COPY SCALE — matched to Aimé Leon Dore's article page (Dec 2026)
+   Measured on aimeleondore.com/blogs/news/fall-winter-26-sonny-new-york:
+     date    10px / 14px, +1.5px tracking (0.15em), uppercase
+     title   26px / 25px serif, one line ≈ 343px wide
+     body    12px / 17px, +0.6px tracking (0.05em), #181818, column max 300px
+     spacing date→title ~1px · title→body ~43px · p→p 12px · body→link ~42px
+   Our mapping: label/eyebrow/kicker = date, .display/.ald-title = title,
+   .lede + running paragraphs = body.
+   ===================================================================== */
+:root {
+  --copy-meta: 10px; --copy-meta-lh: 14px; --copy-meta-ls: 0.15em;
+  --copy-title: 26px; --copy-title-lh: 25px;
+  --copy-body: 12px; --copy-body-lh: 17px; --copy-body-ls: 0.05em;
+  --copy-measure: 300px;
+  --copy-ink: #181818;
+}
+
+/* Date / eyebrow line */
+.label, .eyebrow, .ald-kicker, .hfaq-group-title {
+  font-size: var(--copy-meta) !important;
+  line-height: var(--copy-meta-lh);
+  letter-spacing: var(--copy-meta-ls) !important;
+  text-transform: uppercase;
+}
+.label, .eyebrow, .ald-kicker { margin-bottom: 6px; }
+.label + .rule, .label + hr { display: none; }   /* ALD has no rule between date and title */
+
+/* Titles */
+h1.display, h2.display, .ald-title, .ald-split-title {
+  font-size: var(--copy-title) !important;
+  line-height: var(--copy-title-lh) !important;
+  margin-bottom: 43px;
+}
+.ald-title { max-width: none; }
+
+/* Body copy */
+.lede, .ald-body,
+main section p:not([class]),
+.hfaq-text p {
+  font-size: var(--copy-body) !important;
+  line-height: var(--copy-body-lh) !important;
+  letter-spacing: var(--copy-body-ls);
+  max-width: var(--copy-measure) !important;
+}
+main section p:not([class]) + p:not([class]), .lede + p:not([class]) { margin-top: 0; }
+main section p:not([class]), .lede, .ald-body { margin-bottom: 12px; }
+.centered.lede, .ald-body, .cta-band p:not([class]) { margin-left: auto; margin-right: auto; }
+
+/* Ink on light grounds (ALD body is #181818, not mid-gray) */
+.s--cream .lede, .s--cream p:not([class]), .ald-body, .hfaq-text p { color: var(--copy-ink); }
+.ald-kicker { color: var(--copy-ink); }
+/* Page header = ALD article header: centered date / title / 300px body */
+.page-hero .container { text-align: center; }
+.page-hero .lede { margin-left: auto !important; margin-right: auto !important; }
+.page-hero .display { margin-bottom: 43px; }
+.page-hero .display, .page-hero .eyebrow, .page-hero .label { margin-left: auto !important; margin-right: auto !important; }
+.hfaq-contact { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); max-width: var(--copy-measure); }
