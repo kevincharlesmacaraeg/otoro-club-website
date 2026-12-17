@@ -15,28 +15,108 @@
   ],
   "redirects": [
     {
-      "source": "/formats",
-      "destination": "/menu",
-      "permanent": true
-    },
-    {
-      "source": "/formats/intimate",
-      "destination": "/menu#smaller",
-      "permanent": true
-    },
-    {
-      "source": "/formats/social",
-      "destination": "/menu#stations",
-      "permanent": true
-    },
-    {
-      "source": "/formats/grand",
-      "destination": "/menu#ceremonies",
-      "permanent": true
-    },
-    {
       "source": "/formats/:path*",
-      "destination": "/menu",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/formats",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/ceremony",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/ceremony/:path*",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/menu",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/menu/:path*",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/occasions/private-events",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/occasions/weddings",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/inquire",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/inquire/:path*",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/journey",
+      "destination": "/catering",
+      "permanent": true
+    },
+    {
+      "source": "/occasions",
+      "destination": "/brand-partnerships",
+      "permanent": true
+    },
+    {
+      "source": "/occasions/corporate",
+      "destination": "/brand-partnerships",
+      "permanent": true
+    },
+    {
+      "source": "/occasions/partnerships",
+      "destination": "/brand-partnerships",
+      "permanent": true
+    },
+    {
+      "source": "/occasions/:path*",
+      "destination": "/brand-partnerships",
+      "permanent": true
+    },
+    {
+      "source": "/featured-artist",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/photo-library",
+      "destination": "/",
       "permanent": true
     }
   ]
