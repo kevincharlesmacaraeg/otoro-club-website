@@ -171,6 +171,18 @@
     </p>
   </section>
 
+  <!-- ===================== FILM (Dec 17 2026) =====================
+       25 s reel by Sam G. Beatty (@sam_g_beatty). Muted autoplay loop; 720p on phones,
+       1080p above. Source 4K master kept off the repo. -->
+  <section class="home-film" aria-label="Otoro Club, on film">
+    <video class="home-film-v" id="homeFilm" autoplay muted loop playsinline preload="metadata" poster="/assets/video/otoro-reel-poster.jpg">
+      <source src="/assets/video/otoro-reel-720.mp4" type="video/mp4" media="(max-width: 760px)" />
+      <source src="/assets/video/otoro-reel-1080.mp4" type="video/mp4" />
+    </video>
+    <button type="button" class="home-film-sound" id="homeFilmSound" aria-pressed="false"><span class="hfs-on">Sound on</span><span class="hfs-off">Sound off</span></button>
+    <p class="home-film-credit">Film by Sam G. Beatty</p>
+  </section>
+
   <!-- ===================== TILES ===================== -->
   <section class="ald-tiles" aria-label="What we do">
     <a class="ald-tile" href="/menu">

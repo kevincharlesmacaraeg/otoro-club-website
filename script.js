@@ -636,3 +636,18 @@
   setTimeout(open, 9000);
   window.addEventListener("scroll", onScroll, { passive: true });
 })();
+
+/* ===================== HOME FILM (Dec 17 2026) ===================== */
+(function () {
+  var v = document.getElementById("homeFilm"), b = document.getElementById("homeFilmSound");
+  if (!v) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.setAttribute("controls", ""); }
+  if (b) b.addEventListener("click", function () {
+    v.muted = !v.muted; if (!v.muted && v.paused) v.play();
+    b.setAttribute("aria-pressed", String(!v.muted));
+  });
+  /* Pause while off screen to save battery */
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { if (!v.hasAttribute("controls")) v.play().catch(function () {}); } else v.pause(); });
+  }, { threshold: 0.15 }).observe(v);
+})();
