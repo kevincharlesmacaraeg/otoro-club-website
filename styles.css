@@ -3836,3 +3836,9 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-ig:hover { background-size: 100% 1px; color: var(--copy-ink); }
 .bld-opt input:checked + .bld-card .bld-ig { color: rgba(243,243,239,.75); }
 .bld-opt input:checked + .bld-card .bld-ig:hover { color: var(--cream); }
+/* Builder: Bluefiná on the bluefin option */
+.bld-bf-logo { align-self: center; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50% !important; background: #fff; margin-bottom: 4px; transition: transform 700ms var(--silk); }
+.bld-bf-logo img { width: 56px; height: auto; display: block; }
+.bld-opt:hover .bld-bf-logo { transform: rotate(-4deg) scale(1.04); }
+.bld-otoro { font-family: var(--sans); font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: var(--copy-ink); padding-top: 10px; margin-top: auto; border-top: 1px solid var(--ald-line); transition: color 500ms var(--silk); }
+.bld-opt input:checked + .bld-card .bld-otoro { color: var(--cream); border-top-color: rgba(243,243,239,.2); }

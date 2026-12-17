@@ -10,7 +10,7 @@
   const form = document.getElementById("builder");
   if (!form) return;
 
-  const FISH = { bluefin: { name: "Bluefin", lb: [110, 130] }, bigeye: { name: "Bigeye", lb: [60, 80] } };
+  const FISH = { bluefin: { name: "Bluefiná bluefin", noun: "Bluefiná bluefin", lb: [110, 130] }, bigeye: { name: "Bigeye", noun: "bigeye", lb: [60, 80] } };
   const FORMAT = {
     appetizer: { name: "Cocktail hour appetizers", short: "cocktail hour", oz: 4, chefMin: 1.5 },
     main: { name: "All you can eat sashimi & temaki", short: "all you can eat", oz: 8, chefMin: 4 },
@@ -62,7 +62,7 @@
     let t = 0;
     const step = (name, text, mins) => { ros.push({ at: t, name, text }); t += mins; };
     step("Arrival", "Welcome drinks." + (has("caviar") ? " Caviar bumps as guests walk in." : ""), ARRIVAL);
-    step("The cutting", chef + " opens the whole " + fish.name.toLowerCase() + " in front of the room and names each cut." +
+    step("The cutting", chef + " opens the whole " + fish.noun + " in front of the room and names each cut." +
       (has("inari") ? " Inari tofu pockets go around while the cutting runs." : ""), CUT);
     if (go.includes("Gyotaku prints")) ros.push({ at: t, name: "Live gyotaku", text: "Right after the breakdown, Jacelyn Rene paints a print from the fish, live." });
     if (has("display")) step("Grand sashimi display", "The full display goes out. The photo moment.", DISPLAY);
