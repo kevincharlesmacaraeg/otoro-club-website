@@ -4192,3 +4192,23 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 
 /* Corporate hero: frame up so "The Perfect Catch" card shows (Dec 17 2026) */
 .page-hero-bg img.corp-hero-img { object-position: 50% 30%; }
+
+/* ===================== HOME TILES refined (Dec 17 2026) =====================
+   Contained width so the three photos fit on one screen, centred captions on
+   the site's type scale, slow photo zoom and a drawn CTA on hover. */
+.ald-tiles { max-width: 1240px; margin: 0 auto; gap: clamp(16px, 2vw, 28px); padding: 0 clamp(20px, 3vw, 40px); }
+.ald-tile { text-align: center; }
+.ald-tile-img { aspect-ratio: 4 / 5; margin-bottom: 22px; }
+.ald-tile-img img { transition: transform 1.4s var(--silk), opacity .5s ease; }
+.ald-tile:hover .ald-tile-img img { transform: scale(1.04); opacity: 1; }
+.ald-tile-name { font-family: "Hamilton Script", var(--serif); font-size: clamp(24px, 2.1vw, 30px); line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--navy); margin-bottom: 8px; }
+.ald-tile-note { font-size: var(--copy-body); line-height: 1.6; color: var(--copy-ink); max-width: 260px; margin: 0 auto; }
+.ald-tile-cta { display: inline-block; margin-top: 14px; font-size: var(--copy-meta); letter-spacing: .15em; text-transform: uppercase; color: var(--navy); padding-bottom: 3px; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .6s var(--silk); }
+.ald-tile:hover .ald-tile-cta { background-size: 100% 1px; }
+.ald-tile-cta span { display: inline-block; transition: transform .6s var(--silk); }
+.ald-tile:hover .ald-tile-cta span { transform: translateX(4px); }
+@media (max-width: 760px) {
+  .ald-tiles { grid-auto-columns: 78%; padding: 0 20px; gap: 14px; }
+  .ald-tile-name { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .ald-tile-img img, .ald-tile-cta span { transition: none; } .ald-tile:hover .ald-tile-img img { transform: none; } }
