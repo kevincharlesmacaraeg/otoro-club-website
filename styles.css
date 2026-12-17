@@ -3965,3 +3965,22 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
   .bld-bar-go { margin-left: auto; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
   body.bld-bar-on .gl-tab { opacity: 0; pointer-events: none; transition: opacity 400ms ease; }
 }
+
+/* ===================== CORPORATE PHOTO GALLERY (Dec 17 2026) ===================== */
+.cg { display: grid; gap: 12px; max-width: 1120px; margin: calc(var(--gap) * 1.6) auto 0; }
+.cg--2 { grid-template-columns: 1fr 1fr; max-width: 820px; }
+.cg--brand { grid-template-columns: repeat(4, 1fr); }
+.cg-wide { grid-column: 1 / -1; }
+.cg-item { margin: 0; overflow: hidden; }
+.cg-item img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform 1600ms var(--silk); }
+.cg-wide img { aspect-ratio: 21/9; object-position: center 40%; }
+.cg-item:hover img { transform: scale(1.03); }
+.cg-cap { margin: 16px auto 0 !important; text-align: center; font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase; opacity: .7; }
+@media (max-width: 760px) {
+  /* Phones: swipe the photos sideways (horizontal-gallery rule) */
+  .cg { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-right: calc(-1 * var(--pad, 20px)); padding-right: var(--pad, 20px); }
+  .cg::-webkit-scrollbar { display: none; }
+  .cg-item { flex: 0 0 78%; scroll-snap-align: start; }
+  .cg-wide { flex-basis: 92%; }
+  .cg-wide img { aspect-ratio: 4/5; }
+}
