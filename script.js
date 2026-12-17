@@ -117,7 +117,8 @@
       set(panel.hidden);
     });
     panel.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") set(false);
+      // Close on a link, on the X, or on the dimmed backdrop around the sidebar.
+      if (e.target.closest("a") || e.target.closest("[data-drawer-close]") || e.target === panel) set(false);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !panel.hidden) set(false);

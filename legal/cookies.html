@@ -56,118 +56,16 @@
   </div>
 </div>
 
-<!-- ===================== NAV ===================== -->
-<!-- Three mega-flyout triggers (Catering, Products, Brand Partnerships — Dec 2026) + a persistent INQUIRE (email). Opens on hover of a
-     trigger, closes on mouseleave of the whole wrapper (cursor can cross the
-     gap into the panel). Each trigger is a <button aria-expanded> for keyboard.
-     Every label + link is white-space:nowrap (CSS). Below ~1200px the row is
-     hidden and the burger drawer takes over. -->
-<header class="mnav" id="mnav" data-flyout>
+<!-- ===================== NAV (Aimé Leon Dore model, Dec 2026) =====================
+     Hamburger left, logo centered, Inquire right. Every menu item lives in the
+     left sidebar (#mnavDrawer): Catering, Products, Brand Partnerships as
+     +/− accordions. script.js drawer() opens/closes it; the dimmed backdrop,
+     the X and Escape all close it. -->
+<header class="mnav" id="mnav">
   <div class="mnav-bar">
-
-    <nav class="mnav-groups" aria-label="Primary">
-      <!-- Catering -->
-      <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-catering">Catering</button>
-        <div class="mnav-panel" id="fly-catering" role="region" aria-label="Catering" hidden>
-          <div class="fly-inner">
-            <div class="fly-rail">
-              <p class="fly-eyebrow">Catering</p>
-              <p class="fly-head">A whole fish, cut in the room.</p>
-            </div>
-            <div class="fly-tiers">
-              <a class="fly-tier" href="/menu#ceremonies">
-                <span class="fly-tier-name">Deluxe Bluefin Ceremony</span>
-                <span class="fly-tier-scale">130&ndash;200 guests</span>
-                <span class="fly-tier-line">A whole bluefin, and the full crew behind it.</span>
-              </a>
-              <a class="fly-tier" href="/menu#ceremonies">
-                <span class="fly-tier-name">Bluefin&aacute; Bluefin Ceremony</span>
-                <span class="fly-tier-scale">50&ndash;100 guests</span>
-                <span class="fly-tier-line">The balance of the fish, portioned for the host.</span>
-              </a>
-              <a class="fly-tier" href="/menu#ceremonies">
-                <span class="fly-tier-name">Bigeye Tuna Ceremony</span>
-                <span class="fly-tier-scale">50&ndash;70 guests</span>
-                <span class="fly-tier-line">The same sequence, on a smaller frame.</span>
-              </a>
-            </div>
-            <div class="fly-col fly-col--also">
-              <p class="fly-label">Also</p>
-              <a href="/menu">The full menu</a>
-              <a href="/menu#stations">Stations &amp; handroll bar</a>
-              <a href="/menu#smaller">Private chef &amp; displays</a>
-              <a href="/ceremony">How the ceremony works</a>
-              <a href="/ceremony/included">What is included</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Products -->
-      <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-products">Products</button>
-        <div class="mnav-panel" id="fly-products" role="region" aria-label="Products" hidden>
-          <div class="fly-inner">
-            <div class="fly-rail">
-              <p class="fly-eyebrow">Products</p>
-              <p class="fly-head">What stays after the fish.</p>
-            </div>
-            <div class="fly-links">
-              <div class="fly-col">
-                <p class="fly-label">Available</p>
-                <a href="/products#gyotaku">Gyotaku prints</a>
-                <a href="/products#artist">The artist, Jacelyn Rene</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Coming soon</p>
-                <a href="/products#caviar">Caviar</a>
-              </div>
-            </div>
-            <div class="fly-media">
-              <img src="/assets/photos/gyotaku-pompano.jpg" alt="An original pompano gyotaku by Jacelyn Rene, framed on a gallery wall." loading="lazy" />
-              <p class="fly-caption">pompano, printed by hand.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Brand Partnerships -->
-      <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-partners">Brand Partnerships</button>
-        <div class="mnav-panel" id="fly-partners" role="region" aria-label="Brand Partnerships" hidden>
-          <div class="fly-inner">
-            <div class="fly-rail">
-              <p class="fly-eyebrow">Brand Partnerships</p>
-              <p class="fly-head">The fish is the programming.</p>
-            </div>
-            <div class="fly-links fly-links--three">
-              <div class="fly-col">
-                <p class="fly-label">Brands</p>
-                <a href="/occasions/corporate#brand">Brand activations</a>
-                <a href="/occasions/corporate#client">Client dinners</a>
-                <a href="/occasions/corporate">Corporate evenings</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Venues</p>
-                <a href="/occasions/partnerships">Venues &amp; hotels</a>
-                <a href="/occasions/partnerships#chefs">Resident chefs</a>
-                <a href="/occasions/partnerships#preferred">Preferred vendor</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Private</p>
-                <a href="/occasions/private-events">Private events</a>
-                <a href="/occasions/weddings">Weddings</a>
-              </div>
-            </div>
-            <div class="fly-media">
-              <img src="/assets/library/full/kiku-room1.jpg" alt="Guests in the room during an engagement." loading="lazy" />
-              <p class="fly-caption">the room, mid-service.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </nav>
+    <button class="mnav-burger" id="mnavBurger" aria-expanded="false" aria-controls="mnavDrawer" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
 
     <a href="/" class="mnav-logo" aria-label="Otoro Club — home">
       <img src="/assets/brand-2027/logo-on-paper.svg" alt="Otoro Club" height="30" />
@@ -175,42 +73,55 @@
 
     <div class="mnav-actions">
       <a class="btn btn--sm btn--ghost mnav-cta" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
-      <button class="mnav-burger" id="mnavBurger" aria-expanded="false" aria-controls="mnavDrawer" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </div>
 </header>
 
-<!-- Burger drawer (≤1200px) — same three groups as accordion sections. -->
+<!-- Sidebar menu -->
 <div class="mnav-drawer" id="mnavDrawer" hidden>
-  <nav class="drawer-inner" aria-label="Mobile">
-    <details class="drawer-group">
+  <nav class="drawer-inner" aria-label="Menu">
+    <div class="drawer-top">
+      <span class="drawer-tab">Menu</span>
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Close menu">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+
+    <details class="drawer-group" open>
       <summary>Catering</summary>
-      <a href="/menu">The full menu</a>
-      <a href="/menu#ceremonies">Ceremonies</a>
-      <a href="/menu#stations">Stations &amp; handroll bar</a>
-      <a href="/menu#smaller">Private chef &amp; displays</a>
-      <a href="/ceremony">How the ceremony works</a>
+      <div class="drawer-links">
+        <a href="/menu">The full menu</a>
+        <a href="/menu#ceremonies">Ceremonies</a>
+        <a href="/menu#stations">Stations &amp; handroll bar</a>
+        <a href="/menu#smaller">Private chef &amp; displays</a>
+        <a href="/ceremony">How the ceremony works</a>
+        <a href="/ceremony/included">What is included</a>
+      </div>
     </details>
     <details class="drawer-group">
       <summary>Products</summary>
-      <a href="/products#gyotaku">Gyotaku prints</a>
-      <a href="/products#artist">The artist, Jacelyn Rene</a>
-      <a href="/products#caviar">Caviar, coming soon</a>
+      <div class="drawer-links">
+        <a href="/products#gyotaku">Gyotaku prints by Jacelyn Rene</a>
+        <a href="/products#caviar">Caviar, coming soon</a>
+      </div>
     </details>
     <details class="drawer-group">
       <summary>Brand Partnerships</summary>
-      <a href="/occasions/corporate#brand">Brand activations</a>
-      <a href="/occasions/partnerships">Venues &amp; hotels</a>
-      <a href="/occasions/corporate#client">Client dinners</a>
-      <a href="/occasions/private-events">Private events</a>
-      <a href="/occasions/weddings">Weddings</a>
+      <div class="drawer-links">
+        <a href="/occasions/corporate#brand">Brand activations</a>
+        <a href="/occasions/partnerships">Venues &amp; hotels</a>
+        <a href="/occasions/corporate#client">Client dinners</a>
+        <a href="/occasions/private-events">Private events</a>
+        <a href="/occasions/weddings">Weddings</a>
+      </div>
     </details>
-    <a class="btn drawer-cta" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
-    <p class="drawer-contact">
-      <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
-    </p>
+
+    <div class="drawer-foot">
+      <a href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
+      <a href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">Instagram</a>
+      <button type="button" class="drawer-glossary" data-glossary-open>Sushi Glossary</button>
+      <a class="is-address drawer-email" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
+    </div>
   </nav>
 </div>
 

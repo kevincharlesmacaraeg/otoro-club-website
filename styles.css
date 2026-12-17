@@ -3255,3 +3255,65 @@ body.home-ald { background: var(--white); }
   .site-footer--ald .ald-links, .site-footer--ald .ald-signup { grid-column: 1; }
 }
 .site-footer--ald .ald-inner { max-width: none; width: 100%; padding-inline: clamp(20px, 3vw, 48px); }
+
+/* =====================================================================
+   SIDEBAR MENU — Aimé Leon Dore model (Dec 2026)
+   Hamburger left at every width; all menu items live in a charcoal sidebar
+   that slides in from the left over a dimmed page.
+   ===================================================================== */
+.mnav-bar { grid-template-columns: 1fr auto 1fr; }
+.mnav-groups { display: none !important; }
+.mnav-burger { display: block !important; justify-self: start; grid-column: 1; grid-row: 1; margin-left: -9px; }
+.mnav-logo { grid-column: 2; grid-row: 1; }
+.mnav-actions { grid-column: 3; grid-row: 1; justify-self: end; }
+
+.mnav-drawer {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  animation: sbFade 260ms var(--ease);
+}
+.mnav-drawer[hidden] { display: none; }
+.mnav-drawer .drawer-inner {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: min(340px, 88vw); max-width: none; margin: 0; padding: 0;
+  background: #2E2E2E; color: #EDEDED;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column;
+  animation: sbSlide 320ms var(--ease);
+}
+@keyframes sbFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sbSlide { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+html.drawer-open { overflow: hidden; }
+
+.drawer-top { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); padding: 0 20px; background: #262626; border-bottom: 1px solid #444; flex: none; }
+.drawer-tab { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #EDEDED; }
+.drawer-close { background: none; border: 0; color: #EDEDED; cursor: pointer; padding: 8px; margin-right: -8px; display: flex; }
+.drawer-close:hover { opacity: .6; }
+
+.mnav-drawer .drawer-group { border-bottom: 1px solid #444; }
+.mnav-drawer .drawer-group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 20px;
+  font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #EDEDED !important;
+}
+.mnav-drawer .drawer-group > summary::-webkit-details-marker { display: none; }
+.mnav-drawer .drawer-group > summary::after { content: "+"; font-size: 15px; letter-spacing: 0; color: #BDBDBD; line-height: 1; }
+.mnav-drawer .drawer-group[open] > summary::after { content: "\2212"; }
+.drawer-links { display: flex; flex-direction: column; padding: 0 20px 20px; }
+.mnav-drawer .drawer-links a {
+  font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #BDBDBD !important; text-decoration: none; padding: 6px 0; border: 0;
+}
+.mnav-drawer .drawer-links a:hover { color: #FFFFFF !important; }
+
+.drawer-foot { margin-top: auto; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #444; }
+.drawer-foot a, .drawer-foot .drawer-glossary {
+  font-family: var(--sans) !important; font-size: 10px !important; letter-spacing: 0.1em !important; text-transform: uppercase;
+  color: #BDBDBD !important; text-decoration: none; background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+}
+.drawer-foot a:hover, .drawer-foot .drawer-glossary:hover { color: #fff !important; }
+.drawer-foot .drawer-email { text-transform: none; letter-spacing: 0.02em !important; margin-top: 6px; }
+.mnav-drawer .drawer-group > summary::after, .mnav-drawer .drawer-group[open] > summary::after { width: auto; height: auto; border: 0; transform: none; transition: none; }
