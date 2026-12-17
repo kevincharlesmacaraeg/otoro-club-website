@@ -3455,18 +3455,18 @@ main .timeline li { padding-left: 0; text-align: center; }
 main .timeline li::before { position: static; display: block; margin: 0 auto 14px; box-shadow: none; }
 main .card-col, main .card-head, main .card-list, main .card-list dt, main .card-list dd { text-align: center; } main .card-list dd { margin-left: 0; }
 
-/* ===================== SUSHI GLOSSARY TAB, anchored to the page bottom (Dec 16 2026, Kevin) =====================
-   No longer floats over content. build.mjs mounts the glossary just before the
-   footer, so the tab sits in the flow at the very end of the page, centered,
-   resting on the footer's top hairline (no bottom border). Shown on every width. */
+/* ===================== SUSHI GLOSSARY TAB, pinned to the bottom of the screen (Dec 16 2026, Kevin) =====================
+   Fixed to the viewport's bottom edge, centered, on every page and every width.
+   Sits under the cookie bar (65) until that is answered; hides while the
+   sidebar menu or the glossary panel is open (rules above). */
 .gl-tab, .gl-rail .gl-tab {
-  position: relative !important;
-  top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
-  transform: none !important;
+  position: fixed !important;
+  top: auto !important; right: auto !important; bottom: 0 !important; left: 50% !important;
+  transform: translateX(-50%) !important;
   display: flex !important;
   width: max-content;
-  margin: clamp(48px, 6vw, 80px) auto 0;
-  z-index: 1;
+  margin: 0 !important;
+  z-index: 64;
 }
 /* Restored brand-2027 footer (Dec 16 2026): brand block + five link columns */
 .site-footer .footer-inner { grid-template-columns: 1.4fr repeat(5, 1fr); }
@@ -3492,7 +3492,6 @@ main .card-col, main .card-head, main .card-list, main .card-list dt, main .card
 .client-title { font-family: var(--serif); font-weight: 400; font-size: var(--copy-title); line-height: var(--copy-title-lh); color: var(--copy-ink); margin: 0 0 36px; }
 .client-band { padding-bottom: clamp(56px, 6vw, 88px); }
 /* Glossary tab overlaps the band's bottom edge and rests on the footer */
-.client-band + .gl-tab, .client-band + * + .gl-tab { margin-top: -33px !important; }
 
 /* ===================== BLUEFINÁ: ranched vs wild (catering page) ===================== */
 .bf { background: #fff; }
