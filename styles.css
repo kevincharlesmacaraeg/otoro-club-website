@@ -3432,3 +3432,25 @@ main .container.narrow > * { margin-left: auto; margin-right: auto; }
 main .artist-links, main .menu-jump, main .crumb { justify-content: center; text-align: center; }
 main figcaption { text-align: center; }
 .artist-portrait { max-width: 300px !important; margin: 32px auto 36px !important; } .artist-portrait img { width: 100%; height: auto; }
+
+/* ===================== CENTERING FIXES (site audit, Dec 16 2026) =====================
+   Blocks that had a max-width but no auto margins, so their centered text sat left. */
+main .hfaq-intro, main .split-head, main .faq-a, main .prose, main .anchor-row, main .about-body {
+  margin-left: auto !important; margin-right: auto !important;
+}
+main .hfaq-intro *, main .split-head *, main .prose h2, main .prose h3, main .faq-a, main .anchor { text-align: center; }
+main .split-head > *, main .hfaq-intro > * { margin-left: auto; margin-right: auto; }
+
+/* Lists inside centered prose: dash sits inline instead of hanging at the left edge */
+main .prose ul li { padding-left: 0; }
+main .prose ul li::before { position: static; margin-right: 6px; }
+main .prose li { text-align: center; }
+
+/* Journey anchors: the left gold rule becomes a short rule on top, centered */
+main .anchor { border-left: 0; padding-left: 0; border-top: 1px solid var(--gold); padding-top: 18px; }
+
+/* Run-of-show timeline: the left rail and dots become a centered dot above each step */
+main .timeline { border-left: 0; padding-left: 0; text-align: center; }
+main .timeline li { padding-left: 0; text-align: center; }
+main .timeline li::before { position: static; display: block; margin: 0 auto 14px; box-shadow: none; }
+main .card-col, main .card-head, main .card-list, main .card-list dt, main .card-list dd { text-align: center; } main .card-list dd { margin-left: 0; }
