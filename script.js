@@ -651,3 +651,23 @@
     es.forEach(function (e) { if (e.isIntersecting) { if (!v.hasAttribute("controls")) v.play().catch(function () {}); } else v.pause(); });
   }, { threshold: 0.15 }).observe(v);
 })();
+
+/* ===================== FLOATING BUILD BUTTON (Dec 17 2026) ===================== */
+(function () {
+  var fab = document.getElementById("bfab");
+  if (!fab) return;
+  if (/^\/legal/.test(location.pathname)) { fab.remove(); return; }
+  var build = document.getElementById("build"), buildIn = false;
+  var onMenu = /^\/menu(\.html)?\/?$/.test(location.pathname);
+  function blocked() {
+    var cb = document.getElementById("cookiebar"), pop = document.getElementById("bpop");
+    return (cb && !cb.hidden && cb.offsetParent !== null) || (pop && !pop.hidden) || document.body.classList.contains("bld-bar-on");
+  }
+  function sync() { fab.classList.toggle("is-on", scrollY > 320 && !buildIn && !blocked()); }
+  if (build && "IntersectionObserver" in window) new IntersectionObserver(function (es) { buildIn = es[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(build);
+  if (onMenu && build) fab.addEventListener("click", function (e) { e.preventDefault(); build.scrollIntoView({ behavior: "smooth" }); });
+  window.addEventListener("scroll", sync, { passive: true });
+  document.addEventListener("click", function () { setTimeout(sync, 700); });
+  setInterval(sync, 1500);
+  sync();
+})();
