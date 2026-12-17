@@ -1,5 +1,7 @@
 # Otoro Club Website — Content & UX Handoff
 
+> **Superseded (Dec 17 2026): see HANDOFF.md, the current copy and decisions. This file is a Sep 2026 snapshot.**
+
 Generated 2026-09-24 from `~/Sites/otoro-club-website/src`. This is every word of copy currently live on otoroclub.com, in reading order, page by page — built for a rebrand/UX pass, not for a code change.
 
 ## Purpose of this doc
