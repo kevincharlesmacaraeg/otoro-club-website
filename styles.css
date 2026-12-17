@@ -4115,3 +4115,6 @@ header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
   .bfab { padding: 11px 14px; gap: 8px; font-size: 9.5px; letter-spacing: .14em; }
   .bfab-label, .bfab-arrow { display: inline; }
 }
+/* Controlled line break: each phrase is its own line (Dec 17 2026) */
+.nowrap-line { display: block; }
+@media (max-width: 760px) { .nowrap-line { display: inline; } }
