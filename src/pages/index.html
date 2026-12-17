@@ -29,7 +29,14 @@ META-->
 
   <!-- ===================== LANDING ===================== -->
   <section class="ald-hero" aria-labelledby="heroH">
-    <img class="ald-hero-img" src="/assets/library/full/known-party12.jpg" alt="A sashimi platter dressed with flowers at The Perfect Catch, an Otoro Club event." loading="eager" fetchpriority="high" width="1600" height="1067" />
+    <!-- Landing film (Dec 17 2026): 25 s reel by Sam G. Beatty (@sam_g_beatty). Muted autoplay loop;
+         720p on phones, 1080p above; the poster frame shows while it loads. -->
+    <video class="ald-hero-img" id="homeFilm" autoplay muted loop playsinline preload="auto" poster="/assets/video/otoro-reel-poster.jpg" aria-label="Otoro Club, on film: the tuna cut, plates, and candlelit tables.">
+      <source src="/assets/video/otoro-reel-720.mp4" type="video/mp4" media="(max-width: 760px)" />
+      <source src="/assets/video/otoro-reel-1080.mp4" type="video/mp4" />
+    </video>
+    <button type="button" class="home-film-sound" id="homeFilmSound" aria-pressed="false"><span class="hfs-on">Sound on</span><span class="hfs-off">Sound off</span></button>
+    <p class="home-film-credit">Film by Sam G. Beatty</p>
     <div class="ald-hero-text">
       <h1 id="heroH" class="ald-hero-title">Elevating modern events with an elegant culinary experience.</h1>
       <a class="ald-link ald-link--light" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
@@ -48,17 +55,6 @@ META-->
     </p>
   </section>
 
-  <!-- ===================== FILM (Dec 17 2026) =====================
-       25 s reel by Sam G. Beatty (@sam_g_beatty). Muted autoplay loop; 720p on phones,
-       1080p above. Source 4K master kept off the repo. -->
-  <section class="home-film" aria-label="Otoro Club, on film">
-    <video class="home-film-v" id="homeFilm" autoplay muted loop playsinline preload="metadata" poster="/assets/video/otoro-reel-poster.jpg">
-      <source src="/assets/video/otoro-reel-720.mp4" type="video/mp4" media="(max-width: 760px)" />
-      <source src="/assets/video/otoro-reel-1080.mp4" type="video/mp4" />
-    </video>
-    <button type="button" class="home-film-sound" id="homeFilmSound" aria-pressed="false"><span class="hfs-on">Sound on</span><span class="hfs-off">Sound off</span></button>
-    <p class="home-film-credit">Film by Sam G. Beatty</p>
-  </section>
 
   <!-- ===================== TILES ===================== -->
   <section class="ald-tiles" aria-label="What we do">

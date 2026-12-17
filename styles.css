@@ -4008,3 +4008,8 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .home-film-sound[aria-pressed="true"] .hfs-off { display: inline; }
 @media (max-width: 760px) { .home-film-v { aspect-ratio: 4/5; } }
 @media (prefers-reduced-motion: reduce) { .home-film-v { animation: none; } }
+/* Landing film lives in the hero now */
+.ald-hero .home-film-sound, .ald-hero .home-film-credit { z-index: 2; bottom: 16px; }
+.ald-hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: rgba(0,0,0,.12); pointer-events: none; }
+.ald-hero-img { z-index: 0; }
+@media (max-width: 760px) { .ald-hero .home-film-credit { display: none; } }
