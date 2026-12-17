@@ -4152,3 +4152,6 @@ header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
   .bld-lid .cv-tin { width: 160px; }
 }
 @media (prefers-reduced-motion: reduce) { .bld-lid, .bld-lid .cv-tin { transition: none; } }
+
+/* Ceremony page hero: crowd around the whole fish, framed low so the fish shows (Dec 17 2026) */
+.page-hero-bg img.cer-hero-img { object-position: 50% 60%; }
