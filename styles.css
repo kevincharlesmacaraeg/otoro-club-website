@@ -3705,3 +3705,14 @@ a.btn[href^="mailto:"]:not(.mnav-cta):active { transform: translateY(0); box-sha
 }
 .cta-band a.is-address { white-space: nowrap; font-size: clamp(21px, 3.4vw, 40px) !important; }
 .cta-band p:has(a.is-address) { max-width: none !important; }
+
+/* ===================== CEREMONY MENU (PDF canon, Dec 16 2026): four tiers ===================== */
+.offer-grid--four { grid-template-columns: repeat(4, 1fr) !important; column-gap: 28px; }
+@media (max-width: 1100px) { .offer-grid--four { grid-template-columns: repeat(2, 1fr) !important; row-gap: 48px; } }
+@media (max-width: 640px)  { .offer-grid--four { grid-template-columns: 1fr !important; } }
+.offer-tier { font-family: var(--sans); font-size: var(--copy-meta) !important; letter-spacing: 0.42em !important; text-transform: uppercase; opacity: .7; margin: 0 0 10px !important; }
+.offer-crew { margin-top: 18px !important; font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase; }
+.offer-crew-list { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls); opacity: .75; margin-top: 6px !important; }
+.service-notes { margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(243,243,239,.18); text-align: center; }
+.service-line { margin-top: 10px !important; }
+.add-photo { max-width: 420px; margin: 48px auto 0; }
