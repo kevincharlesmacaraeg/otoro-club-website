@@ -67,7 +67,7 @@
   --rule-ink: rgba(0, 0, 0, 0.14);
 
   --serif: "Instrument Serif", "Times New Roman", Times, serif;
-  --sans: "Instrument Serif", "Times New Roman", Times, serif;  /* nearly everything */
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;  /* body + UI (Dec 16: Kevin, body in Inter) */
   --tag: "Hamilton Sans", Arial, Helvetica, sans-serif;          /* tags + stamps only */
   --script: "Hamilton Script", "Snell Roundhand", cursive;
   --system: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -94,8 +94,8 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans);
   font-weight: 400;
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
   letter-spacing: var(--ls-body);
   color: var(--cream);
   background: var(--navy);
