@@ -4133,3 +4133,22 @@ header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
   .ald-pictures-wrap .ald-pictures { grid-auto-columns: 70%; gap: 12px; }
   .ald-pics-nav { display: none; }
 }
+
+/* ===================== BUILDER: caviar tin mockup (Dec 17 2026) ===================== */
+.bld-lid { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 700ms var(--silk), opacity 500ms ease, margin-top 700ms var(--silk); margin-top: 0; }
+.bld-lid.is-open { grid-template-rows: 1fr; opacity: 1; margin-top: 16px; }
+.bld-lid-in { overflow: hidden; min-height: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 28px; }
+.bld-lid.is-open .bld-lid-in { padding: 24px; border: 1px solid var(--ald-line); }
+.bld-lid .cv-tin { width: 190px; transform: scale(.92); transition: transform 900ms var(--silk); }
+.bld-lid.is-open .cv-tin { transform: scale(1); }
+.bld-lid .cv-tin-name { font-size: 18px; }
+.bld-lid .cv-tin-meta { font-size: 7px; }
+.bld-lid-copy { text-align: center; }
+.bld-lid-copy .cv-input-label { margin-top: 0; }
+.bld-lid-copy .cv-input { font-size: 20px; }
+.bld-lid-copy .bld-d { display: block; margin-top: 10px; }
+@media (max-width: 640px) {
+  .bld-lid-in { grid-template-columns: 1fr; gap: 18px; justify-items: center; }
+  .bld-lid .cv-tin { width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) { .bld-lid, .bld-lid .cv-tin { transition: none; } }

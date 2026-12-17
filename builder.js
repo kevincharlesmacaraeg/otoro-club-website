@@ -53,6 +53,17 @@
     const chef = val("chef"), adds = all("addon"), go = all("togo");
     const has = (a) => adds.includes(a);
 
+    // Caviar tin mockup: opens when "your name on the lid" is picked.
+    const lidOn = go.includes("Caviar with your name on the lid");
+    const lidName = $("bldTinInput") ? $("bldTinInput").value.trim() : "";
+    if ($("bldLid")) {
+      $("bldLid").classList.toggle("is-open", lidOn);
+      $("bldLid").setAttribute("aria-hidden", lidOn ? "false" : "true");
+      $("bldTinInput").tabIndex = lidOn ? 0 : -1;
+      $("bldTinName").textContent = lidName || "Your name here";
+      $("bldTinName").classList.toggle("is-set", !!lidName);
+    }
+
     const serv = fish.lb.map((lb) => r10((lb * YIELD * 16) / fmt.oz));
     const guests = (serv[0] + serv[1]) / 2;
     const service = r5((guests * fmt.chefMin) / k.chefs);
@@ -91,6 +102,7 @@
       "Kitchen: " + k.name + " (executive chef + " + (k.chefs - 1) + " sous, " + k.foh + " front of house)",
       "Add-ons: " + (adds.length ? adds.map((a) => addNames[a]).join(", ") : "None"),
       "To go: " + (go.length ? go.join(", ") : "None"),
+      ...(lidOn ? ["Name on the lid: " + (lidName || "")] : []),
       "Estimate: " + $("bldServ").textContent + " guests, about " + clock(t) + " hours",
     ].join("\n");
     $("bldSend").href = "mailto:reservations@otoroclub.com?subject=" + encodeURIComponent("Otoro Club — My ceremony") + "&body=" + encodeURIComponent(body);
@@ -98,6 +110,10 @@
     document.querySelectorAll(".bld-v").forEach((v) => { v.classList.remove("bld-pop"); void v.offsetWidth; v.classList.add("bld-pop"); });
   }
   form.addEventListener("change", update);
+  if ($("bldTinInput")) {
+    $("bldTinInput").addEventListener("input", update);
+    $("bldTinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+  }
   update();
 
   /* Phones: a slim results bar pinned to the bottom while the steps are on screen */
