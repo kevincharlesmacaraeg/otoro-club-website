@@ -512,6 +512,24 @@
   </div>
 </div>
 
+<!-- ===================== BUILD-YOUR-CEREMONY WELCOME (Dec 17 2026) =====================
+     Shown once to first-time visitors (localStorage otoro.buildPopSeen), after a pause
+     or some scrolling. Never on legal pages. Esc, backdrop or "Not now" closes it. -->
+<div class="bpop" id="bpop" role="dialog" aria-modal="true" aria-labelledby="bpopH" hidden>
+  <div class="bpop-veil" data-bpop-close></div>
+  <div class="bpop-card">
+    <button type="button" class="bpop-x" data-bpop-close aria-label="Close"><span></span><span></span></button>
+    <figure class="bpop-img"><img src="/assets/library/full/world-auto-haus13.jpg" alt="" loading="lazy" /></figure>
+    <div class="bpop-body">
+      <p class="bpop-label">First time here</p>
+      <h2 id="bpopH" class="bpop-title">Build your ceremony.</h2>
+      <p class="bpop-text">Pick the fish, the chef, the kitchen and the extras. See your run of show before you inquire.</p>
+      <p class="bpop-actions"><a class="btn" href="/menu#build" data-bpop-go>Start building</a></p>
+      <p><button type="button" class="bpop-later" data-bpop-close>Not now</button></p>
+    </div>
+  </div>
+</div>
+
 <script src="/script.js" defer></script>
 
 <!-- Vercel Web Analytics + Speed Insights load only after cookie consent

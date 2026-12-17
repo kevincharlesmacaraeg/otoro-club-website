@@ -594,3 +594,45 @@
 
   /* The site has no forms — inquiries go by email (mailto). Nothing to wire. */
 })();
+
+/* ===================== BUILD-YOUR-CEREMONY WELCOME (Dec 17 2026) ===================== */
+(function () {
+  var pop = document.getElementById("bpop");
+  if (!pop) return;
+  var KEY = "otoro.buildPopSeen";
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  if (/^\/legal/.test(location.pathname) || location.hash === "#build") return;
+  var shown = false, lastFocus = null;
+  function seen() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  function open() {
+    if (shown) return; shown = true; seen();
+    window.removeEventListener("scroll", onScroll);
+    lastFocus = document.activeElement;
+    pop.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      pop.classList.add("is-open");
+      var go = pop.querySelector("[data-bpop-go]"); if (go) go.focus({ preventScroll: true });
+    }); });
+    document.addEventListener("keydown", onKey);
+  }
+  function close() {
+    pop.classList.add("is-closing"); pop.classList.remove("is-open");
+    document.removeEventListener("keydown", onKey);
+    setTimeout(function () { pop.hidden = true; pop.classList.remove("is-closing"); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, 650);
+  }
+  function onKey(e) { if (e.key === "Escape") close(); }
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0 && scrollY / max > 0.3) open();
+  }
+  pop.addEventListener("click", function (e) {
+    if (e.target.closest("[data-bpop-close]")) { e.preventDefault(); close(); return; }
+    var go = e.target.closest("[data-bpop-go]");
+    if (go && /^\/menu(\.html)?$/.test(location.pathname)) {
+      e.preventDefault(); close();
+      var b = document.getElementById("build"); if (b) b.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+  setTimeout(open, 9000);
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();

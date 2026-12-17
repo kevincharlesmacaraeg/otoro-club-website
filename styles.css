@@ -3885,3 +3885,51 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .cv-photo { margin: 32px auto 8px; max-width: 420px; }
 .cv-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 45%; }
 .cv-photo--svc { max-width: 520px; margin-top: 48px; }
+
+/* ===================== BUILD-YOUR-CEREMONY WELCOME POPUP (Dec 17 2026) ===================== */
+.bpop { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 24px; pointer-events: none; }
+.bpop[hidden] { display: none; }
+.bpop.is-open { pointer-events: auto; }
+.bpop-veil { position: absolute; inset: 0; background: rgba(20, 45, 29, .38); backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); opacity: 0;
+  transition: opacity 900ms var(--silk), backdrop-filter 900ms var(--silk), -webkit-backdrop-filter 900ms var(--silk); }
+.bpop.is-open .bpop-veil { opacity: 1; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.bpop-card { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(760px, 100%); background: #fff; color: var(--copy-ink);
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); opacity: 0; transform: translateY(28px) scale(.985);
+  transition: opacity 900ms var(--silk), transform 1100ms var(--silk); }
+.bpop.is-open .bpop-card { opacity: 1; transform: none; transition-delay: 120ms; }
+.bpop-img { margin: 0; overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1300ms var(--silk) 260ms; }
+.bpop.is-open .bpop-img { clip-path: inset(0 0 0 0); }
+.bpop-img img { display: block; width: 100%; height: 100%; min-height: 380px; object-fit: cover; transform: scale(1.12); transition: transform 2400ms var(--silk) 260ms; }
+.bpop.is-open .bpop-img img { transform: scale(1); }
+.bpop-body { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px 40px; }
+.bpop-body > * { opacity: 0; transform: translateY(10px); transition: opacity 800ms var(--silk), transform 900ms var(--silk); }
+.bpop.is-open .bpop-body > * { opacity: 1; transform: none; }
+.bpop.is-open .bpop-body > :nth-child(1) { transition-delay: 520ms; }
+.bpop.is-open .bpop-body > :nth-child(2) { transition-delay: 620ms; }
+.bpop.is-open .bpop-body > :nth-child(3) { transition-delay: 720ms; }
+.bpop.is-open .bpop-body > :nth-child(4) { transition-delay: 840ms; }
+.bpop.is-open .bpop-body > :nth-child(5) { transition-delay: 940ms; }
+.bpop-label { margin: 0 0 14px; font-size: var(--copy-meta); letter-spacing: .18em; text-transform: uppercase; color: var(--ald-mid); }
+.bpop-title { margin: 0 0 16px; font-family: "Hamilton Script", var(--serif); font-weight: 400; font-size: 38px; line-height: 1.15; color: var(--copy-ink); }
+.bpop-text { margin: 0 0 26px; max-width: 30ch; font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); }
+.bpop-actions { margin: 0 0 10px; }
+.bpop-later { background: none; border: 0; padding: 6px 2px; cursor: pointer; font: inherit; font-size: var(--copy-meta); letter-spacing: .15em; text-transform: uppercase; color: var(--ald-mid);
+  background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 600ms var(--silk), color 300ms ease; }
+.bpop-later:hover { color: var(--copy-ink); background-size: 100% 1px; }
+.bpop-x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 32px; height: 32px; border: 0; background: rgba(255,255,255,.9); cursor: pointer; }
+.bpop-x span { position: absolute; left: 9px; top: 15px; width: 14px; height: 1px; background: var(--copy-ink); transform: rotate(45deg); transition: transform 600ms var(--silk); }
+.bpop-x span + span { transform: rotate(-45deg); }
+.bpop-x:hover span { transform: rotate(135deg); }
+.bpop-x:hover span + span { transform: rotate(45deg); }
+.bpop.is-closing .bpop-card { opacity: 0; transform: translateY(14px) scale(.99); transition: opacity 500ms ease, transform 600ms var(--silk); transition-delay: 0ms; }
+.bpop.is-closing .bpop-veil { opacity: 0; transition-duration: 600ms; }
+@media (max-width: 680px) {
+  .bpop { align-items: end; padding: 0; }
+  .bpop-card { grid-template-columns: 1fr; }
+  .bpop-img img { min-height: 0; height: 200px; }
+  .bpop-body { padding: 32px 24px 36px; }
+  .bpop-title { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bpop *, .bpop-veil, .bpop-card { transition: opacity 200ms linear !important; transform: none !important; clip-path: none !important; }
+}

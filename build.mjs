@@ -44,6 +44,7 @@ const COOKIE = partial("_cookie.html");
 const GLOSSARY = partial("_glossary.html");
 const CLIENTS = partial("_clients.html");
 const SCRIPTS = partial("_scripts.html");
+const BUILDPOP = partial("_buildpop.html");
 
 const SITE = "https://otoroclub.com";
 const DEFAULT_OG = "/assets/og-image.jpg";
@@ -99,6 +100,7 @@ ${CLIENTS}
 ${GLOSSARY}
 ${FOOTER}
 ${COOKIE}
+${BUILDPOP}
 ${SCRIPTS}
 </body>
 </html>
