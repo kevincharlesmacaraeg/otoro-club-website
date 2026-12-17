@@ -3513,3 +3513,93 @@ main .card-col, main .card-head, main .card-list, main .card-list dt, main .card
 }
 .bf-foot { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls); max-width: 420px !important; }
 .bf-photo img { object-position: center 62%; }
+
+/* =====================================================================
+   ELEGANT BUTTONS + CONTACT LINKS (Dec 16 2026, Kevin: "sexier")
+   .btn  — hairline frame; on hover a fill sweeps in from the left, the
+           label eases to the contrast colour and an arrow slides in after it.
+           Leaving, the fill exits to the right. One long, soft ease.
+   Links — mail/contact links draw their underline in from the left; the
+           homepage mail row's arrow glides out; header Inquire underlines.
+   ===================================================================== */
+:root { --silk: cubic-bezier(0.19, 1, 0.22, 1); --btn-fill: var(--gold); --btn-on: var(--navy); }
+.s--cream .btn, .cookiebar .btn, .bf .btn { --btn-fill: var(--ink); --btn-on: var(--cream); }
+.s--cream .inquire-panel .btn { --btn-fill: var(--gold); --btn-on: var(--navy); }
+
+.btn:not(.mnav-cta) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 50px;
+  padding: 16px 34px 16px calc(34px + 0.16em);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em !important;
+  background: transparent !important;
+  transition: color 600ms var(--silk), border-color 600ms var(--silk), letter-spacing 700ms var(--silk), padding 700ms var(--silk);
+}
+.btn:not(.mnav-cta)::before {
+  content: "";
+  position: absolute; inset: -1px;
+  background: var(--btn-fill);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 700ms var(--silk);
+  z-index: -1;
+}
+.btn:not(.mnav-cta)::after {
+  content: "\2192";
+  display: inline-block;
+  width: 0; margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+  transform: translateX(-8px);
+  transition: width 600ms var(--silk), margin 600ms var(--silk), opacity 400ms ease, transform 600ms var(--silk);
+}
+.btn:not(.mnav-cta):hover, .btn:not(.mnav-cta):focus-visible { color: var(--btn-on) !important; letter-spacing: 0.26em !important; }
+.btn:not(.mnav-cta):hover::before, .btn:not(.mnav-cta):focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+.btn:not(.mnav-cta):hover::after, .btn:not(.mnav-cta):focus-visible::after { width: 1.1em; margin-left: 0.9em; opacity: 1; transform: none; }
+.btn:not(.mnav-cta):active { transform: translateY(1px); }
+
+/* Header Inquire: an underline draws in under the word */
+.btn.mnav-cta { position: relative; }
+.btn.mnav-cta::after {
+  content: ""; position: absolute; left: 0; right: calc(0.1em); bottom: 2px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 600ms var(--silk);
+}
+.btn.mnav-cta:hover { color: var(--ald-ink) !important; }
+.btn.mnav-cta:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Contact / email links in the page body: drawn underline */
+main a.is-address, main .artist-links a, main .ald-link, main .hfaq-contact a, .site-footer a.is-address {
+  border-bottom: 0 !important;
+  text-decoration: none !important;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(rgba(127,127,127,.35), rgba(127,127,127,.35));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 700ms var(--silk), color 400ms ease;
+}
+main a.is-address:hover, main .artist-links a:hover, main .ald-link:hover, main .hfaq-contact a:hover, .site-footer a.is-address:hover {
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Homepage "Inquire about a date." mail row: line darkens left→right, arrow glides */
+.ald-mailrow { position: relative; border-bottom-color: var(--ald-line) !important; transition: letter-spacing 700ms var(--silk); }
+.ald-mailrow::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ald-ink); transform: scaleX(0); transform-origin: right; transition: transform 800ms var(--silk); }
+.ald-mailrow svg { transition: transform 700ms var(--silk); }
+.ald-mailrow:hover { opacity: 1 !important; letter-spacing: 0.11em; }
+.ald-mailrow:hover::after { transform: scaleX(1); transform-origin: left; }
+.ald-mailrow:hover svg { transform: translateX(8px); }
+
+/* Contact bands: the email becomes the hero of the block */
+.cta-band a.is-address {
+  font-family: var(--serif) !important; font-size: 26px !important; line-height: 1.2; letter-spacing: 0 !important;
+  text-transform: none; display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before, .btn::after, .btn, .ald-mailrow, .ald-mailrow::after, .ald-mailrow svg,
+  main a.is-address, main .artist-links a, main .ald-link, .btn.mnav-cta::after { transition: none !important; }
+}
