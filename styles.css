@@ -3602,3 +3602,106 @@ main a.is-address:hover, main .artist-links a:hover, main .ald-link:hover, main 
   .btn::before, .btn::after, .btn, .ald-mailrow, .ald-mailrow::after, .ald-mailrow svg,
   main a.is-address, main .artist-links a, main .ald-link, .btn.mnav-cta::after { transition: none !important; }
 }
+
+/* =====================================================================
+   FOOTER + SIDEBAR MENU ON THE COPY SCALE (Dec 16 2026, Kevin)
+   Labels  = --copy-meta  (10px / 14px / 0.15em, uppercase)
+   Links   = --copy-body  (12px / 17px / 0.05em, sentence case)
+   Hover   = the drawn underline used across the site.
+   ===================================================================== */
+.site-footer, .mnav-drawer { font-family: var(--sans); }
+.site-footer .foot-head,
+.mnav-drawer .drawer-group > summary,
+.drawer-tab,
+.site-footer .legal-links a, .site-footer .foot-fine, .site-footer .footer-legal p {
+  font-size: var(--copy-meta) !important; line-height: var(--copy-meta-lh) !important;
+  letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase;
+}
+.site-footer .foot-head { margin: 0 0 18px; }
+.site-footer .foot-boiler {
+  font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important;
+  letter-spacing: var(--copy-body-ls) !important; max-width: 300px; margin: 0 0 22px;
+}
+.site-footer .foot-col a, .site-footer .foot-glossary,
+.mnav-drawer .drawer-links a, .drawer-foot a, .drawer-foot .drawer-glossary {
+  font-family: var(--sans) !important;
+  font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important;
+  letter-spacing: var(--copy-body-ls) !important; text-transform: none !important;
+  align-self: flex-start;
+  padding: 4px 0 !important;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-position: 0 calc(100% - 2px); background-repeat: no-repeat;
+  transition: background-size 700ms var(--silk), color 400ms ease !important;
+}
+.site-footer .foot-col a:hover, .site-footer .foot-glossary:hover,
+.mnav-drawer .drawer-links a:hover, .drawer-foot a:hover, .drawer-foot .drawer-glossary:hover { background-size: 100% 1px; }
+.site-footer .foot-col a.is-address { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; padding-bottom: 4px; }
+.site-footer .foot-col a.is-address:hover { background-size: 100% 1px; }
+.drawer-links { gap: 2px; padding-bottom: 22px; }
+.drawer-foot { gap: 6px; }
+.drawer-foot .drawer-email { margin-top: 8px; }
+
+/* =====================================================================
+   INQUIRE, MADE IRRESISTIBLE (Dec 16 2026, Kevin: "a lot sexier to click")
+   1. Every mailto Inquire button is FILLED at rest (paper on green, ink on
+      cream) so it reads as the one thing to press. Hover: a slow light sheen
+      crosses it, it lifts 2px on a soft shadow, the label opens up and an
+      arrow slides in.
+   2. Contact bands: the address becomes a large serif line with a drawn gold
+      underline and a gliding arrow; a soft light blooms behind it on hover.
+   ===================================================================== */
+a.btn[href^="mailto:"]:not(.mnav-cta) {
+  background: var(--btn-fill) !important;
+  color: var(--btn-on) !important;
+  border-color: var(--btn-fill) !important;
+  min-height: 54px;
+  padding: 18px 40px 18px calc(40px + 0.22em);
+  transition: transform 700ms var(--silk), box-shadow 700ms var(--silk), letter-spacing 700ms var(--silk) !important;
+}
+a.btn[href^="mailto:"]:not(.mnav-cta)::before {
+  inset: 0; transform: translateX(-120%) skewX(-18deg); transform-origin: center;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+  width: 60%; z-index: 0; transition: transform 1100ms var(--silk);
+}
+a.btn[href^="mailto:"]:not(.mnav-cta):hover,
+a.btn[href^="mailto:"]:not(.mnav-cta):focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgba(0,0,0,.45);
+  color: var(--btn-on) !important;
+}
+a.btn[href^="mailto:"]:not(.mnav-cta):hover::before,
+a.btn[href^="mailto:"]:not(.mnav-cta):focus-visible::before { transform: translateX(260%) skewX(-18deg); }
+a.btn[href^="mailto:"]:not(.mnav-cta):active { transform: translateY(0); box-shadow: 0 6px 14px -10px rgba(0,0,0,.45); }
+
+/* Contact bands */
+.cta-band .container { position: relative; }
+.cta-band .container::before {
+  content: ""; position: absolute; left: 50%; bottom: 10px; width: 520px; height: 220px; max-width: 100%;
+  transform: translateX(-50%) scale(.85); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(233,221,196,.14), transparent);
+  opacity: 0; transition: opacity 900ms var(--silk), transform 900ms var(--silk); pointer-events: none;
+}
+.cta-band .container:hover::before { opacity: 1; transform: translateX(-50%) scale(1); }
+.cta-band a.is-address {
+  position: relative;
+  font-size: clamp(26px, 3.4vw, 40px) !important;
+  border-bottom: 0 !important; padding: 0 0 8px !important;
+  color: var(--cream) !important;
+  background-image: linear-gradient(var(--gold), var(--gold)), linear-gradient(rgba(233,221,196,.28), rgba(233,221,196,.28)) !important;
+  background-size: 0% 1px, 100% 1px !important;
+  transition: background-size 900ms var(--silk), letter-spacing 900ms var(--silk), padding 900ms var(--silk) !important;
+}
+.cta-band a.is-address::after {
+  content: "\2192"; display: inline-block; margin-left: .35em; font-family: var(--sans); font-size: .6em;
+  vertical-align: middle; opacity: .55; transform: translateX(0);
+  transition: transform 900ms var(--silk), opacity 500ms ease;
+}
+.cta-band a.is-address:hover { background-size: 100% 1px, 100% 1px !important; letter-spacing: 0.01em !important; }
+.cta-band a.is-address:hover::after { transform: translateX(12px); opacity: 1; }
+.s--cream.cta-band a.is-address { color: var(--ink) !important; }
+@media (prefers-reduced-motion: reduce) {
+  a.btn[href^="mailto:"]::before, .cta-band .container::before, .cta-band a.is-address, .cta-band a.is-address::after { transition: none !important; }
+  a.btn[href^="mailto:"]:hover { transform: none; }
+}
+.cta-band a.is-address { white-space: nowrap; font-size: clamp(21px, 3.4vw, 40px) !important; }
+.cta-band p:has(a.is-address) { max-width: none !important; }
