@@ -221,7 +221,7 @@
           </fieldset>
         </div>
 
-        <aside class="bld-sum" aria-live="polite">
+        <aside class="bld-sum" id="bldSum" aria-live="polite">
           <p class="bld-sum-label">Your ceremony</p>
           <div class="bld-stats">
             <div class="bld-stat bld-stat--wide"><span class="bld-v" id="bldServ">100&ndash;120</span><span class="bld-k">guests from one fish</span></div>
@@ -235,6 +235,11 @@
           <p class="bld-note">Estimates. We confirm the fish, the count and the timing with your date. Every ceremony includes a sashimi display and a dedicated social media manager.</p>
         </aside>
       </form>
+      <a class="bld-bar" id="bldBar" href="#bldSum" aria-hidden="true" tabindex="-1">
+        <span class="bld-bar-stat"><span class="bld-bar-v" id="bldBarServ">&nbsp;</span><span class="bld-bar-k">Guests</span></span>
+        <span class="bld-bar-stat"><span class="bld-bar-v" id="bldBarLen">&nbsp;</span><span class="bld-bar-k">Hours</span></span>
+        <span class="bld-bar-go">See your ceremony <span aria-hidden="true">&darr;</span></span>
+      </a>
     </div>
   </section>
 

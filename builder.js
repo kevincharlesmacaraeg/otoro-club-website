@@ -99,4 +99,22 @@
   }
   form.addEventListener("change", update);
   update();
+
+  /* Phones: a slim results bar pinned to the bottom while the steps are on screen */
+  const bar = $("bldBar"), sum = $("bldSum");
+  if (bar && sum && "IntersectionObserver" in window) {
+    const steps = form.querySelector(".bld-steps");
+    let stepsIn = false, sumIn = false;
+    const sync = () => {
+      $("bldBarServ").textContent = $("bldServ").textContent;
+      $("bldBarLen").textContent = $("bldLen").textContent;
+      const on = stepsIn && !sumIn;
+      bar.classList.toggle("is-on", on);
+      document.body.classList.toggle("bld-bar-on", on);
+    };
+    new IntersectionObserver((es) => { es.forEach((e) => { if (e.target === steps) stepsIn = e.isIntersecting; else sumIn = e.isIntersecting; }); sync(); }, { threshold: 0 }).observe(steps);
+    new IntersectionObserver((es) => { sumIn = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(sum);
+    form.addEventListener("change", sync);
+    bar.addEventListener("click", (e) => { e.preventDefault(); sum.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  }
 })();
