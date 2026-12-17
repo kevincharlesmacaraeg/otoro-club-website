@@ -3829,3 +3829,10 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-opt input:checked + .bld-card .bld-people::before { border-color: rgba(243,243,239,.25); }
 .bld-opt:hover .bld-p:not(.bld-p--exec) { transform: translate(-50%, -50%) scale(1.12); }
 .bld-people::before { border-radius: 50% !important; }
+/* Builder: chef Instagram link */
+.bld-ig { align-self: center; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-family: var(--sans); font-size: var(--copy-meta); letter-spacing: 0.1em; color: var(--ald-mid); text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 2px;
+  transition: background-size 700ms var(--silk), color 400ms ease; }
+.bld-ig:hover { background-size: 100% 1px; color: var(--copy-ink); }
+.bld-opt input:checked + .bld-card .bld-ig { color: rgba(243,243,239,.75); }
+.bld-opt input:checked + .bld-card .bld-ig:hover { color: var(--cream); }
