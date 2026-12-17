@@ -32,10 +32,21 @@
   // People icons on the kitchen cards: filled = chef (first one wears the toque), outline = front of house.
   const PERSON = '<svg viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><circle cx="8" cy="5.5" r="3.4"/><path d="M1.5 19.2c0-4 2.9-7 6.5-7s6.5 3 6.5 7z"/></svg>';
   const TOQUE = '<svg viewBox="0 0 16 24" width="14" height="21" aria-hidden="true"><path d="M4.2 5.2a2.6 2.6 0 0 1 2-3.3 2.6 2.6 0 0 1 3.6 0 2.6 2.6 0 0 1 2 3.3v1.6H4.2z"/><circle cx="8" cy="10" r="3.2"/><path d="M1.5 23.2c0-4 2.9-7 6.5-7s6.5 3 6.5 7z"/></svg>';
+  // Circle arrangement: exec chef (toque) in the centre, the rest of the crew
+  // evenly around a ring (chefs first, then front of house). The box is a fixed
+  // size, so every kitchen card is the same height.
   form.querySelectorAll(".bld-people").forEach((el) => {
-    const c = +el.dataset.chefs, f = +el.dataset.foh;
-    el.innerHTML = '<span class="bld-ppl bld-ppl--chef">' + TOQUE + PERSON.repeat(c - 1) + '</span><span class="bld-ppl bld-ppl--foh">' + PERSON.repeat(f) + "</span>";
+    const c = +el.dataset.chefs, f = +el.dataset.foh, ring = c - 1 + f;
+    let html = '<span class="bld-p bld-p--chef bld-p--exec" style="left:50%;top:50%">' + TOQUE + "</span>";
+    for (let i = 0; i < ring; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / ring;
+      const x = 50 + 38 * Math.cos(a), y = 50 + 38 * Math.sin(a);
+      const cls = i < c - 1 ? "bld-p--chef" : "bld-p--foh";
+      html += '<span class="bld-p ' + cls + '" style="left:' + x.toFixed(1) + "%;top:" + y.toFixed(1) + '%;transition-delay:' + i * 40 + 'ms">' + PERSON + "</span>";
+    }
+    el.innerHTML = html;
   });
+
 
   function update() {
     const fishKey = val("fish"), fish = FISH[fishKey], fmt = FORMAT[val("format")], k = KITCHEN[val("kitchen")];

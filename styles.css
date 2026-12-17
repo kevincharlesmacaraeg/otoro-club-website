@@ -3816,3 +3816,16 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-use + .bld-d { font-size: 11px; line-height: 15px; padding-top: 8px; border-top: 1px solid var(--ald-line); margin-top: auto; }
 .bld-opt input:checked + .bld-card .bld-use { color: var(--cream); }
 .bld-opt input:checked + .bld-card .bld-use + .bld-d { border-top-color: rgba(243,243,239,.2); }
+/* Builder: crew in a circle, fixed box so all kitchen cards match */
+.bld-people { position: relative; display: block !important; width: 104px; height: 104px; min-height: 0 !important; margin: 4px auto 12px !important; }
+.bld-people::before { content: ""; position: absolute; inset: 12%; border: 1px dashed var(--ald-line); border-radius: 50%; }
+.bld-p { position: absolute; transform: translate(-50%, -50%); transition: transform 700ms var(--silk); }
+.bld-p svg { display: block; width: 17px; height: auto; }
+.bld-p--exec svg { width: 22px; }
+.bld-p--chef svg { fill: var(--copy-ink); }
+.bld-p--foh svg { fill: none; stroke: var(--copy-ink); stroke-width: 1.2; }
+.bld-opt input:checked + .bld-card .bld-p--chef svg { fill: var(--cream); }
+.bld-opt input:checked + .bld-card .bld-p--foh svg { stroke: var(--cream); }
+.bld-opt input:checked + .bld-card .bld-people::before { border-color: rgba(243,243,239,.25); }
+.bld-opt:hover .bld-p:not(.bld-p--exec) { transform: translate(-50%, -50%) scale(1.12); }
+.bld-people::before { border-radius: 50% !important; }
