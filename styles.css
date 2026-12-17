@@ -3882,3 +3882,6 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .cv-lid, .cv-lid .display, .cv-lid .lede { color: var(--copy-ink) !important; opacity: 1 !important; } .cv-lid .label { color: var(--ald-mid) !important; opacity: 1 !important; }
 .cv-hero { min-height: clamp(440px, 62vh, 680px); display: flex; align-items: center; } .cv-hero .page-hero-bg img { object-position: center 55%; }
 .cv-hero .page-hero-bg img { filter: brightness(.78) saturate(1.05); }
+.cv-photo { margin: 32px auto 8px; max-width: 420px; }
+.cv-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 45%; }
+.cv-photo--svc { max-width: 520px; margin-top: 48px; }
