@@ -3811,3 +3811,8 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-key--chef { background: var(--copy-ink); }
 .bld-key--foh { border: 1px solid var(--copy-ink); }
 .bld-ppl svg { width: 20px; height: auto; } .bld-ppl { gap: 4px; } .bld-people { gap: 14px; margin: 4px 0 10px; min-height: 30px; } .bld-key { border-radius: 50% !important; }
+/* Builder: kitchen use-case line */
+.bld-use { font-family: var(--sans); font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); color: var(--copy-ink); transition: color 500ms var(--silk); }
+.bld-use + .bld-d { font-size: 11px; line-height: 15px; padding-top: 8px; border-top: 1px solid var(--ald-line); margin-top: auto; }
+.bld-opt input:checked + .bld-card .bld-use { color: var(--cream); }
+.bld-opt input:checked + .bld-card .bld-use + .bld-d { border-top-color: rgba(243,243,239,.2); }
