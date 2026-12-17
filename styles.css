@@ -4063,3 +4063,15 @@ header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
 .drawer-foot a.ig-btn--drawer { --ig-fill: var(--cream); --ig-on: var(--navy); color: var(--cream) !important; border-color: rgba(243,243,239,.55) !important; margin: 10px 0 14px !important; }
 .drawer-foot a.ig-btn--drawer:hover, .drawer-foot a.ig-btn--drawer:focus-visible { color: var(--navy) !important; border-color: var(--cream) !important; }
 .ig-btn .ig-handle, .ig-btn span { border-bottom: 0 !important; padding-bottom: 0 !important; }
+
+/* ===================== GREEN SLIDE-OUT MENU (Dec 17 2026) =====================
+   Club green body, deep green header strip (matches the top bar), cream type. */
+.mnav-drawer .drawer-inner { background: var(--navy) !important; color: var(--cream) !important; }
+.mnav-drawer .drawer-top { background: #142D1D !important; border-bottom-color: rgba(243,243,239,.14) !important; }
+.mnav-drawer .drawer-tab, .mnav-drawer .drawer-close { color: var(--cream) !important; }
+.mnav-drawer .drawer-group, .mnav-drawer .drawer-foot { border-color: rgba(243,243,239,.14) !important; }
+.mnav-drawer .drawer-group > summary { color: var(--cream) !important; }
+.mnav-drawer .drawer-group > summary::after { color: rgba(243,243,239,.6) !important; }
+.mnav-drawer .drawer-links a, .mnav-drawer .drawer-foot a:not(.ig-btn), .mnav-drawer .drawer-foot .drawer-glossary { color: rgba(243,243,239,.74) !important; }
+.mnav-drawer .drawer-links a:hover, .mnav-drawer .drawer-foot a:not(.ig-btn):hover, .mnav-drawer .drawer-foot .drawer-glossary:hover { color: var(--cream) !important; }
+.mnav-drawer .drawer-foot a.ig-btn--drawer:hover { color: var(--navy) !important; }
