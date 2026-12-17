@@ -4189,3 +4189,6 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 /* FAQ tiles: link centred under the answer (Dec 17 2026) */
 .hfaq-text { text-align: center; }
 .hfaq-text > a:last-child { display: table; margin: 4px auto 0; }
+
+/* Corporate hero: frame up so "The Perfect Catch" card shows (Dec 17 2026) */
+.page-hero-bg img.corp-hero-img { object-position: 50% 30%; }
