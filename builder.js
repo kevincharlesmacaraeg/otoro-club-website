@@ -20,7 +20,7 @@
     core: { name: "Core", chefs: 4, foh: 3 },
     speed: { name: "Speed", chefs: 6, foh: 4 },
   };
-  const YIELD = 0.45, ARRIVAL = 20, CUT = 40, DISPLAY = 30, ROLLS = 60, FINALE = 10, CO_FOUNDERS = 2;
+  const YIELD = 0.45, ARRIVAL = 20, CUT = 40, DISPLAY = 30, ROLLS = 60, FINALE = 10;
 
   const $ = (id) => document.getElementById(id);
   const val = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value;
@@ -76,7 +76,7 @@
     // Summary
     $("bldServ").textContent = serv[0] + "–" + serv[1];
     $("bldLen").textContent = clock(t);
-    $("bldTeam").textContent = k.chefs + k.foh + CO_FOUNDERS;
+    $("bldTeam").textContent = k.chefs + k.foh;
     $("bldLine").textContent = fish.name + " · " + fmt.short + " · " + k.name + " kitchen · " + chef + " on the knife";
     $("bldRos").innerHTML = ros.map((r) =>
       `<li><span class="bld-ros-t">${clock(r.at)}</span><span class="bld-ros-n">${r.name}</span><span class="bld-ros-d">${r.text}</span></li>`).join("");
