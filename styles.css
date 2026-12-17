@@ -3168,3 +3168,7 @@ em, i, cite { font-style: normal; }
 .sfoot-links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .sfoot-links a, .sfoot-copy { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
 .sfoot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.s-feature img.is-portrait { aspect-ratio: 4 / 5; }
+.s-btn--ghost { background: transparent; color: var(--navy); margin-left: 12px; }
+.s-btn--ghost:hover { background: var(--navy); color: var(--cream); }
+@media (max-width: 520px) { .s-btn--ghost { margin-left: 0; } }
