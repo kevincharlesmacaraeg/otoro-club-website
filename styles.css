@@ -4048,3 +4048,11 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .ig-btn .ig-label, .ig-btn .ig-handle, .ig-btn .ig-arrow, .ig-btn .ig-ico { color: inherit !important; background-image: none !important; text-decoration: none !important; }
 .drawer-foot a.ig-btn { display: inline-flex !important; border: 1px solid currentColor !important; padding: 12px 18px 12px 16px !important; font-size: 10px !important; letter-spacing: .18em !important; text-transform: uppercase !important; width: auto !important; }
 .drawer-foot a.ig-btn:hover { border-color: var(--cream) !important; }
+
+/* ===================== GREEN MENU BAR (Dec 17 2026) ===================== */
+header.mnav, header.mnav .mnav-bar, header.mnav.is-scrolled, header.mnav.scrolled { background: var(--navy) !important; border-bottom-color: rgba(243,243,239,.12) !important; color: var(--cream) !important; }
+header.mnav .mnav-burger span { background: var(--cream) !important; }
+header.mnav .mnav-burger { color: var(--cream) !important; }
+header.mnav a.btn.mnav-cta { color: var(--cream) !important; border-color: transparent !important; background: transparent !important; }
+header.mnav a.btn.mnav-cta::after { background: var(--cream) !important; }
+header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
