@@ -3382,3 +3382,52 @@ main section p:not([class]), .lede, .ald-body { margin-bottom: 12px; }
 .page-hero .display { margin-bottom: 43px; }
 .page-hero .display, .page-hero .eyebrow, .page-hero .label { margin-left: auto !important; margin-right: auto !important; }
 .hfaq-contact { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); max-width: var(--copy-measure); }
+
+/* ===================== CATERING (Dec 16 2026): levels + perfect ceremony ===================== */
+.level-group {
+  font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; line-height: var(--copy-meta-lh) !important;
+  text-transform: uppercase; color: var(--gold); opacity: .8;
+  margin: 0 0 20px !important; padding-top: 8px;
+}
+.offer-grid + .level-group { margin-top: 64px !important; }
+.offer-list li { font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); }
+
+.pc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.pc-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ald-line); counter-reset: none; }
+.pc-steps li {
+  display: grid; grid-template-columns: 36px 140px minmax(0, 1fr); gap: 0 16px; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--ald-line); color: var(--copy-ink);
+}
+.pc-num { font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); color: var(--ald-mid); }
+.pc-name { font-family: var(--serif); font-size: 19px; line-height: 1.1; }
+.pc-text { font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); }
+.pc-photo { margin: 0; position: sticky; top: calc(var(--nav-h) + var(--util-h) + 24px); }
+.pc-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 860px) {
+  .pc-layout { grid-template-columns: 1fr; }
+  .pc-photo { position: static; order: -1; }
+  .pc-steps li { grid-template-columns: 30px minmax(0, 1fr); }
+  .pc-text { grid-column: 2; margin-top: 4px; }
+}
+
+/* ===================== CENTERED PARAGRAPHS SITE-WIDE (Dec 16 2026, Kevin) =====================
+   Every paragraph in the page body is centered in its 300px measure, ALD-style.
+   Section heads (label + title) center with them so each copy block reads as one
+   centered stack. Nav, sidebar, utility strip and footer keep their own alignment. */
+main p, main .lede, main .label, main .eyebrow, main .display,
+main .hfaq-intro, main .hfaq-group-title, main .level-group, main .offer-scale, main .offer-crew {
+  text-align: center !important;
+}
+main p, main .lede {
+  margin-left: auto !important; margin-right: auto !important;
+}
+main .display { margin-left: auto; margin-right: auto; }
+main .format-cta { text-align: center; }
+/* Offer cards follow the centered paragraphs: name, scale, list and crew all centered */
+main .offer, main .offer-name, main .offer-list, main .offer-list li { text-align: center !important; }
+main .offer-list li { justify-content: center; }
+main .offer-list li { padding-left: 0 !important; } main .offer-list li::before { position: static !important; margin-right: 6px; }
+/* Narrow-column children were capped but pinned left; center the column itself */
+main .container.narrow > * { margin-left: auto; margin-right: auto; }
+main .artist-links, main .menu-jump, main .crumb { justify-content: center; text-align: center; }
+main figcaption { text-align: center; }
