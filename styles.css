@@ -3758,3 +3758,34 @@ a.btn[href^="mailto:"]:not(.mnav-cta):active { transform: translateY(0); box-sha
 }
 @media (max-width: 640px) { .bld-opts--2, .bld-opts--3 { grid-template-columns: 1fr; } }
 .bld-hint { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls) !important; max-width: 420px !important; }
+
+/* ===================== BUILDER v2: ink headings, stats on top, run of show ===================== */
+.bld, .bld .label, .bld .display, .bld .lede { color: var(--copy-ink) !important; }
+.bld .label { color: var(--ald-mid) !important; }
+.bld-opts--2 + .bld-opts--2 { margin-top: 12px; }
+.bld-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 18px 0 0; border-top: 1px solid rgba(243,243,239,.18); }
+.bld-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 6px; border-bottom: 1px solid rgba(243,243,239,.18); }
+.bld-stat + .bld-stat:not(.bld-stat--wide) { border-left: 1px solid rgba(243,243,239,.18); }
+.bld-stat--wide { grid-column: 1 / -1; }
+.bld-v { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--cream); }
+.bld-stat--wide .bld-v { font-size: 64px; }
+.bld-k { font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: rgba(243,243,239,.65); }
+.bld-line { margin: 16px auto 0 !important; color: rgba(243,243,239,.8) !important; max-width: none !important; }
+.bld-ros-label { margin-top: 28px !important; }
+.bld-ros { list-style: none; margin: 12px 0 26px; padding: 0; text-align: left; border-top: 1px solid rgba(243,243,239,.18); }
+.bld-ros li { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(243,243,239,.12); }
+.bld-ros-t { grid-row: span 2; font-family: var(--sans); font-size: var(--copy-meta); letter-spacing: 0.08em; color: rgba(243,243,239,.6); padding-top: 2px; }
+.bld-ros-n { font-family: var(--serif); font-size: 18px; line-height: 1.15; color: var(--cream); }
+.bld-ros-d { font-size: 11.5px; line-height: 16px; letter-spacing: 0.04em; color: rgba(243,243,239,.7); }
+.bld-app { grid-template-columns: minmax(0, 1fr) 380px; }
+
+/* ===================== Section titles in TC Hamilton Script (Kevin, Dec 16 2026) =====================
+   Overrides the skill's "script = logotype only" rule at Kevin's request. */
+h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
+  font-family: "Hamilton Script", var(--serif) !important;
+  font-weight: 400 !important;
+  font-size: 38px !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+}
+.bld-line { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls) !important; }

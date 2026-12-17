@@ -1,51 +1,79 @@
-/* Build your ceremony — catering page app (Dec 16 2026).
-   Servings = usable yield / portion. Whole-fish yield ~45% of round weight.
-   Main course ~8 oz a guest across the courses and handroll bar; appetizer ~4 oz.
-   Calibrated to the Ceremony Menu PDF (bluefin main ≈ 80–120, bigeye main ≈ 50–80).
-   Length = 40-minute cutting + service time; service scales with servings and
-   divides by the number of chefs. All figures are estimates. */
+/* Build your ceremony — catering page app (Dec 2026).
+   Estimates only; the numbers below are the knobs.
+   Servings: usable yield ~45% of the whole fish; ~8 oz a guest all you can
+   eat, ~4 oz a guest at cocktail hour. Fish weights from the Ceremony Menu PDF.
+   Service time: chef-minutes per guest divided by the chefs in the kitchen.
+   Run of show: arrival, the cutting, the optional grand display, service,
+   the otoro finale (bluefin), departure with anything to go. */
 (function () {
   const form = document.getElementById("builder");
   if (!form) return;
+
   const FISH = { bluefin: { name: "Bluefin", lb: [110, 130] }, bigeye: { name: "Bigeye", lb: [60, 80] } };
-  const OZ = { main: 8, appetizer: 4 };
-  const MIN_PER_SERVING = { main: 4, appetizer: 1.5 }; // chef-minutes per guest
-  const YIELD = 0.45, CUT = 40;
+  const FORMAT = {
+    appetizer: { name: "Cocktail hour appetizers", short: "cocktail hour", oz: 4, chefMin: 1.5 },
+    main: { name: "All you can eat sashimi & temaki", short: "all you can eat", oz: 8, chefMin: 4 },
+  };
+  const KITCHEN = {
+    light: { name: "Light", chefs: 3, foh: 2 },
+    core: { name: "Core", chefs: 4, foh: 3 },
+    speed: { name: "Speed", chefs: 6, foh: 4 },
+  };
+  const YIELD = 0.45, ARRIVAL = 20, CUT = 40, DISPLAY = 30, FINALE = 10, CO_FOUNDERS = 2;
+
   const $ = (id) => document.getElementById(id);
   const val = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value;
   const all = (n) => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map((i) => i.value);
-  const round10 = (x) => Math.round(x / 10) * 10;
-  const fmtLen = (m) => { m = Math.round(m / 15) * 15; const h = Math.floor(m / 60), r = m % 60; return "About " + (h ? h + " hr" : "") + (h && r ? " " : "") + (r ? r + " min" : ""); };
+  const r5 = (m) => Math.round(m / 5) * 5;
+  const r10 = (x) => Math.round(x / 10) * 10;
+  const clock = (m) => Math.floor(m / 60) + ":" + String(Math.round(m % 60)).padStart(2, "0");
 
   function update() {
-    const format = val("format"), fish = FISH[val("fish")], chefs = +val("kitchen");
-    const serv = fish.lb.map((lb) => round10((lb * YIELD * 16) / OZ[format]));
-    const mid = (serv[0] + serv[1]) / 2;
-    const len = CUT + (mid * MIN_PER_SERVING[format]) / chefs;
-    const chef = val("chef");
-    $("bldChef").textContent = chef;
-    const adds = all("addon"), go = all("togo");
+    const fishKey = val("fish"), fish = FISH[fishKey], fmt = FORMAT[val("format")], k = KITCHEN[val("kitchen")];
+    const chef = val("chef"), adds = all("addon"), go = all("togo");
+    const has = (a) => adds.includes(a);
+
+    const serv = fish.lb.map((lb) => r10((lb * YIELD * 16) / fmt.oz));
+    const guests = (serv[0] + serv[1]) / 2;
+    const service = r5((guests * fmt.chefMin) / k.chefs);
+
+    // Run of show
+    const ros = [];
+    let t = 0;
+    const step = (name, text, mins) => { ros.push({ at: t, name, text }); t += mins; };
+    step("Arrival", "Welcome drinks." + (has("caviar") ? " Caviar bumps as guests walk in." : ""), ARRIVAL);
+    step("The cutting", chef + " opens the whole " + fish.name.toLowerCase() + " in front of the room and names each cut.", CUT);
+    if (has("display")) step("Grand sashimi display", "The full display goes out. The photo moment.", DISPLAY);
+    const extras = [has("board") && "the caviar tasting board", has("inari") && "inari tofu pockets"].filter(Boolean);
+    step(fmt.short === "all you can eat" ? "All you can eat" : "Cocktail hour",
+      (fmt.short === "all you can eat" ? "Sashimi and temaki until the room is full." : "Sashimi, nigiri and temaki, passed and stationed.") +
+      (extras.length ? " With " + extras.join(" and ") + "." : ""), service);
+    if (fishKey === "bluefin") step("Grand finale", "Ōtoro, the fattiest part of the belly.", FINALE);
+    ros.push({ at: t, name: "Departure", text: go.length ? go.join(" and ") + " go home with your guests." : "Guests head out." });
+
+    // Summary
     $("bldServ").textContent = serv[0] + "–" + serv[1];
-    $("bldFormat").textContent = format === "main" ? "Main course" : "Appetizer";
-    $("bldFish").textContent = fish.name + ", " + fish.lb[0] + "–" + fish.lb[1] + " lb";
-    $("bldKitchen").textContent = chefs + " chefs";
-    $("bldLen").textContent = fmtLen(len);
-    $("bldAdd").textContent = adds.length ? adds.join(", ") : "None";
-    $("bldGo").textContent = go.length ? go.join(", ") : "None";
+    $("bldLen").textContent = clock(t);
+    $("bldTeam").textContent = k.chefs + k.foh + CO_FOUNDERS;
+    $("bldLine").textContent = fish.name + " · " + fmt.short + " · " + k.name + " kitchen · " + chef + " on the knife";
+    $("bldRos").innerHTML = ros.map((r) =>
+      `<li><span class="bld-ros-t">${clock(r.at)}</span><span class="bld-ros-n">${r.name}</span><span class="bld-ros-d">${r.text}</span></li>`).join("");
+
+    const addNames = { caviar: "Caviar service (bumps on arrival)", board: "Caviar tasting board", inari: "Inari tofu pockets", display: "Grand sashimi display" };
     const body = [
       "Date:", "Venue:", "Guests:", "",
       "My ceremony",
-      "Format: " + $("bldFormat").textContent,
-      "Fish: " + $("bldFish").textContent,
+      "Servings: " + fmt.name,
+      "Fish: " + fish.name + ", " + fish.lb[0] + "–" + fish.lb[1] + " lb",
       "Chef on the knife: " + chef,
-      "Kitchen: " + chefs + " chefs",
-      "Estimated servings: " + $("bldServ").textContent,
-      "Estimated length: " + $("bldLen").textContent,
-      "Add-ons: " + $("bldAdd").textContent,
-      "To go: " + $("bldGo").textContent,
+      "Kitchen: " + k.name + " (executive chef + " + (k.chefs - 1) + " sous, " + k.foh + " front of house)",
+      "Add-ons: " + (adds.length ? adds.map((a) => addNames[a]).join(", ") : "None"),
+      "To go: " + (go.length ? go.join(", ") : "None"),
+      "Estimate: " + $("bldServ").textContent + " guests, about " + clock(t) + " hours",
     ].join("\n");
     $("bldSend").href = "mailto:reservations@otoroclub.com?subject=" + encodeURIComponent("Otoro Club — My ceremony") + "&body=" + encodeURIComponent(body);
-    const big = $("bldServ"); big.classList.remove("bld-pop"); void big.offsetWidth; big.classList.add("bld-pop");
+
+    document.querySelectorAll(".bld-v").forEach((v) => { v.classList.remove("bld-pop"); void v.offsetWidth; v.classList.add("bld-pop"); });
   }
   form.addEventListener("change", update);
   update();
