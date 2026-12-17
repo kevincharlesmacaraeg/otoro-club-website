@@ -3317,3 +3317,9 @@ html.drawer-open { overflow: hidden; }
 .drawer-foot a:hover, .drawer-foot .drawer-glossary:hover { color: #fff !important; }
 .drawer-foot .drawer-email { text-transform: none; letter-spacing: 0.02em !important; margin-top: 6px; }
 .mnav-drawer .drawer-group > summary::after, .mnav-drawer .drawer-group[open] > summary::after { width: auto; height: auto; border: 0; transform: none; transition: none; }
+
+/* Products leads with Caviar (Dec 2026): it sits on the same cream as the
+   gyotaku section below, so a hairline marks the seam and the doubled
+   section padding is halved. */
+#caviar { border-bottom: 1px solid var(--ald-line); padding-bottom: calc(var(--section-pad, 96px) * 0.75); }
+#caviar + #gyotaku { padding-top: calc(var(--section-pad, 96px) * 0.75); }
