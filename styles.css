@@ -3847,3 +3847,36 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-be-badge span { font-family: var(--serif); font-size: 17px; color: #9E2A2B; }
 .bld-opt:hover .bld-be-badge { transform: rotate(-4deg) scale(1.04); }
 .bld-opts--2 > .bld-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ===================== CAVIAR PAGE (Dec 16 2026) ===================== */
+.cv-lid { background: #fff; }
+.cv-lid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: 1040px; margin: 0 auto; }
+.cv-tin-wrap { display: grid; place-items: center; perspective: 900px; }
+.cv-tin { width: min(380px, 80vw); aspect-ratio: 1; border-radius: 50% !important; padding: 7%;
+  background: radial-gradient(circle at 30% 25%, #F4E2B0 0%, #D9B467 30%, #A9823F 62%, #7C5E2A 100%);
+  box-shadow: 0 30px 60px -28px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -4px 10px rgba(0,0,0,.25);
+  transform: rotateX(14deg); transition: transform 1200ms var(--silk); }
+.cv-tin-wrap:hover .cv-tin { transform: rotateX(4deg) rotateZ(-3deg); }
+.cv-tin-face { width: 100%; height: 100%; border-radius: 50% !important; background: radial-gradient(circle at 40% 30%, #2A5338, #1C3E28 60%, #132C1C);
+  border: 3px solid #C9A45C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 14%;
+  box-shadow: inset 0 0 0 6px #1C3E28, inset 0 0 0 7px rgba(201,164,92,.6); }
+.cv-tin-logo { width: 62%; height: auto; }
+.cv-tin-name { font-family: "Hamilton Script", var(--serif); font-size: clamp(20px, 3vw, 30px); line-height: 1.1; color: #E9D9A8; opacity: .55; max-width: 100%; overflow-wrap: anywhere; transition: opacity 500ms ease; }
+.cv-tin-name.is-set { opacity: 1; }
+.cv-tin-meta { font-family: var(--sans); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: #C9A45C; }
+.cv-lid-copy { text-align: center; }
+.cv-input-label { display: block; margin: 28px auto 8px; font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: var(--ald-mid); }
+.cv-input { width: min(320px, 100%); font-family: var(--serif); font-size: 22px; text-align: center; color: var(--copy-ink); background: transparent; border: 0; border-bottom: 1px solid var(--ald-ink); padding: 6px 4px 8px; outline: none; }
+.cv-input::placeholder { color: #B8B8B8; }
+.cv-input:focus { border-bottom-color: var(--navy); }
+.cv-dishes { list-style: none; margin: 40px auto 0; padding: 0; max-width: 760px; border-top: 1px solid var(--ald-line); }
+.cv-dishes li { display: grid; grid-template-columns: 40px 220px 1fr; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--ald-line); text-align: left; }
+.cv-dish-n { font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); color: var(--ald-mid); }
+.cv-dish-t { font-family: var(--serif); font-size: 20px; line-height: 1.15; color: var(--copy-ink); }
+.cv-dish-d { font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); color: var(--copy-ink); }
+@media (max-width: 860px) {
+  .cv-lid-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cv-dishes li { grid-template-columns: 32px 1fr; }
+  .cv-dish-d { grid-column: 2; }
+}
+.cv-lid, .cv-lid .display, .cv-lid .lede { color: var(--copy-ink) !important; opacity: 1 !important; } .cv-lid .label { color: var(--ald-mid) !important; opacity: 1 !important; }
