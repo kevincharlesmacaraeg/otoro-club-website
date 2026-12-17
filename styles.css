@@ -73,12 +73,12 @@
   --system: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   /* Letterspacing — space makes the hierarchy; keep it quiet */
-  --ls-label: 0.16em;
-  --ls-rail: 0.18em;
-  --ls-eyebrow: 0.10em;
+  --ls-label: 0.11em;   /* Dec 16: Inter tracking tightened (was 0.16em) */
+  --ls-rail: 0.13em;
+  --ls-eyebrow: 0.07em;
   --ls-display: 0;
-  --ls-item: 0.01em;
-  --ls-body: 0;
+  --ls-item: 0;
+  --ls-body: -0.008em;
 
   --container: 1180px;
   --narrow: 720px;
@@ -3094,3 +3094,10 @@ em, i, cite { font-style: normal; }
 .ald-links a.is-address { font-family: var(--tag) !important; letter-spacing: 0.12em !important; }
 .ald-links a:hover, .ald-glossary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ald-copy { margin: 0; cursor: default; }
+
+/* Inter tracking tightened Dec 16 (Kevin: "reduce the tracking of the Inter
+   a bit"). Hamilton Sans buttons/tags keep their original 0.16em. */
+.btn, .tag, .mnav-cta, .cookiebar .btn, .home-tile-num, .home-tile-more { letter-spacing: 0.16em; }
+.utilbar-loc { letter-spacing: 0.11em; }
+.utilbar-contact .is-address { letter-spacing: 0.06em; }
+.is-address { letter-spacing: 0.05em; }
