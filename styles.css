@@ -4056,3 +4056,10 @@ header.mnav .mnav-burger { color: var(--cream) !important; }
 header.mnav a.btn.mnav-cta { color: var(--cream) !important; border-color: transparent !important; background: transparent !important; }
 header.mnav a.btn.mnav-cta::after { background: var(--cream) !important; }
 header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
+/* IG button fixes (Dec 17 2026): even spacing in the footer brand block; brand colors in the drawer */
+.site-footer .foot-brand .foot-boiler { margin-bottom: 0 !important; }
+.site-footer .foot-brand a.ig-btn { display: flex !important; width: fit-content; margin: 24px 0 26px !important; }
+.site-footer .foot-brand .foot-crest { margin-top: 0 !important; }
+.drawer-foot a.ig-btn--drawer { --ig-fill: var(--cream); --ig-on: var(--navy); color: var(--cream) !important; border-color: rgba(243,243,239,.55) !important; margin: 10px 0 14px !important; }
+.drawer-foot a.ig-btn--drawer:hover, .drawer-foot a.ig-btn--drawer:focus-visible { color: var(--navy) !important; border-color: var(--cream) !important; }
+.ig-btn .ig-handle, .ig-btn span { border-bottom: 0 !important; padding-bottom: 0 !important; }
