@@ -90,6 +90,7 @@
     <details class="drawer-group" open>
       <summary>Catering</summary>
       <div class="drawer-links">
+        <a href="/menu#build">Build your ceremony</a>
         <a href="/menu#levels">The ceremonies</a>
         <a href="/menu#ceremony">The service</a>
         <a href="/menu#bluefina">The fish: Bluefin&aacute;</a>
@@ -138,6 +139,7 @@
         ginger, shoyu, wasabi, plates, and accoutrements. cleaning included.
       </p>
       <p class="menu-jump">
+        <a href="#build">Build your ceremony</a>
         <a href="#levels">The ceremonies</a>
         <a href="#ceremony">The service</a>
         <a href="#bluefina">The fish</a>
@@ -151,6 +153,93 @@
        Kevin's catering flow: identify the level first, then show the full package.
        Highest to lowest. The handroll bar is the lowest offering. Sushi & sashimi
        displays are retired (no longer offered); private chef removed with them. -->
+  <!-- ===================== BUILD YOUR CEREMONY (featured app, Dec 16 2026) =====================
+       Kevin's brief: appetizer or main course · bluefin or bigeye (together they
+       set servings per fish) · kitchen size (more chefs, faster service, sets the
+       length) · add-ons · to-go. Ends in a prefilled email, no prices.
+       Logic lives in /builder.js. Fish weights from the Ceremony Menu PDF. -->
+  <section class="section bld" id="build" aria-labelledby="bldH">
+    <div class="container narrow reveal">
+      <p class="label">Build your ceremony</p>
+      <h2 id="bldH" class="display">Build your ceremony.</h2>
+      <p class="lede">Choose the format, the fish, the chef and the kitchen. See how many guests one fish serves and how long the ceremony runs, then send it to us.</p>
+    </div>
+    <div class="container reveal">
+      <form class="bld-app" id="builder" onsubmit="return false" novalidate>
+        <div class="bld-steps">
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">01</span> The format</legend>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt"><input type="radio" name="format" value="appetizer"><span class="bld-card"><span class="bld-t">Appetizer</span><span class="bld-d">Cocktail-hour portions. Sashimi, nigiri and handrolls while the room mingles.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="format" value="main" checked><span class="bld-card"><span class="bld-t">Main course</span><span class="bld-d">The meal. Akami and ch&#363;toro courses, the &#333;toro finale and the handroll bar.</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">02</span> The fish</legend>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt"><input type="radio" name="fish" value="bluefin" checked><span class="bld-card"><span class="bld-t">Bluefin tuna</span><span class="bld-d">One whole 110&ndash;130 lb ranched bluefin. Ensenada.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="fish" value="bigeye"><span class="bld-card"><span class="bld-t">Bigeye tuna</span><span class="bld-d">One whole 60&ndash;80 lb bigeye. Hawaii.</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">03</span> The chef on the knife</legend>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt"><input type="radio" name="chef" value="Blake Ito"><span class="bld-card"><span class="bld-t">Blake Ito</span><span class="bld-d">Celebrity chef.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="chef" value="Brandon Greenwell" checked><span class="bld-card"><span class="bld-t">Brandon Greenwell</span><span class="bld-d">Our tuna cutting specialist.</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">04</span> The kitchen</legend>
+            <p class="bld-hint">More chefs, faster service. The kitchen sets the length of the ceremony.</p>
+            <div class="bld-opts bld-opts--3">
+              <label class="bld-opt"><input type="radio" name="kitchen" value="2"><span class="bld-card"><span class="bld-t">Intimate</span><span class="bld-d">Executive chef and one sous chef.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="kitchen" value="3"><span class="bld-card"><span class="bld-t">Standard</span><span class="bld-d">Executive chef and two sous chefs.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="kitchen" value="4" checked><span class="bld-card"><span class="bld-t">Full</span><span class="bld-d">Executive chef and three sous chefs.</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">05</span> Add-ons</legend>
+            <div class="bld-opts bld-opts--3">
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="addon" value="Caviar bumps on entry"><span class="bld-card"><span class="bld-t">Caviar bumps</span><span class="bld-d">On entry, as guests arrive.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="addon" value="Caviar tasting board"><span class="bld-card"><span class="bld-t">Caviar tasting board</span><span class="bld-d">A board of caviar to taste side by side.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="addon" value="Inari tofu pockets appetizer"><span class="bld-card"><span class="bld-t">Inari tofu pockets</span><span class="bld-d">An appetizer of sweet tofu pockets.</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">06</span> To go</legend>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="togo" value="Caviar with your name on the lid"><span class="bld-card"><span class="bld-t">Caviar, your name on the lid</span><span class="bld-d">Tins for your guests to take home.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="togo" value="Gyotaku prints"><span class="bld-card"><span class="bld-t">Gyotaku prints</span><span class="bld-d">Printed from the fish your guests ate.</span></span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="bld-sum" aria-live="polite">
+          <p class="bld-sum-label">Your ceremony</p>
+          <p class="bld-big"><span id="bldServ">100&ndash;120</span></p>
+          <p class="bld-big-cap">guests served from one fish</p>
+          <dl class="bld-dl">
+            <div><dt>Format</dt><dd id="bldFormat">Main course</dd></div>
+            <div><dt>Fish</dt><dd id="bldFish">Bluefin, 110&ndash;130 lb</dd></div>
+            <div><dt>Chef</dt><dd id="bldChef">Brandon Greenwell</dd></div>
+            <div><dt>Kitchen</dt><dd id="bldKitchen">4 chefs</dd></div>
+            <div><dt>Length</dt><dd id="bldLen">About 2 hr 15 min</dd></div>
+            <div><dt>Add-ons</dt><dd id="bldAdd">None</dd></div>
+            <div><dt>To go</dt><dd id="bldGo">None</dd></div>
+          </dl>
+          <a class="btn" id="bldSend" href="mailto:reservations@otoroclub.com">Inquire</a>
+          <p class="bld-note">Estimates. We confirm the fish, the count and the timing with your date.</p>
+        </aside>
+      </form>
+    </div>
+  </section>
+
   <section class="section s--navy" id="levels" aria-labelledby="lvlH">
     <!-- Source of truth: "Otoro Club – Ceremony Menu" PDF (Dec 2026). Prices
          stay off the site (house rule); everything else follows the PDF. -->
@@ -415,6 +504,7 @@
     </div>
   </section>
 </main>
+<script src="/builder.js" defer></script>
 <!-- ===================== GUEST NOTICES (§5) ===================== -->
 <section class="notices" aria-label="Guest notices">
   <div class="notices-inner">

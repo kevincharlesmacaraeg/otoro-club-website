@@ -3716,3 +3716,45 @@ a.btn[href^="mailto:"]:not(.mnav-cta):active { transform: translateY(0); box-sha
 .service-notes { margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(243,243,239,.18); text-align: center; }
 .service-line { margin-top: 10px !important; }
 .add-photo { max-width: 420px; margin: 48px auto 0; }
+
+/* ===================== BUILD YOUR CEREMONY (catering app) ===================== */
+.bld { background: #fff; }
+.bld-app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; max-width: 1120px; margin: 48px auto 0; align-items: start; }
+.bld-step { border: 0; margin: 0 0 44px; padding: 0; min-width: 0; }
+.bld-step legend { font-family: var(--sans); font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: var(--ald-ink); margin: 0 auto 16px; text-align: center; }
+.bld-n { color: var(--ald-mid); margin-right: 8px; }
+.bld-hint { color: var(--ald-mid) !important; margin: -6px auto 16px !important; }
+.bld-opts { display: grid; gap: 12px; }
+.bld-opts--2 { grid-template-columns: repeat(2, 1fr); }
+.bld-opts--3 { grid-template-columns: repeat(3, 1fr); }
+.bld-opt { position: relative; cursor: pointer; display: block; }
+.bld-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.bld-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 18px; border: 1px solid var(--ald-line); background: #fff; text-align: center;
+  transition: border-color 500ms var(--silk), background 500ms var(--silk), color 500ms var(--silk), transform 600ms var(--silk), box-shadow 600ms var(--silk); }
+.bld-t { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--copy-ink); transition: color 500ms var(--silk); }
+.bld-d { font-family: var(--sans); font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); color: var(--ald-mid); transition: color 500ms var(--silk); }
+.bld-opt:hover .bld-card { border-color: var(--ald-ink); transform: translateY(-2px); box-shadow: 0 12px 26px -18px rgba(0,0,0,.35); }
+.bld-opt input:checked + .bld-card { background: var(--navy); border-color: var(--navy); }
+.bld-opt input:checked + .bld-card .bld-t { color: var(--cream); }
+.bld-opt input:checked + .bld-card .bld-d { color: rgba(243,243,239,.72); }
+.bld-opt input:focus-visible + .bld-card { outline: 1px solid var(--ald-ink); outline-offset: 3px; }
+.bld-opt--check .bld-card::before { content: "+"; font-family: var(--sans); font-size: 14px; color: var(--ald-mid); transition: transform 500ms var(--silk); }
+.bld-opt--check input:checked + .bld-card::before { content: "\2713"; color: var(--cream); }
+.bld-sum { position: sticky; top: calc(var(--nav-h) + var(--util-h) + 24px); background: var(--navy); color: var(--cream); padding: 36px 28px; text-align: center; }
+.bld-sum-label { font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase; opacity: .7; color: var(--cream) !important; }
+.bld-big { font-family: var(--serif) !important; font-size: 64px !important; line-height: 1 !important; letter-spacing: 0 !important; margin: 18px auto 4px !important; color: var(--cream) !important; max-width: none !important; }
+.bld-big-cap { color: rgba(243,243,239,.72) !important; }
+.bld-pop { display: inline-block; animation: bldPop 700ms var(--silk); }
+@keyframes bldPop { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.bld-dl { margin: 26px 0 28px; border-top: 1px solid rgba(243,243,239,.18); }
+.bld-dl > div { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(243,243,239,.18); text-align: left; }
+.bld-dl dt { font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; opacity: .6; padding-top: 2px; }
+.bld-dl dd { margin: 0; font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); }
+.bld-sum .btn { width: 100%; }
+.bld-note { margin-top: 14px !important; font-size: 11px !important; color: rgba(243,243,239,.6) !important; }
+@media (max-width: 960px) {
+  .bld-app { grid-template-columns: 1fr; }
+  .bld-sum { position: relative; top: 0; }
+}
+@media (max-width: 640px) { .bld-opts--2, .bld-opts--3 { grid-template-columns: 1fr; } }
+.bld-hint { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls) !important; max-width: 420px !important; }
