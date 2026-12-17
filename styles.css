@@ -3789,3 +3789,9 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
   letter-spacing: 0 !important;
 }
 .bld-line { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls) !important; }
+/* Builder: chef photos */
+.bld-card--chef { padding: 0 0 20px; overflow: hidden; }
+.bld-chef-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; margin: 0 0 14px; filter: grayscale(.15); transition: transform 900ms var(--silk), filter 600ms ease; }
+.bld-card--chef .bld-t, .bld-card--chef .bld-d { padding: 0 16px; }
+.bld-opt:hover .bld-chef-img { transform: scale(1.03); filter: none; }
+.bld-opt input:checked + .bld-card--chef .bld-chef-img { filter: none; }
