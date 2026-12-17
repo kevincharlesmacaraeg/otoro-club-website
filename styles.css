@@ -3101,3 +3101,157 @@ em, i, cite { font-style: normal; }
 .utilbar-loc { letter-spacing: 0.11em; }
 .utilbar-contact .is-address { letter-spacing: 0.06em; }
 .is-address { letter-spacing: 0.05em; }
+
+/* =====================================================================
+   AIMÉ LEON DORE LAYER (Dec 2026)
+   Kevin: "look how minimalist this website is, I want to emulate it."
+   White ground, black type, hairlines, small uppercase sans, one quiet
+   serif. Green stays in the logo only. Applies to the global chrome
+   (header, strip, flyouts, drawer, footer) on every page and to the
+   homepage body (.ald). Interior page bodies keep their sections.
+   ===================================================================== */
+:root {
+  --ald-ink: #000;
+  --ald-mid: #6E6E6E;
+  --ald-line: #E4E4E4;
+  --ald-strip: #F6F6F6;
+  --nav-h: 56px;
+  --util-h: 30px;
+}
+
+/* Header: links left, logo centered, Inquire right. Always white. */
+.mnav,
+.mnav.is-scrolled,
+body.page .mnav {
+  inset: 0 0 auto 0;
+  height: var(--nav-h);
+  background: var(--white);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--ald-line);
+}
+.mnav-bar { max-width: none; display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: clamp(18px, 2.4vw, 40px); }
+.mnav-groups { margin-left: 0; justify-self: start; gap: clamp(18px, 2.2vw, 36px); }
+.mnav-logo { margin: 0; justify-self: center; }
+.mnav-logo img { height: 30px; }
+.mnav-actions { margin-left: 0; justify-self: end; }
+.mnav-trigger { color: var(--ald-ink); font-size: 10.5px; letter-spacing: 0.1em; }
+.mnav-trigger:hover, .mnav-item.is-open .mnav-trigger { color: var(--ald-mid); }
+.btn.mnav-cta { border: 0; background: none; color: var(--ald-ink); padding: 6px 0; min-height: 0; font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.1em; }
+.btn.mnav-cta:hover { color: var(--ald-mid); background: none; }
+.mnav-burger span { background: var(--ald-ink); }
+
+/* Strip under the header: ALD's "Queens, NY | date | time" line. */
+.utilbar { top: var(--nav-h); height: var(--util-h); background: var(--ald-strip); border-bottom: 1px solid var(--ald-line); }
+.utilbar-inner { max-width: none; justify-content: center; }
+.utilbar-loc, .utilbar-contact { display: none; }
+.utilbar-live, .utilbar-live .ul-item { color: var(--ald-ink) !important; font-size: 10.5px; letter-spacing: 0.02em; text-transform: none; }
+.utilbar-live .ul-item + .ul-item::before { content: "|"; margin: 0 8px; color: var(--ald-ink); opacity: 1; background: none; width: auto; height: auto; }
+
+/* Flyouts and drawer: white, black, hairlines. */
+.mnav-panel { top: var(--nav-h); background: var(--white); border: 1px solid var(--ald-line); border-top: 0; }
+.fly-rail { border-right-color: var(--ald-line); }
+.fly-eyebrow, .fly-label { color: var(--ald-mid); }
+.fly-head { color: var(--ald-ink); font-size: 1.25rem; }
+.fly-col a { color: var(--ald-ink); }
+.fly-col a:hover { color: var(--ald-mid); }
+.fly-tier { border-color: var(--ald-line); color: var(--ald-ink); }
+.fly-tier:hover { border-color: var(--ald-ink); }
+.fly-tier-name { color: var(--ald-ink) !important; }
+.fly-tier-scale, .fly-tier-line, .fly-caption { color: var(--ald-mid) !important; }
+.fly-media img { border-color: var(--ald-line); }
+.mnav-drawer { background: var(--white); }
+.drawer-group { border-bottom-color: var(--ald-line); }
+.drawer-group > summary, .drawer-group a, .drawer-contact a { color: var(--ald-ink) !important; }
+
+@media (min-width: 861px) {
+  .mnav-groups { display: flex; }
+  .mnav-burger { display: none; }
+}
+@media (max-width: 860px) {
+  .mnav-groups { display: none; }
+  .mnav-burger { display: block; justify-self: end; }
+  .mnav-bar { grid-template-columns: 1fr auto 1fr; }
+  .mnav-actions { grid-column: 3; }
+  .mnav-logo { grid-column: 2; grid-row: 1; }
+  .utilbar-live .ul-item[data-tide-next] { display: none; }
+}
+
+/* Homepage hides the floating glossary tab (it lives in the footer). */
+body.home-ald #glossaryTab { display: none; }
+
+/* ---------- Homepage body ---------- */
+.ald { background: var(--white); color: var(--ald-ink); padding-top: var(--header-h); }
+.ald-hero { position: relative; height: calc(100svh - var(--header-h)); min-height: 520px; overflow: hidden; background: #111; }
+.ald-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ald-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0)); }
+.ald-hero-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(36px, 6vh, 64px); text-align: center; padding-inline: 20px; }
+.ald-hero-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.15; color: #fff; max-width: 26ch; margin: 0 auto 18px; }
+.ald-link { display: inline-block; font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ald-ink); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+.ald-link--light { color: #fff; }
+.ald-link:hover { opacity: .6; }
+
+.ald-about { max-width: 640px; margin: 0 auto; padding: clamp(96px, 12vw, 160px) 24px; text-align: center; }
+.ald-kicker { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ald-mid); margin: 0 0 22px; }
+.ald-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.2; color: var(--ald-ink); margin: 0 0 22px; }
+.ald-body { font-size: 14px; line-height: 1.7; color: var(--ald-mid); max-width: 48ch; margin: 0 auto; }
+
+.ald-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 20px; }
+.ald-tile { display: block; color: var(--ald-ink); text-decoration: none; }
+.ald-tile-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ald-strip); margin-bottom: 14px; }
+.ald-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .4s var(--ease); }
+.ald-tile:hover .ald-tile-img img { opacity: .88; }
+.ald-tile-name { display: block; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
+.ald-tile-note { display: block; font-size: 12px; line-height: 1.5; color: var(--ald-mid); }
+
+.ald-pictures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: clamp(96px, 12vw, 160px) 20px; }
+.ald-pictures figure { margin: 0; }
+.ald-pictures img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+
+.ald-split { display: grid; grid-template-columns: 1fr 1fr; margin: 0 20px 64px; border: 1px solid var(--ald-line); min-height: min(80vh, 760px); }
+.ald-split-img { background: var(--ald-strip); overflow: hidden; }
+.ald-split-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ald-split-body { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 40px 24px 36px; }
+.ald-split-center { margin: auto 0; width: min(330px, 100%); text-align: center; }
+.ald-split-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 1.8vw, 1.7rem); color: var(--ald-ink); margin: 0 0 30px; }
+.ald-mailrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--ald-ink); color: var(--ald-ink); text-decoration: none; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ald-mailrow:hover { opacity: .6; }
+.ald-split-foot { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ald-ink); margin: 0; }
+
+@media (max-width: 860px) {
+  .ald-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ald-tile { scroll-snap-align: start; }
+  .ald-pictures { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ald-pictures figure { scroll-snap-align: start; }
+  .ald-split { grid-template-columns: 1fr; }
+  .ald-split-img { aspect-ratio: 4 / 5; }
+  .ald-split-body { min-height: 360px; }
+}
+
+/* Footer tightened to the ALD row: field-line left, links right, © below. */
+.site-footer--ald { border-top: 0; }
+.ald-inner { padding-top: 0; }
+.ald-inner::before { content: ""; display: block; height: 1px; background: var(--ald-line); margin-bottom: 26px; }
+.ald-signup { margin-bottom: 0; max-width: 330px; }
+.ald-signup .ald-label { display: none; }
+.ald-join { font-size: 12px; color: var(--ald-mid); }
+.ald-note { font-size: 10px; color: #9A9A9A; }
+.site-footer--ald .ald-inner { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; align-items: start; }
+.ald-row { display: contents; }
+.ald-links { justify-self: end; align-self: start; padding-top: 2px; }
+.ald-links a, .ald-glossary { font-family: var(--sans) !important; font-size: 10px; color: #3A3A3A; letter-spacing: 0.1em !important; }
+.ald-copy { grid-column: 1; margin-top: 22px; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ald-ink); }
+@media (max-width: 860px) {
+  .site-footer--ald .ald-inner { grid-template-columns: 1fr; }
+  .ald-links { justify-self: start; margin-top: 28px; }
+}
+body.home-ald { background: var(--white); }
+.site-footer--ald { background: var(--white); }
+.site-footer--ald .ald-inner::before { grid-column: 1 / -1; }
+.site-footer--ald .ald-signup { grid-column: 1; width: 330px; max-width: 100%; }
+.site-footer--ald .ald-links { grid-column: 2; }
+.site-footer--ald .ald-copy { grid-column: 1 / -1; }
+.ald-links a.is-address { font-size: 10px !important; }
+@media (max-width: 860px) {
+  .site-footer--ald .ald-links, .site-footer--ald .ald-signup { grid-column: 1; }
+}
+.site-footer--ald .ald-inner { max-width: none; width: 100%; padding-inline: clamp(20px, 3vw, 48px); }
