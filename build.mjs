@@ -94,9 +94,9 @@ ${UTILITY}
 ${NAV}
 ${body}
 ${meta.hideNotices ? "" : NOTICES}
+${GLOSSARY}
 ${FOOTER}
 ${COOKIE}
-${GLOSSARY}
 ${SCRIPTS}
 </body>
 </html>

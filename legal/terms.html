@@ -178,50 +178,6 @@
   </div>
 </section>
 
-<!-- ===================== FOOTER (Aimé Leon Dore model, Dec 2026) =====================
-     Quiet, light, small: one sign-up line, one row of links, the copyright.
-     The sign-up is a mailto link, not a field: the site has no forms. -->
-<footer class="site-footer site-footer--ald">
-  <div class="ald-inner">
-    <div class="ald-signup">
-      <p class="ald-label">Subscribe for dates and releases</p>
-      <a class="ald-join" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Join%20the%20list&amp;body=Please%20add%20me%20to%20the%20Otoro%20Club%20list.">Email us to join the list <span aria-hidden="true">&rarr;</span></a>
-      <p class="ald-note">Ceremony dates, pop-ups and the caviar release, sent before the calendar fills.</p>
-    </div>
-
-    <div class="ald-row">
-      <nav class="ald-links" aria-label="Footer">
-        <a href="/menu">Catering</a>
-        <a href="/products">Products</a>
-        <a href="/occasions/partnerships">Brand Partnerships</a>
-        <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">Contact</a>
-        <a href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">Instagram</a>
-        <a href="/legal/privacy">Legal &amp; Privacy</a>
-        <a href="/legal/terms">Terms</a>
-        <a href="/legal/cancellation">Cancellation</a>
-        <a href="/legal/food-safety-allergens">Food Safety</a>
-        <a href="/legal/accessibility">Accessibility</a>
-        <a href="#" data-cookie-manage>Cookies</a>
-        <button type="button" class="ald-glossary" data-glossary-open>Sushi Glossary</button>
-      </nav>
-      <p class="ald-copy">&copy; 2026 Otoro Club &middot; La Jolla, Calif.</p>
-    </div>
-  </div>
-</footer>
-
-<!-- ===================== COOKIE CONSENT (§7) =====================
-     Cream strip, bottom, above the mobile CTA. Choice persists in
-     localStorage (otoro.cookieConsent); analytics load only after Accept.
-     Hidden by default; script.js reveals it when no choice is stored. -->
-<div class="cookiebar" id="cookiebar" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
-  <p class="cookiebar-text">We use a small set of cookies to understand how the site is used. You can decline non-essential cookies, manage them, or accept.</p>
-  <div class="cookiebar-actions">
-    <button type="button" class="btn btn--sm btn--quiet" data-cookie="decline">Decline</button>
-    <a class="btn btn--sm btn--quiet" href="/legal/cookies" data-cookie="manage">Manage</a>
-    <button type="button" class="btn btn--sm" data-cookie="accept">Accept</button>
-  </div>
-</div>
-
 <!-- ===================== SUSHI GLOSSARY (flyout) =====================
      Mounted globally by build.mjs, so it exists on every route.
 
@@ -432,6 +388,94 @@
   }
 }
 </script>
+
+<!-- ===================== FOOTER (§6) =====================
+     Dec 16 2026: Kevin restored the brand-2027 footer over the ALD hairline
+     footer. Copy updated to the current canon (culinary experience brand,
+     Catering / Products / Brand Partnerships, no sushi displays). -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="foot-brand">
+      <img class="foot-lock" src="/assets/brand-2027/logo-on-green.svg" alt="Otoro Club" height="42" />
+      <p class="foot-boiler">A culinary experience brand from La Jolla, California. Live tuna ceremonies, gyotaku prints, and Otoro Club caviar.</p>
+      <img class="foot-crest" src="/assets/brand-2027/crest.svg" alt="" width="46" height="73" />
+    </div>
+
+    <nav class="foot-col" aria-label="The Ceremony">
+      <p class="foot-head">The Ceremony</p>
+      <a href="/ceremony">Overview</a>
+      <a href="/ceremony/run-of-show">Run of show</a>
+      <a href="/ceremony/included">What is included</a>
+      <a href="/ceremony/food-safety">Food safety</a>
+    </nav>
+    <nav class="foot-col" aria-label="Catering &amp; Products">
+      <p class="foot-head">Catering &amp; Products</p>
+      <a href="/menu">Catering</a>
+      <a href="/menu#ceremony">The perfect ceremony</a>
+      <a href="/menu#alternative">Alternative menus</a>
+      <a href="/products">Products</a>
+      <a href="/products#caviar">Caviar</a>
+      <a href="/products#gyotaku">Gyotaku prints</a>
+    </nav>
+    <nav class="foot-col" aria-label="Brand Partnerships">
+      <p class="foot-head">Brand Partnerships</p>
+      <a href="/occasions/partnerships">Venues &amp; hotels</a>
+      <a href="/occasions/corporate">Brand activations</a>
+      <a href="/occasions/private-events">Private events</a>
+      <a href="/occasions/weddings">Weddings</a>
+    </nav>
+    <nav class="foot-col" aria-label="About">
+      <p class="foot-head">About</p>
+      <a href="/about">Who we are</a>
+      <a href="/about/team">The team</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/faq">FAQ</a>
+      <a href="/about/press">Press &amp; media kit</a>
+      <!-- Second entry point to the flyout, at every width. -->
+      <button type="button" class="foot-glossary" data-glossary-open>Sushi Glossary</button>
+    </nav>
+    <nav class="foot-col" aria-label="Plan an event">
+      <p class="foot-head">Plan an Event</p>
+      <a href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
+      <a href="/ceremony/food-safety#venue">Venue requirements</a>
+      <a href="/legal/cancellation">Deposits &amp; cancellation</a>
+      <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
+    </nav>
+  </div>
+
+  <div class="footer-legal">
+    <nav class="legal-links" aria-label="Legal">
+      <a href="/legal/privacy">Privacy Policy</a>
+      <a href="/legal/terms">Terms of Service</a>
+      <a href="/legal/accessibility">Accessibility</a>
+      <a href="/legal/food-safety-allergens">Food Safety &amp; Allergens</a>
+      <a href="/legal/cancellation">Cancellation Policy</a>
+      <a href="#" data-cookie-manage>Cookie Preferences</a>
+    </nav>
+    <p class="legal-meta">
+      <a class="is-address" href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">@otoroclubsd</a>
+      <span aria-hidden="true">&middot;</span>
+      La Jolla, Calif. &middot; 2026
+    </p>
+  </div>
+
+  <p class="foot-fine">
+    &copy; 2026 Otoro Club LLC. All rights reserved. Otoro Club is a private event catering service and does not operate a restaurant. Every engagement is quoted to the venue, date, and headcount. Photography depicts prior engagements.
+  </p>
+</footer>
+
+<!-- ===================== COOKIE CONSENT (§7) =====================
+     Cream strip, bottom, above the mobile CTA. Choice persists in
+     localStorage (otoro.cookieConsent); analytics load only after Accept.
+     Hidden by default; script.js reveals it when no choice is stored. -->
+<div class="cookiebar" id="cookiebar" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
+  <p class="cookiebar-text">We use a small set of cookies to understand how the site is used. You can decline non-essential cookies, manage them, or accept.</p>
+  <div class="cookiebar-actions">
+    <button type="button" class="btn btn--sm btn--quiet" data-cookie="decline">Decline</button>
+    <a class="btn btn--sm btn--quiet" href="/legal/cookies" data-cookie="manage">Manage</a>
+    <button type="button" class="btn btn--sm" data-cookie="accept">Accept</button>
+  </div>
+</div>
 
 <script src="/script.js" defer></script>
 
