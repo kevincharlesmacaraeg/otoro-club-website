@@ -4185,3 +4185,7 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
   .season-tag { font-size: 8.5px; padding: 6px 8px 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .season-list li { opacity: 1; transform: none; transition: none; } }
+
+/* FAQ tiles: link centred under the answer (Dec 17 2026) */
+.hfaq-text { text-align: center; }
+.hfaq-text > a:last-child { display: table; margin: 4px auto 0; }
