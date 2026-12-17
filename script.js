@@ -690,3 +690,13 @@
   window.addEventListener('resize', sync);
   sync();
 })();
+
+/* Season list: the sold-out nights rise in one after another when scrolled to. */
+(function () {
+  var list = document.querySelector('.season-list');
+  if (!list) return;
+  if (!('IntersectionObserver' in window)) { list.classList.add('is-in'); return; }
+  new IntersectionObserver(function (es, io) {
+    if (es[0].isIntersecting) { list.classList.add('is-in'); io.disconnect(); }
+  }, { threshold: 0.25 }).observe(list);
+})();
