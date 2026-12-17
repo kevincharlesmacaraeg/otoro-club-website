@@ -3431,3 +3431,4 @@ main .offer-list li { padding-left: 0 !important; } main .offer-list li::before 
 main .container.narrow > * { margin-left: auto; margin-right: auto; }
 main .artist-links, main .menu-jump, main .crumb { justify-content: center; text-align: center; }
 main figcaption { text-align: center; }
+.artist-portrait { max-width: 300px !important; margin: 32px auto 36px !important; } .artist-portrait img { width: 100%; height: auto; }
