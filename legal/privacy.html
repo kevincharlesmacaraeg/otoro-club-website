@@ -56,7 +56,7 @@
 </div>
 
 <!-- ===================== NAV ===================== -->
-<!-- Five mega-flyout triggers + a persistent INQUIRE. Opens on hover of a
+<!-- Three mega-flyout triggers (Catering, Products, Brand Partnerships — Dec 2026) + a persistent INQUIRE (email). Opens on hover of a
      trigger, closes on mouseleave of the whole wrapper (cursor can cross the
      gap into the panel). Each trigger is a <button aria-expanded> for keyboard.
      Every label + link is white-space:nowrap (CSS). Below ~1200px the row is
@@ -68,48 +68,14 @@
     </a>
 
     <nav class="mnav-groups" aria-label="Primary">
-      <!-- The Ceremony -->
+      <!-- Catering -->
       <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-ceremony">The Ceremony</button>
-        <div class="mnav-panel" id="fly-ceremony" role="region" aria-label="The Ceremony" hidden>
+        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-catering">Catering</button>
+        <div class="mnav-panel" id="fly-catering" role="region" aria-label="Catering" hidden>
           <div class="fly-inner">
             <div class="fly-rail">
-              <p class="fly-eyebrow">The Ceremony</p>
-              <p class="fly-head">Maguro kaitai, in the room.</p>
-            </div>
-            <div class="fly-links">
-              <div class="fly-col">
-                <p class="fly-label">Overview</p>
-                <a href="/ceremony#room">What happens in the room</a>
-                <a href="/ceremony#movements">The four movements</a>
-                <a href="/ceremony#cuts">The cuts, in sequence</a>
-                <a href="/ceremony#itamae">The itamae</a>
-                <a href="/ceremony/cutter">The Cutter</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Detail</p>
-                <a href="/ceremony/run-of-show">Run of show</a>
-                <a href="/ceremony/included">What is included</a>
-                <a href="/ceremony/food-safety#load-out">Setup &amp; load-out</a>
-                <a href="/ceremony/food-safety">Food safety &amp; permitting</a>
-              </div>
-            </div>
-            <div class="fly-media">
-              <img src="/assets/library/full/world-auto-haus5.jpg" alt="The team lifting a whole bluefin onto the board." loading="lazy" />
-              <p class="fly-caption">forty minutes. one bluefin. no back-of-house.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Menu -->
-      <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-menu">Menu</button>
-        <div class="mnav-panel" id="fly-menu" role="region" aria-label="Menu" hidden>
-          <div class="fly-inner">
-            <div class="fly-rail">
-              <p class="fly-eyebrow">Menu</p>
-              <p class="fly-head">Ceremonies, stations, and the card.</p>
+              <p class="fly-eyebrow">Catering</p>
+              <p class="fly-head">A whole fish, cut in the room.</p>
             </div>
             <div class="fly-tiers">
               <a class="fly-tier" href="/menu#ceremonies">
@@ -130,42 +96,70 @@
             </div>
             <div class="fly-col fly-col--also">
               <p class="fly-label">Also</p>
-              <a href="/menu#stations">Stations &amp; lighter formats</a>
-              <a href="/menu#smaller">Smaller parties</a>
-              <a href="/menu#appetizers">The appetizer card</a>
-              <a href="/menu#additions">Additions</a>
+              <a href="/menu">The full menu</a>
+              <a href="/menu#stations">Stations &amp; handroll bar</a>
+              <a href="/menu#smaller">Private chef &amp; displays</a>
+              <a href="/ceremony">How the ceremony works</a>
+              <a href="/ceremony/included">What is included</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Occasions -->
+      <!-- Products -->
       <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-occasions">Occasions</button>
-        <div class="mnav-panel" id="fly-occasions" role="region" aria-label="Occasions" hidden>
+        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-products">Products</button>
+        <div class="mnav-panel" id="fly-products" role="region" aria-label="Products" hidden>
           <div class="fly-inner">
             <div class="fly-rail">
-              <p class="fly-eyebrow">Occasions</p>
-              <p class="fly-head">Where the ceremony travels.</p>
+              <p class="fly-eyebrow">Products</p>
+              <p class="fly-head">What stays after the fish.</p>
+            </div>
+            <div class="fly-links">
+              <div class="fly-col">
+                <p class="fly-label">Available</p>
+                <a href="/products#gyotaku">Gyotaku prints</a>
+                <a href="/products#artist">The artist, Jacelyn Rene</a>
+              </div>
+              <div class="fly-col">
+                <p class="fly-label">Coming soon</p>
+                <a href="/products#caviar">Caviar</a>
+              </div>
+            </div>
+            <div class="fly-media">
+              <img src="/assets/photos/gyotaku-pompano.jpg" alt="An original pompano gyotaku by Jacelyn Rene, framed on a gallery wall." loading="lazy" />
+              <p class="fly-caption">pompano, printed by hand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Partnerships -->
+      <div class="mnav-item">
+        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-partners">Brand Partnerships</button>
+        <div class="mnav-panel" id="fly-partners" role="region" aria-label="Brand Partnerships" hidden>
+          <div class="fly-inner">
+            <div class="fly-rail">
+              <p class="fly-eyebrow">Brand Partnerships</p>
+              <p class="fly-head">The fish is the programming.</p>
             </div>
             <div class="fly-links fly-links--three">
               <div class="fly-col">
-                <p class="fly-label">Private</p>
-                <a href="/occasions/private-events">Private events</a>
-                <a href="/occasions/private-events#milestone">Milestone dinners</a>
-                <a href="/occasions/weddings">Weddings</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Business</p>
-                <a href="/occasions/corporate">Corporate evenings</a>
+                <p class="fly-label">Brands</p>
                 <a href="/occasions/corporate#brand">Brand activations</a>
                 <a href="/occasions/corporate#client">Client dinners</a>
+                <a href="/occasions/corporate">Corporate evenings</a>
               </div>
               <div class="fly-col">
-                <p class="fly-label">Partners</p>
+                <p class="fly-label">Venues</p>
                 <a href="/occasions/partnerships">Venues &amp; hotels</a>
                 <a href="/occasions/partnerships#chefs">Resident chefs</a>
                 <a href="/occasions/partnerships#preferred">Preferred vendor</a>
+              </div>
+              <div class="fly-col">
+                <p class="fly-label">Private</p>
+                <a href="/occasions/private-events">Private events</a>
+                <a href="/occasions/weddings">Weddings</a>
               </div>
             </div>
             <div class="fly-media">
@@ -175,78 +169,10 @@
           </div>
         </div>
       </div>
-
-      <!-- About -->
-      <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-about">About</button>
-        <div class="mnav-panel" id="fly-about" role="region" aria-label="About" hidden>
-          <div class="fly-inner">
-            <div class="fly-rail">
-              <p class="fly-eyebrow">About</p>
-              <p class="fly-head">The fish is the invitation.</p>
-            </div>
-            <div class="fly-links fly-links--three">
-              <div class="fly-col">
-                <p class="fly-label">Otoro Club</p>
-                <a href="/about">Who we are</a>
-                <a href="/about/team">The team</a>
-                <a href="/#community">The Community</a>
-                <a href="/about#service-area">Service area</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Media</p>
-                <a href="/gallery">Gallery</a>
-                <a href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">Instagram</a>
-                <a href="/about/press">Press &amp; media kit</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Practical</p>
-                <a href="/faq">FAQ</a>
-                <a href="/legal/food-safety-allergens">Food safety &amp; allergens</a>
-                <a href="/inquire">Contact</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Plan an Event -->
-      <div class="mnav-item">
-        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-plan">Plan an Event</button>
-        <div class="mnav-panel" id="fly-plan" role="region" aria-label="Plan an Event" hidden>
-          <div class="fly-inner">
-            <div class="fly-rail">
-              <p class="fly-eyebrow">Plan an Event</p>
-              <p class="fly-head">Inquire about a date.</p>
-            </div>
-            <div class="fly-links">
-              <div class="fly-col">
-                <p class="fly-label">Start</p>
-                <a href="/inquire">Inquire by email</a>
-                <a href="/inquire#date">What we need</a>
-                <a href="/journey">Design your journey</a>
-              </div>
-              <div class="fly-col">
-                <p class="fly-label">Before you book</p>
-                <a href="/inquire#what-we-need">What we need from you</a>
-                <a href="/ceremony/food-safety#venue">Venue requirements</a>
-                <a href="/legal/cancellation#deposits">Deposits &amp; headcount</a>
-                <a href="/legal/cancellation">Cancellation policy</a>
-              </div>
-            </div>
-            <div class="fly-contact">
-              <p class="fly-label">Contact</p>
-              <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
-              <a class="is-address" href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">@otoroclubsd</a>
-              <a class="btn btn--sm" href="/inquire">Inquire</a>
-            </div>
-          </div>
-        </div>
-      </div>
     </nav>
 
     <div class="mnav-actions">
-      <a class="btn btn--sm btn--ghost mnav-cta" href="/inquire">Inquire</a>
+      <a class="btn btn--sm btn--ghost mnav-cta" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
       <button class="mnav-burger" id="mnavBurger" aria-expanded="false" aria-controls="mnavDrawer" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -254,54 +180,32 @@
   </div>
 </header>
 
-<!-- Burger drawer (≤1200px) — same groups as accordion sections. -->
+<!-- Burger drawer (≤1200px) — same three groups as accordion sections. -->
 <div class="mnav-drawer" id="mnavDrawer" hidden>
   <nav class="drawer-inner" aria-label="Mobile">
     <details class="drawer-group">
-      <summary>The Ceremony</summary>
-      <a href="/ceremony">Overview</a>
-      <a href="/ceremony/cutter">The Cutter</a>
-      <a href="/ceremony/run-of-show">Run of show</a>
-      <a href="/ceremony/included">What is included</a>
-      <a href="/ceremony/food-safety">Food safety &amp; permitting</a>
-    </details>
-    <details class="drawer-group">
-      <summary>Menu</summary>
+      <summary>Catering</summary>
       <a href="/menu">The full menu</a>
       <a href="/menu#ceremonies">Ceremonies</a>
-      <a href="/menu#stations">Stations &amp; lighter formats</a>
-      <a href="/menu#smaller">Smaller parties</a>
-      <a href="/menu#appetizers">Appetizers</a>
-      <a href="/menu#additions">Additions</a>
+      <a href="/menu#stations">Stations &amp; handroll bar</a>
+      <a href="/menu#smaller">Private chef &amp; displays</a>
+      <a href="/ceremony">How the ceremony works</a>
     </details>
     <details class="drawer-group">
-      <summary>Occasions</summary>
-      <a href="/occasions">Overview</a>
+      <summary>Products</summary>
+      <a href="/products#gyotaku">Gyotaku prints</a>
+      <a href="/products#artist">The artist, Jacelyn Rene</a>
+      <a href="/products#caviar">Caviar, coming soon</a>
+    </details>
+    <details class="drawer-group">
+      <summary>Brand Partnerships</summary>
+      <a href="/occasions/corporate#brand">Brand activations</a>
+      <a href="/occasions/partnerships">Venues &amp; hotels</a>
+      <a href="/occasions/corporate#client">Client dinners</a>
       <a href="/occasions/private-events">Private events</a>
       <a href="/occasions/weddings">Weddings</a>
-      <a href="/occasions/corporate">Corporate</a>
-      <a href="/occasions/partnerships">Partnerships</a>
     </details>
-    <details class="drawer-group">
-      <summary>About</summary>
-      <a href="/about">Who we are</a>
-      <a href="/about/team">The team</a>
-      <a href="/gallery">Gallery</a>
-      <a href="/faq">FAQ</a>
-      <a href="/about/press">Press &amp; media kit</a>
-    </details>
-    <details class="drawer-group">
-      <summary>Plan an Event</summary>
-      <a href="/inquire">Inquire by email</a>
-      <a href="/journey">Design your journey</a>
-      <a href="/ceremony/food-safety#venue">Venue requirements</a>
-      <a href="/legal/cancellation">Deposits &amp; cancellation</a>
-    </details>
-    <a class="btn drawer-cta" href="/inquire">Inquire</a>
-    <!-- The glossary's floating rail tab is hidden on phones (it sat on top of
-         body copy and swallowed swipes on the photo carousels). This is its
-         mobile entry point instead. script.js binds every [data-glossary-open]. -->
-    <button type="button" class="drawer-glossary" data-glossary-open>Sushi Glossary</button>
+    <a class="btn drawer-cta" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
     <p class="drawer-contact">
       <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
     </p>
@@ -363,69 +267,35 @@
   </div>
 </section>
 
-<!-- ===================== FOOTER (§6) ===================== -->
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="foot-brand">
-      <img class="foot-lock" src="/assets/brand-2027/logo-on-green.svg" alt="Otoro Club" height="42" />
-      <p class="foot-boiler">A seafood social club in La Jolla &mdash; tuna-cutting ceremonies, sushi display installs, and a running series of popups.</p>
-      <img class="foot-crest" src="/assets/brand-2027/crest.svg" alt="" width="46" height="73" />
+<!-- ===================== FOOTER (Aimé Leon Dore model, Dec 2026) =====================
+     Quiet, light, small: one sign-up line, one row of links, the copyright.
+     The sign-up is a mailto link, not a field: the site has no forms. -->
+<footer class="site-footer site-footer--ald">
+  <div class="ald-inner">
+    <div class="ald-signup">
+      <p class="ald-label">Subscribe for dates and releases</p>
+      <a class="ald-join" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Join%20the%20list&amp;body=Please%20add%20me%20to%20the%20Otoro%20Club%20list.">Email us to join the list <span aria-hidden="true">&rarr;</span></a>
+      <p class="ald-note">Ceremony dates, pop-ups and the caviar release, sent before the calendar fills.</p>
     </div>
 
-    <nav class="foot-col" aria-label="The Ceremony">
-      <p class="foot-head">The Ceremony</p>
-      <a href="/ceremony">Overview</a>
-      <a href="/ceremony/run-of-show">Run of show</a>
-      <a href="/ceremony/included">What is included</a>
-      <a href="/ceremony/food-safety">Food safety</a>
-    </nav>
-    <nav class="foot-col" aria-label="Menu &amp; Occasions">
-      <p class="foot-head">Menu &amp; Occasions</p>
-      <a href="/menu">Menu</a>
-      <a href="/occasions">Occasions</a>
-      <a href="/occasions/weddings">Weddings</a>
-      <a href="/occasions/corporate">Corporate</a>
-      <a href="/occasions/partnerships">Partnerships</a>
-    </nav>
-    <nav class="foot-col" aria-label="About">
-      <p class="foot-head">About</p>
-      <a href="/about">Who we are</a>
-      <a href="/about/team">The team</a>
-      <a href="/#community">The Community</a>
-      <a href="/gallery">Gallery</a>
-      <a href="/faq">FAQ</a>
-      <a href="/about/press">Press &amp; media kit</a>
-      <!-- Second entry point to the flyout, at every width. -->
-      <button type="button" class="foot-glossary" data-glossary-open>Sushi Glossary</button>
-    </nav>
-    <nav class="foot-col" aria-label="Plan an event">
-      <p class="foot-head">Plan an Event</p>
-      <a href="/inquire">Inquire</a>
-      <a href="/ceremony/food-safety#venue">Venue requirements</a>
-      <a href="/legal/cancellation">Deposits &amp; cancellation</a>
-      <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
-    </nav>
+    <div class="ald-row">
+      <nav class="ald-links" aria-label="Footer">
+        <a href="/menu">Catering</a>
+        <a href="/products">Products</a>
+        <a href="/occasions/partnerships">Brand Partnerships</a>
+        <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">Contact</a>
+        <a href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">Instagram</a>
+        <a href="/legal/privacy">Legal &amp; Privacy</a>
+        <a href="/legal/terms">Terms</a>
+        <a href="/legal/cancellation">Cancellation</a>
+        <a href="/legal/food-safety-allergens">Food Safety</a>
+        <a href="/legal/accessibility">Accessibility</a>
+        <a href="#" data-cookie-manage>Cookies</a>
+        <button type="button" class="ald-glossary" data-glossary-open>Sushi Glossary</button>
+      </nav>
+      <p class="ald-copy">&copy; 2026 Otoro Club &middot; La Jolla, Calif.</p>
+    </div>
   </div>
-
-  <div class="footer-legal">
-    <nav class="legal-links" aria-label="Legal">
-      <a href="/legal/privacy">Privacy Policy</a>
-      <a href="/legal/terms">Terms of Service</a>
-      <a href="/legal/accessibility">Accessibility</a>
-      <a href="/legal/food-safety-allergens">Food Safety &amp; Allergens</a>
-      <a href="/legal/cancellation">Cancellation Policy</a>
-      <a href="#" data-cookie-manage>Cookie Preferences</a>
-    </nav>
-    <p class="legal-meta">
-      <a class="is-address" href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">@otoroclubsd</a>
-      <span aria-hidden="true">&middot;</span>
-      La Jolla, Calif. &middot; 2026
-    </p>
-  </div>
-
-  <p class="foot-fine">
-    &copy; 2026 Otoro Club LLC. All rights reserved. Otoro Club is a private event catering service; we do not operate a restaurant and do not sell fish at retail. Every engagement is quoted to the venue, date, and headcount. Photography depicts prior engagements.
-  </p>
 </footer>
 
 <!-- ===================== COOKIE CONSENT (§7) =====================

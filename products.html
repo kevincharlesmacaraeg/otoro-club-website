@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Products — Otoro Club</title>
+<meta name="description" content="Gyotaku prints by Jacelyn Rene, taken from the fish at your table and hand signed. Otoro Club caviar is coming soon." />
+<link rel="canonical" href="https://otoroclub.com/products" />
+
+<!-- Display serif carries headlines above the fold — preload so H1 paints
+     without a swap. Body/UI is Arial (system), so no body-font fetch. The
+     Hamilton @ glyph renders as an ENVELOPE — every email / handle / URL on
+     this site is set in Arial via .is-address, never a Hamilton face. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" />
+<meta name="theme-color" content="#1C3E28" />
+
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" />
+<link rel="icon" href="/assets/icon-512.png" sizes="512x512" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Products — Otoro Club" />
+<meta property="og:description" content="Gyotaku prints by Jacelyn Rene, taken from the fish at your table and hand signed. Otoro Club caviar is coming soon." />
+<meta property="og:image" content="https://otoroclub.com/assets/og-image.jpg" />
+<meta property="og:url" content="https://otoroclub.com/products" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="stylesheet" href="/styles.css" />
+
+
+</head>
+<body id="top">
+<!-- Utility bar. Both contact strings are Arial (.is-address) — never a Hamilton
+     face, or the @ draws as an envelope. -->
+<div class="utilbar">
+  <div class="utilbar-inner">
+    <span class="utilbar-loc">La Jolla, Calif.</span>
+    <!-- Live conditions at Windansea: NOAA tide predictions (station 9410230,
+         La Jolla / Scripps Pier) + Open-Meteo marine wave height. Filled by
+         script.js; stays a plain clock if either feed is down. -->
+    <p class="utilbar-live" data-conditions aria-live="off">
+      <span class="ul-item ul-place">Windansea</span>
+      <span class="ul-item" data-tide hidden></span>
+      <span class="ul-item" data-tide-next hidden></span>
+      <span class="ul-item" data-surf hidden></span>
+      <span class="ul-item" data-clock></span>
+    </p>
+    <span class="utilbar-contact">
+      <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
+      <span class="utilbar-dot" aria-hidden="true">&middot;</span>
+      <a class="is-address" href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">@otoroclubsd</a>
+    </span>
+  </div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<!-- Three mega-flyout triggers (Catering, Products, Brand Partnerships — Dec 2026) + a persistent INQUIRE (email). Opens on hover of a
+     trigger, closes on mouseleave of the whole wrapper (cursor can cross the
+     gap into the panel). Each trigger is a <button aria-expanded> for keyboard.
+     Every label + link is white-space:nowrap (CSS). Below ~1200px the row is
+     hidden and the burger drawer takes over. -->
+<header class="mnav" id="mnav" data-flyout>
+  <div class="mnav-bar">
+    <a href="/" class="mnav-logo" aria-label="Otoro Club — home">
+      <img src="/assets/brand-2027/logo-on-green.svg" alt="Otoro Club" height="40" />
+    </a>
+
+    <nav class="mnav-groups" aria-label="Primary">
+      <!-- Catering -->
+      <div class="mnav-item">
+        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-catering">Catering</button>
+        <div class="mnav-panel" id="fly-catering" role="region" aria-label="Catering" hidden>
+          <div class="fly-inner">
+            <div class="fly-rail">
+              <p class="fly-eyebrow">Catering</p>
+              <p class="fly-head">A whole fish, cut in the room.</p>
+            </div>
+            <div class="fly-tiers">
+              <a class="fly-tier" href="/menu#ceremonies">
+                <span class="fly-tier-name">Deluxe Bluefin Ceremony</span>
+                <span class="fly-tier-scale">130&ndash;200 guests</span>
+                <span class="fly-tier-line">A whole bluefin, and the full crew behind it.</span>
+              </a>
+              <a class="fly-tier" href="/menu#ceremonies">
+                <span class="fly-tier-name">Bluefin&aacute; Bluefin Ceremony</span>
+                <span class="fly-tier-scale">50&ndash;100 guests</span>
+                <span class="fly-tier-line">The balance of the fish, portioned for the host.</span>
+              </a>
+              <a class="fly-tier" href="/menu#ceremonies">
+                <span class="fly-tier-name">Bigeye Tuna Ceremony</span>
+                <span class="fly-tier-scale">50&ndash;70 guests</span>
+                <span class="fly-tier-line">The same sequence, on a smaller frame.</span>
+              </a>
+            </div>
+            <div class="fly-col fly-col--also">
+              <p class="fly-label">Also</p>
+              <a href="/menu">The full menu</a>
+              <a href="/menu#stations">Stations &amp; handroll bar</a>
+              <a href="/menu#smaller">Private chef &amp; displays</a>
+              <a href="/ceremony">How the ceremony works</a>
+              <a href="/ceremony/included">What is included</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="mnav-item">
+        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-products">Products</button>
+        <div class="mnav-panel" id="fly-products" role="region" aria-label="Products" hidden>
+          <div class="fly-inner">
+            <div class="fly-rail">
+              <p class="fly-eyebrow">Products</p>
+              <p class="fly-head">What stays after the fish.</p>
+            </div>
+            <div class="fly-links">
+              <div class="fly-col">
+                <p class="fly-label">Available</p>
+                <a href="/products#gyotaku">Gyotaku prints</a>
+                <a href="/products#artist">The artist, Jacelyn Rene</a>
+              </div>
+              <div class="fly-col">
+                <p class="fly-label">Coming soon</p>
+                <a href="/products#caviar">Caviar</a>
+              </div>
+            </div>
+            <div class="fly-media">
+              <img src="/assets/photos/gyotaku-pompano.jpg" alt="An original pompano gyotaku by Jacelyn Rene, framed on a gallery wall." loading="lazy" />
+              <p class="fly-caption">pompano, printed by hand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Partnerships -->
+      <div class="mnav-item">
+        <button type="button" class="mnav-trigger" aria-expanded="false" aria-controls="fly-partners">Brand Partnerships</button>
+        <div class="mnav-panel" id="fly-partners" role="region" aria-label="Brand Partnerships" hidden>
+          <div class="fly-inner">
+            <div class="fly-rail">
+              <p class="fly-eyebrow">Brand Partnerships</p>
+              <p class="fly-head">The fish is the programming.</p>
+            </div>
+            <div class="fly-links fly-links--three">
+              <div class="fly-col">
+                <p class="fly-label">Brands</p>
+                <a href="/occasions/corporate#brand">Brand activations</a>
+                <a href="/occasions/corporate#client">Client dinners</a>
+                <a href="/occasions/corporate">Corporate evenings</a>
+              </div>
+              <div class="fly-col">
+                <p class="fly-label">Venues</p>
+                <a href="/occasions/partnerships">Venues &amp; hotels</a>
+                <a href="/occasions/partnerships#chefs">Resident chefs</a>
+                <a href="/occasions/partnerships#preferred">Preferred vendor</a>
+              </div>
+              <div class="fly-col">
+                <p class="fly-label">Private</p>
+                <a href="/occasions/private-events">Private events</a>
+                <a href="/occasions/weddings">Weddings</a>
+              </div>
+            </div>
+            <div class="fly-media">
+              <img src="/assets/library/full/kiku-room1.jpg" alt="Guests in the room during an engagement." loading="lazy" />
+              <p class="fly-caption">the room, mid-service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mnav-actions">
+      <a class="btn btn--sm btn--ghost mnav-cta" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
+      <button class="mnav-burger" id="mnavBurger" aria-expanded="false" aria-controls="mnavDrawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Burger drawer (≤1200px) — same three groups as accordion sections. -->
+<div class="mnav-drawer" id="mnavDrawer" hidden>
+  <nav class="drawer-inner" aria-label="Mobile">
+    <details class="drawer-group">
+      <summary>Catering</summary>
+      <a href="/menu">The full menu</a>
+      <a href="/menu#ceremonies">Ceremonies</a>
+      <a href="/menu#stations">Stations &amp; handroll bar</a>
+      <a href="/menu#smaller">Private chef &amp; displays</a>
+      <a href="/ceremony">How the ceremony works</a>
+    </details>
+    <details class="drawer-group">
+      <summary>Products</summary>
+      <a href="/products#gyotaku">Gyotaku prints</a>
+      <a href="/products#artist">The artist, Jacelyn Rene</a>
+      <a href="/products#caviar">Caviar, coming soon</a>
+    </details>
+    <details class="drawer-group">
+      <summary>Brand Partnerships</summary>
+      <a href="/occasions/corporate#brand">Brand activations</a>
+      <a href="/occasions/partnerships">Venues &amp; hotels</a>
+      <a href="/occasions/corporate#client">Client dinners</a>
+      <a href="/occasions/private-events">Private events</a>
+      <a href="/occasions/weddings">Weddings</a>
+    </details>
+    <a class="btn drawer-cta" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Inquire</a>
+    <p class="drawer-contact">
+      <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">reservations@otoroclub.com</a>
+    </p>
+  </nav>
+</div>
+
+<main>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Products</p>
+      <h1 class="display">What stays after the fish.</h1>
+      <p class="lede">
+        Things made from the table, and for it. Gyotaku prints by our featured
+        artist, and Otoro Club caviar, coming soon.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== GYOTAKU PRINTS ===================== -->
+  <section class="section s--cream" id="gyotaku" aria-labelledby="gyoH">
+    <div class="container narrow reveal">
+      <p class="label">I. Gyotaku prints</p>
+      <hr class="rule" />
+      <h2 id="gyoH" class="display">A print of the exact fish.</h2>
+      <div class="about-body">
+        <p class="lede">
+          Gyotaku is the Japanese practice of printing directly from a fish.
+        </p>
+        <p>
+          Jacelyn Rene works in the room during the ceremony and takes the
+          print from the fish your guests are eating. Each piece is a single
+          impression of a single fish, hand signed, and finished in watercolor
+          where she chooses. Prints are added to a ceremony, and five are made
+          per event.
+        </p>
+      </div>
+
+      <figure class="artist-figure artist-figure--portrait" style="margin-top:calc(var(--gap) * 1.6);">
+        <img src="/assets/photos/gyotaku-pompano.jpg" alt="An original pompano gyotaku by Jacelyn Rene, framed above a low white console." loading="lazy" width="1000" height="1250" />
+        <figcaption class="artist-caption">Original pompano gyotaku, Jacelyn Rene.</figcaption>
+      </figure>
+
+      <p class="format-cta" style="text-align:center;margin-top:calc(var(--gap) * 1.6);">
+        <a class="btn" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Gyotaku%20prints&amp;body=Date%3A%0AGuests%3A%0AVenue%3A%0A">Add prints to a ceremony</a>
+      </p>
+      <p class="email-plain" style="text-align:center;">
+        Original prints and watercolors are also in
+        <a href="https://www.jacelynrene.com/shop" target="_blank" rel="noopener" style="color:var(--ink);border-bottom:1px solid var(--gold-deep);padding-bottom:2px;">Jacelyn&rsquo;s shop</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== THE ARTIST ===================== -->
+  <section class="section s--navy" id="artist" aria-labelledby="artistH">
+    <div class="container narrow reveal">
+      <p class="label">The artist</p>
+      <hr class="rule" />
+      <h2 id="artistH" class="display">Jacelyn Rene</h2>
+      <p class="artist-subhead label" style="color:var(--gold);">Gyotaku &amp; Watercolor</p>
+      <div class="about-body">
+        <p>
+          Jacelyn Rene is a gyotaku and watercolor artist based in St.
+          Petersburg, Florida. She grew up on Florida&rsquo;s Gulf Coast and
+          spent a decade in the Florida Keys, freediving and spearfishing.
+        </p>
+        <p>
+          After moving to San Diego she came back to art through watercolor,
+          and then found gyotaku. She makes her impressions live, at tuna
+          carvings and omakase dinners, and enhances select pieces in
+          watercolor.
+        </p>
+        <p>
+          Her selected exhibitions and collaborations include ART San Diego
+          2024, a custom gyotaku for the 2026 menu at Akiko&rsquo;s in San
+          Francisco, and a live demonstration on Daytime (WFLA News Channel 8).
+        </p>
+      </div>
+      <p class="artist-links">
+        <a href="https://www.jacelynrene.com/shop" target="_blank" rel="noopener">jacelynrene.com/shop</a>
+        <a class="is-address" href="https://www.instagram.com/jacelynnrene/" target="_blank" rel="noopener">Instagram @jacelynnrene</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== CAVIAR ===================== -->
+  <section class="section s--cream" id="caviar" aria-labelledby="cavH">
+    <div class="container reveal cta-band">
+      <p class="label" style="text-align:center;">II. Coming soon</p>
+      <hr class="rule is-centered" />
+      <h2 id="cavH" class="display centered">Caviar.</h2>
+      <p class="lede centered" style="max-width:46ch;">
+        Otoro Club caviar is on its way. Join the list and we will write when
+        it is ready.
+      </p>
+      <p style="margin-top:calc(var(--gap) * 1.4);"><a class="btn" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Caviar%20list&amp;body=Please%20let%20me%20know%20when%20Otoro%20Club%20caviar%20is%20available.">Join the list</a></p>
+    </div>
+  </section>
+</main>
+<!-- ===================== GUEST NOTICES (§5) ===================== -->
+<section class="notices" aria-label="Guest notices">
+  <div class="notices-inner">
+    <p class="notices-eyebrow">Guest Notices</p>
+    <div class="notices-grid">
+      <p class="notice"><span class="notice-lead">Raw seafood.</span> Engagements serve raw and undercooked fish. Consuming raw or undercooked seafood may increase your risk of foodborne illness, particularly for guests who are pregnant, immunocompromised, elderly, or have certain medical conditions.</p>
+      <p class="notice"><span class="notice-lead">Allergens.</span> Fish, shellfish, soy, sesame, wheat, and egg are present in our service. Notify us in writing of any allergy at least seven days before the engagement. We cannot guarantee an allergen-free environment.</p>
+      <p class="notice"><span class="notice-lead">Sourcing &amp; substitution.</span> Species, cuts, and portioning are subject to availability at market. Where a whole bluefin is unavailable, an equivalent grade may be substituted with notice to the host.</p>
+      <p class="notice"><span class="notice-lead">Photography.</span> Engagements may be photographed for our portfolio. Hosts may opt out in writing before the event date. Alcohol service, where added, requires separate arrangement and licensing.</p>
+    </div>
+    <p class="notices-more"><a href="/legal/food-safety-allergens">Full food safety &amp; allergen notice</a></p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER (Aimé Leon Dore model, Dec 2026) =====================
+     Quiet, light, small: one sign-up line, one row of links, the copyright.
+     The sign-up is a mailto link, not a field: the site has no forms. -->
+<footer class="site-footer site-footer--ald">
+  <div class="ald-inner">
+    <div class="ald-signup">
+      <p class="ald-label">Subscribe for dates and releases</p>
+      <a class="ald-join" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Join%20the%20list&amp;body=Please%20add%20me%20to%20the%20Otoro%20Club%20list.">Email us to join the list <span aria-hidden="true">&rarr;</span></a>
+      <p class="ald-note">Ceremony dates, pop-ups and the caviar release, sent before the calendar fills.</p>
+    </div>
+
+    <div class="ald-row">
+      <nav class="ald-links" aria-label="Footer">
+        <a href="/menu">Catering</a>
+        <a href="/products">Products</a>
+        <a href="/occasions/partnerships">Brand Partnerships</a>
+        <a class="is-address" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Inquiry">Contact</a>
+        <a href="https://www.instagram.com/otoroclubsd/" target="_blank" rel="noopener">Instagram</a>
+        <a href="/legal/privacy">Legal &amp; Privacy</a>
+        <a href="/legal/terms">Terms</a>
+        <a href="/legal/cancellation">Cancellation</a>
+        <a href="/legal/food-safety-allergens">Food Safety</a>
+        <a href="/legal/accessibility">Accessibility</a>
+        <a href="#" data-cookie-manage>Cookies</a>
+        <button type="button" class="ald-glossary" data-glossary-open>Sushi Glossary</button>
+      </nav>
+      <p class="ald-copy">&copy; 2026 Otoro Club &middot; La Jolla, Calif.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== COOKIE CONSENT (§7) =====================
+     Cream strip, bottom, above the mobile CTA. Choice persists in
+     localStorage (otoro.cookieConsent); analytics load only after Accept.
+     Hidden by default; script.js reveals it when no choice is stored. -->
+<div class="cookiebar" id="cookiebar" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
+  <p class="cookiebar-text">We use a small set of cookies to understand how the site is used. You can decline non-essential cookies, manage them, or accept.</p>
+  <div class="cookiebar-actions">
+    <button type="button" class="btn btn--sm btn--quiet" data-cookie="decline">Decline</button>
+    <a class="btn btn--sm btn--quiet" href="/legal/cookies" data-cookie="manage">Manage</a>
+    <button type="button" class="btn btn--sm" data-cookie="accept">Accept</button>
+  </div>
+</div>
+
+<!-- ===================== SUSHI GLOSSARY (flyout) =====================
+     Mounted globally by build.mjs, so it exists on every route.
+
+     Trigger is a tab anchored to the bottom edge, centred (Dec 2026).
+     The panel slides up from the bottom. The cookie bar sits above the
+     tab (higher z-index) until it is answered.
+
+     Content is hardcoded below as JSON (#glossaryData). script.js parses
+     it once and renders the panel body; nothing is fetched. Definitions
+     may carry <em> and are injected as HTML — the data is authored here,
+     never user input. Search matches term + kanji + tag-stripped
+     definition. -->
+
+<button type="button" class="gl-tab" id="glossaryTab" aria-expanded="false" aria-controls="glossaryPanel">
+  <span class="gl-tab-text">Sushi Glossary</span>
+</button>
+
+<div class="gl-backdrop" id="glossaryBackdrop" inert></div>
+
+<aside class="gl-panel" id="glossaryPanel" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle" inert>
+  <div class="gl-head">
+    <div class="gl-head-row">
+      <div>
+        <p class="gl-label">Reference</p>
+        <h2 class="display gl-title" id="glossaryTitle">Sushi Glossary</h2>
+      </div>
+      <button type="button" class="gl-close" id="glossaryClose" aria-label="Close the glossary">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <p class="gl-intro">A counter-side reference to the words worth knowing &mdash; the formats, the fish, the technique, and the etiquette.</p>
+
+    <div class="gl-search-row">
+      <label class="gl-sr-only" for="glossarySearch">Search the glossary</label>
+      <input type="search" id="glossarySearch" class="gl-search" placeholder="Search a term, kanji, or meaning" autocomplete="off" spellcheck="false" />
+      <button type="button" class="gl-clear" id="glossaryClear" aria-label="Clear search" hidden>Clear</button>
+    </div>
+
+    <nav class="gl-jump" id="glossaryJump" aria-label="Glossary categories"></nav>
+  </div>
+
+  <div class="gl-body" id="glossaryBody" tabindex="-1"></div>
+</aside>
+
+<script type="application/json" id="glossaryData">
+{
+  "groups": [
+    {
+      "id": "core",
+      "name": "The core word",
+      "terms": [
+        { "t": "Sushi", "k": "寿司 / 鮨", "d": "Refers to vinegared rice (<em>shari</em>), not raw fish. Any dish built on seasoned sushi rice is sushi. The most common misconception is that “sushi” means “raw fish” — it doesn’t." },
+        { "t": "Sashimi", "k": "刺身", "d": "Sliced raw fish or seafood served <em>without</em> rice. Strictly, it isn’t sushi at all, since there’s no rice. Often served first." }
+      ]
+    },
+    {
+      "id": "formats",
+      "name": "Formats",
+      "terms": [
+        { "t": "Nigiri", "k": "握り", "d": "A hand-pressed oblong of rice with a slice of fish draped over it, usually a dab of wasabi between. Means “grip/squeeze.” The benchmark for judging a chef." },
+        { "t": "Maki / Makizushi", "k": "巻き寿司", "d": "“Rolled sushi.” Rice and fillings rolled in nori with a bamboo mat, then cut. An umbrella term for the sub-types below." },
+        { "t": "Hosomaki", "k": "細巻き", "d": "Thin roll, nori outside, usually one filling (tekka-maki = tuna, kappa-maki = cucumber)." },
+        { "t": "Futomaki", "k": "太巻き", "d": "Fat roll with multiple fillings." },
+        { "t": "Uramaki", "k": "裏巻き", "d": "“Inside-out” roll, rice outside and nori inside. The California roll is uramaki; more of a Western-adapted style." },
+        { "t": "Temaki", "k": "手巻き", "d": "“Hand roll.” A cone of nori filled with rice and ingredients, eaten by hand right away so the seaweed stays crisp. Not cut into pieces." },
+        { "t": "Gunkan-maki", "k": "軍艦巻き", "d": "“Battleship roll.” An oval of rice wrapped in a nori wall that holds loose toppings like roe (ikura) or uni." },
+        { "t": "Chirashi", "k": "ちらし", "d": "“Scattered sushi.” A bowl of sushi rice topped with assorted sashimi and garnishes." },
+        { "t": "Inari / Inarizushi", "k": "稲荷寿司", "d": "Sushi rice stuffed into a pouch of sweet fried tofu (aburaage). Vegetarian, lightly sweet." },
+        { "t": "Oshizushi", "k": "押し寿司", "d": "Pressed sushi shaped in a wooden box mold, then cut into blocks. An Osaka specialty (e.g., battera, pressed mackerel)." },
+        { "t": "Narezushi", "k": "熟れ寿司", "d": "The ancient ancestor of sushi: fish fermented with rice for months. Pungent, historic, rare today." }
+      ]
+    },
+    {
+      "id": "dining",
+      "name": "The dining experience",
+      "terms": [
+        { "t": "Omakase", "k": "お任せ", "d": "“I leave it up to you.” You give the chef the menu and they serve a progression chosen at the board, based on what is best that day. The highest-trust way to eat." },
+        { "t": "Okonomi", "k": "お好み", "d": "The opposite of omakase: you order piece by piece, exactly what you want." },
+        { "t": "Itamae", "k": "板前", "d": "The sushi chef. Literally “in front of the board” (the cutting board). A master craftsman is a <em>shokunin</em>." },
+        { "t": "Tsukeba", "k": "付け場", "d": "The counter workspace where the itamae works." },
+        { "t": "Edomae", "k": "江戸前", "d": "“In front of Edo (old Tokyo).” The classic Tokyo style, historically using Tokyo Bay fish, treating each with curing, marinating, or simmering. The gold-standard tradition." }
+      ]
+    },
+    {
+      "id": "essentials",
+      "name": "Rice, seasoning, and essentials",
+      "terms": [
+        { "t": "Shari / Sumeshi", "k": "シャリ / 酢飯", "d": "The seasoned sushi rice, mixed with vinegar, sugar, and salt. Its temperature and seasoning are what serious chefs obsess over." },
+        { "t": "Neta", "k": "ネタ", "d": "The topping — the fish or seafood over the rice." },
+        { "t": "Nori", "k": "海苔", "d": "Dried, pressed seaweed sheets used to wrap rolls and hand rolls." },
+        { "t": "Wasabi", "k": "山葵", "d": "Pungent green Japanese horseradish. Real wasabi is grated fresh from the rhizome; most restaurants use an imitation. Traditionally placed by the chef between fish and rice, not stirred into soy sauce." },
+        { "t": "Gari", "k": "がり", "d": "Pickled ginger. A palate cleanser eaten <em>between</em> pieces, not piled on top." },
+        { "t": "Shoyu", "k": "醤油", "d": "Soy sauce. Dip the <em>fish</em> side lightly, not the rice, which soaks up too much and falls apart." },
+        { "t": "Nikiri", "k": "煮切り", "d": "A brushed-on sweet soy glaze applied by the chef so you don’t need to dip. When it’s there, don’t add more soy." },
+        { "t": "Murasaki", "k": "むらさき", "d": "Counter slang for soy sauce (“purple”)." },
+        { "t": "Agari", "k": "あがり", "d": "Counter slang for the green tea served at the end." }
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "The fish and seafood (neta)",
+      "subs": [
+        {
+          "name": "Tuna",
+          "terms": [
+            { "t": "Maguro", "k": "鮪", "d": "Tuna, generally the leaner red flesh." },
+            { "t": "Akami", "k": "赤身", "d": "Lean, deep-red tuna from the back. Clean, iron-rich." },
+            { "t": "Chutoro", "k": "中トロ", "d": "Medium-fatty tuna belly. Balanced richness." },
+            { "t": "Otoro", "k": "大トロ", "d": "The fattiest, most marbled belly cut. Buttery, melts on the tongue, most prized." },
+            { "t": "Toro", "k": "トロ", "d": "General term for fatty tuna belly." },
+            { "t": "Negitoro", "k": "ねぎとろ", "d": "Minced fatty tuna with scallion, often in rolls or gunkan." }
+          ]
+        },
+        {
+          "name": "Salmon and roe",
+          "terms": [
+            { "t": "Sake / Shake", "k": "鮭", "d": "Salmon (the fish is “sha-ke”; the rice wine is “sa-ke”). A modern, Norwegian-introduced addition to Japanese sushi." },
+            { "t": "Ikura", "k": "いくら", "d": "Salmon roe. Large glossy orange pearls that pop. Usually served as gunkan." },
+            { "t": "Sujiko", "k": "筋子", "d": "Salmon roe still in the membrane sac, saltier and denser than ikura." }
+          ]
+        },
+        {
+          "name": "Other roe",
+          "terms": [
+            { "t": "Uni", "k": "雲丹", "d": "Sea urchin. Creamy, briny, custard-like. Polarizing and prized; quality varies enormously." },
+            { "t": "Tobiko", "k": "とびこ", "d": "Flying fish roe. Tiny, crunchy, bright orange." },
+            { "t": "Masago", "k": "真砂子", "d": "Capelin roe, similar to tobiko but smaller and cheaper." },
+            { "t": "Kazunoko", "k": "数の子", "d": "Herring roe. Crunchy, often eaten at New Year." },
+            { "t": "Mentaiko / Tarako", "k": "明太子 / 鱈子", "d": "Pollock roe; tarako plain, mentaiko spiced." }
+          ]
+        },
+        {
+          "name": "White fish and silver-skinned",
+          "terms": [
+            { "t": "Hamachi / Buri", "k": "はまち / 鰤", "d": "Yellowtail. Hamachi is younger, buri the mature winter fish; rich and clean." },
+            { "t": "Kanpachi", "k": "間八", "d": "Amberjack. Leaner, firmer cousin of yellowtail." },
+            { "t": "Tai", "k": "鯛", "d": "Sea bream / red snapper. Delicate, slightly sweet, highly esteemed." },
+            { "t": "Hirame", "k": "平目", "d": "Flounder / fluke. Lean, subtle white fish." },
+            { "t": "Engawa", "k": "縁側", "d": "The chewy, fatty muscle along the fin of flounder. A connoisseur’s cut." },
+            { "t": "Suzuki", "k": "鱸", "d": "Japanese sea bass." },
+            { "t": "Saba", "k": "鯖", "d": "Mackerel. Rich, oily, often cured in salt and vinegar (shime-saba)." },
+            { "t": "Aji", "k": "鯵", "d": "Horse mackerel. Silvery, served with ginger and scallion." },
+            { "t": "Iwashi", "k": "鰯", "d": "Sardine. Soft, oily, seasonal." },
+            { "t": "Sanma", "k": "秋刀魚", "d": "Pacific saury. An autumn delicacy." },
+            { "t": "Kohada", "k": "小鰭", "d": "Gizzard shad, a cured silver-skinned fish and a classic test of Edomae skill." },
+            { "t": "Katsuo", "k": "鰹", "d": "Bonito / skipjack. Often lightly seared (tataki style)." }
+          ]
+        },
+        {
+          "name": "Shellfish and cephalopods",
+          "terms": [
+            { "t": "Ebi", "k": "海老", "d": "Shrimp, usually cooked and butterflied." },
+            { "t": "Amaebi", "k": "甘海老", "d": "“Sweet shrimp,” served raw; delicate and sweet." },
+            { "t": "Botan ebi", "k": "牡丹海老", "d": "Large sweet spot prawn." },
+            { "t": "Ika", "k": "烏賊", "d": "Squid. Firm, mild, sometimes scored." },
+            { "t": "Tako", "k": "蛸", "d": "Octopus, usually cooked; firm and chewy." },
+            { "t": "Hotate", "k": "帆立", "d": "Scallop. Sweet, tender, often served raw." },
+            { "t": "Akagai", "k": "赤貝", "d": "Red clam / ark shell. Crunchy, briny." },
+            { "t": "Mirugai", "k": "海松貝", "d": "Giant clam / geoduck. Crunchy, sweet." },
+            { "t": "Kani", "k": "蟹", "d": "Crab. <em>Kani-kama</em> is imitation crab stick." }
+          ]
+        },
+        {
+          "name": "Eel and cooked toppings",
+          "terms": [
+            { "t": "Unagi", "k": "鰻", "d": "Freshwater eel, grilled and glazed with sweet tare (kabayaki). Never served raw." },
+            { "t": "Anago", "k": "穴子", "d": "Saltwater / conger eel. Lighter and more delicate than unagi." },
+            { "t": "Tamago", "k": "玉子", "d": "Sweet layered Japanese omelet served as nigiri. Its subtlety is said to reveal a chef’s skill." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rolls",
+      "name": "Rolls you’ll see on menus",
+      "terms": [
+        { "t": "California roll", "k": "", "d": "Uramaki with crab (or imitation), avocado, cucumber. The gateway roll." },
+        { "t": "Spicy tuna roll", "k": "", "d": "Minced tuna with spicy mayo/chili." },
+        { "t": "Dragon roll", "k": "", "d": "Uramaki topped with eel and avocado." },
+        { "t": "Rainbow roll", "k": "", "d": "California roll topped with assorted sliced fish." },
+        { "t": "Philadelphia roll", "k": "", "d": "Salmon and cream cheese." },
+        { "t": "Tekka-maki", "k": "鉄火巻き", "d": "Simple tuna hosomaki; traditional, not Western." },
+        { "t": "Kappa-maki", "k": "河童巻き", "d": "Cucumber hosomaki." }
+      ]
+    },
+    {
+      "id": "etiquette",
+      "name": "Side terms and etiquette",
+      "terms": [
+        { "t": "Miso soup", "k": "味噌汁", "d": "Fermented soybean-paste broth, often served at the end in traditional settings, not the start." },
+        { "t": "Edamame", "k": "枝豆", "d": "Boiled, salted young soybeans." },
+        { "t": "Oshibori", "k": "おしぼり", "d": "The hot or cold hand towel given before the meal." },
+        { "t": "Geta", "k": "下駄", "d": "The wooden pedestal sushi is served on." },
+        { "t": "Itadakimasu", "k": "いただきます", "d": "Said before eating (“I gratefully receive”)." },
+        { "t": "Gochisousama", "k": "ごちそうさま", "d": "Said after (“thank you for the feast”)." },
+        { "t": "Dip fish-side down, lightly", "k": "", "d": "Drowning nigiri in soy is the clearest novice tell." },
+        { "t": "Eat nigiri in one bite", "k": "", "d": "Ideally by hand. Chopsticks are fine, but hands are traditional for nigiri." }
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Worth knowing",
+    "paragraphs": [
+      "Fish names don’t map cleanly to English. “Red snapper” for <em>tai</em>, “yellowtail” for <em>hamachi</em>, “sea bass” for <em>suzuki</em> are approximations — the exact species shifts by region and season, and menus use these labels loosely.",
+      "The line between “authentic” and “adapted” is real but not a ranking. Salmon and most named rolls (California, dragon, rainbow) are modern, often non-Japanese in origin — newer, not lesser."
+    ]
+  }
+}
+</script>
+
+<script src="/script.js" defer></script>
+
+<!-- Vercel Web Analytics + Speed Insights load only after cookie consent
+     (see script.js). Cookieless first-party, but gated to be safe. -->
+
+</body>
+</html>
