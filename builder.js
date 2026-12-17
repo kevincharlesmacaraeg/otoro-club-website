@@ -3,7 +3,8 @@
    Servings: usable yield ~45% of the whole fish; ~8 oz a guest all you can
    eat, ~4 oz a guest at cocktail hour. Fish weights from the Ceremony Menu PDF.
    Service time: chef-minutes per guest divided by the chefs in the kitchen.
-   Run of show: arrival, the cutting, the optional grand display, service,
+   Run of show: arrival, the cutting (inari tofu pockets served during it), live
+   gyotaku by Jacelyn Rene right after the breakdown, the optional grand display, service,
    the otoro finale (bluefin), departure with anything to go. */
 (function () {
   const form = document.getElementById("builder");
@@ -42,9 +43,11 @@
     let t = 0;
     const step = (name, text, mins) => { ros.push({ at: t, name, text }); t += mins; };
     step("Arrival", "Welcome drinks." + (has("caviar") ? " Caviar bumps as guests walk in." : ""), ARRIVAL);
-    step("The cutting", chef + " opens the whole " + fish.name.toLowerCase() + " in front of the room and names each cut.", CUT);
+    step("The cutting", chef + " opens the whole " + fish.name.toLowerCase() + " in front of the room and names each cut." +
+      (has("inari") ? " Inari tofu pockets go around while the cutting runs." : ""), CUT);
+    if (go.includes("Gyotaku prints")) ros.push({ at: t, name: "Live gyotaku", text: "Right after the breakdown, Jacelyn Rene paints a print from the fish, live." });
     if (has("display")) step("Grand sashimi display", "The full display goes out. The photo moment.", DISPLAY);
-    const extras = [has("board") && "the caviar tasting board", has("inari") && "inari tofu pockets"].filter(Boolean);
+    const extras = [has("board") && "the caviar tasting board"].filter(Boolean);
     step(fmt.short === "all you can eat" ? "All you can eat" : "Cocktail hour",
       (fmt.short === "all you can eat" ? "Sashimi and temaki until the room is full." : "Sashimi, nigiri and temaki, passed and stationed.") +
       (extras.length ? " With " + extras.join(" and ") + "." : ""), service);
