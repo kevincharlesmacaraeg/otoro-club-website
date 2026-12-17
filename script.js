@@ -671,3 +671,22 @@
   setInterval(sync, 1500);
   sync();
 })();
+
+/* Home gallery: arrow buttons scroll the 17-photo row one view at a time. */
+(function () {
+  var row = document.getElementById('homePics');
+  if (!row) return;
+  var btns = document.querySelectorAll('.ald-pics-btn');
+  function sync() {
+    var max = row.scrollWidth - row.clientWidth - 2;
+    btns.forEach(function (b) { b.disabled = b.dataset.dir === '-1' ? row.scrollLeft <= 2 : row.scrollLeft >= max; });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  });
+  row.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();

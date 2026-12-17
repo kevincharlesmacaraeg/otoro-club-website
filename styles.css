@@ -4118,3 +4118,18 @@ header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
 /* Controlled line break: each phrase is its own line (Dec 17 2026) */
 .nowrap-line { display: block; }
 @media (max-width: 760px) { .nowrap-line { display: inline; } }
+
+/* ===================== HOME GALLERY: 17-photo swipe row (Dec 17 2026) ===================== */
+.ald-pictures-wrap { position: relative; padding: clamp(96px, 12vw, 160px) 0; }
+.ald-pictures-wrap .ald-pictures { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px - 60px) / 4.25); gap: 20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ald-pictures-wrap .ald-pictures::-webkit-scrollbar { display: none; }
+.ald-pictures-wrap .ald-pictures figure { scroll-snap-align: start; }
+.ald-pictures-wrap .ald-pictures:focus-visible { outline: 1px solid var(--ald-ink); outline-offset: 4px; }
+.ald-pics-nav { display: flex; justify-content: flex-end; gap: 8px; padding: 20px 20px 0; }
+.ald-pics-btn { width: 40px; height: 40px; border: 1px solid var(--ald-line); background: transparent; color: var(--ald-ink); font: 400 15px/1 var(--sans); cursor: pointer; transition: background .35s var(--silk), color .35s var(--silk), border-color .35s var(--silk), opacity .35s; }
+.ald-pics-btn:hover { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.ald-pics-btn:disabled { opacity: .3; pointer-events: none; }
+@media (max-width: 760px) {
+  .ald-pictures-wrap .ald-pictures { grid-auto-columns: 70%; gap: 12px; }
+  .ald-pics-nav { display: none; }
+}
