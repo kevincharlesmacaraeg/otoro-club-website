@@ -3493,3 +3493,23 @@ main .card-col, main .card-head, main .card-list, main .card-list dt, main .card
 .client-band { padding-bottom: clamp(56px, 6vw, 88px); }
 /* Glossary tab overlaps the band's bottom edge and rests on the footer */
 .client-band + .gl-tab, .client-band + * + .gl-tab { margin-top: -33px !important; }
+
+/* ===================== BLUEFINÁ: ranched vs wild (catering page) ===================== */
+.bf { background: #fff; }
+.bf-logo { width: 150px; height: auto; margin: 8px auto 28px !important; display: block; }
+.bf-compare { max-width: 860px; margin: 48px auto 0; border-top: 1px solid var(--ald-line); }
+.bf-row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 0 32px; padding: 18px 0; border-bottom: 1px solid var(--ald-line); text-align: center; color: var(--copy-ink);
+  font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); }
+.bf-row--head span { font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: var(--ald-mid); }
+.bf-row--head span:nth-child(2) { color: #3B78C3; }
+.bf-k { font-family: var(--serif); font-size: 19px; line-height: 1.1; letter-spacing: 0; }
+.bf-foot { margin-top: 24px !important; color: var(--ald-mid) !important; }
+.bf-photo { max-width: 860px; margin: 40px auto 0; }
+.bf-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 760px) {
+  .bf-row { grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .bf-row .bf-k { grid-column: 1 / -1; margin-bottom: 4px; }
+  .bf-row--head span:first-child { display: none; }
+}
+.bf-foot { font-size: var(--copy-body) !important; line-height: var(--copy-body-lh) !important; letter-spacing: var(--copy-body-ls); max-width: 420px !important; }
+.bf-photo img { object-position: center 62%; }
