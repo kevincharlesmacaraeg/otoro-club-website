@@ -3795,3 +3795,19 @@ h1.display, h2.display, .ald-title, .ald-split-title, .client-title {
 .bld-card--chef .bld-t, .bld-card--chef .bld-d { padding: 0 16px; }
 .bld-opt:hover .bld-chef-img { transform: scale(1.03); filter: none; }
 .bld-opt input:checked + .bld-card--chef .bld-chef-img { filter: none; }
+/* Builder: people icons on the kitchen cards */
+.bld-people { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin-bottom: 6px; min-height: 22px; }
+.bld-ppl { display: inline-flex; align-items: flex-end; gap: 3px; }
+.bld-ppl svg { display: block; }
+.bld-ppl--chef svg { fill: var(--copy-ink); }
+.bld-ppl--foh svg { fill: none; stroke: var(--copy-ink); stroke-width: 1.2; }
+.bld-opt input:checked + .bld-card .bld-ppl--chef svg { fill: var(--cream); }
+.bld-opt input:checked + .bld-card .bld-ppl--foh svg { stroke: var(--cream); }
+.bld-ppl svg { transition: transform 600ms var(--silk); }
+.bld-opt:hover .bld-ppl svg { transform: translateY(-2px); }
+.bld-opt:hover .bld-ppl svg:nth-child(2n) { transition-delay: 60ms; }
+.bld-legend { font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase; color: var(--ald-mid) !important; margin: -6px auto 14px !important; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.bld-key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; }
+.bld-key--chef { background: var(--copy-ink); }
+.bld-key--foh { border: 1px solid var(--copy-ink); }
+.bld-ppl svg { width: 20px; height: auto; } .bld-ppl { gap: 4px; } .bld-people { gap: 14px; margin: 4px 0 10px; min-height: 30px; } .bld-key { border-radius: 50% !important; }
