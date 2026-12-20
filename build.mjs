@@ -47,7 +47,7 @@ const SCRIPTS = partial("_scripts.html");
 const BUILDPOP = partial("_buildpop.html");
 
 const SITE = "https://otoroclub.com";
-const DEFAULT_OG = "/assets/og-image.jpg";
+const DEFAULT_OG = "/assets/og-image-green.jpg";
 
 function parseMeta(raw, file) {
   const m = raw.match(/<!--META\s*([\s\S]*?)\s*META-->/);
