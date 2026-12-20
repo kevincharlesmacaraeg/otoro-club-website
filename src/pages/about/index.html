@@ -1,66 +1,96 @@
 <!--META
 {
   "path": "about",
-  "title": "About — Otoro Club",
-  "description": "Otoro Club is a seafood social club in La Jolla — private tuna-cutting ceremonies, sushi display installs, and a running popup series. Who we are and where we serve.",
-  "bodyClass": "page"
+  "title": "What does otoro mean? — Otoro Club",
+  "description": "Otoro is the fattiest cut of the tuna. It's also why we started buying the whole fish. Meet Otoro Club and its founders, Kevin and Brendon.",
+  "bodyClass": "page page-about",
+  "lastmod": "2026-12-20"
 }
 META-->
+<!-- Dec 20 2026 rebuild. Answers the site-wide "What does otoro mean?" card on
+     the first screen. Photos: only the three Kevin picked (brendon-jasso,
+     known-party19, kiku-room1). None is labeled otoro or captioned as a
+     specific night. Brendon still has to approve his bio before this ships.
+     Kept off on purpose: school dates/degrees, family-tradition claims,
+     "first Californians", sustainability, "seafood social club" (retired). -->
 <main>
-  <section class="page-hero page-hero--photo">
-    <div class="page-hero-bg" aria-hidden="true"><img src="/assets/library/full/popup-bagels2.jpg" alt="" loading="eager" width="1024" height="683" /></div>
-    <div class="container narrow">
-      <p class="crumb"><a href="/">Otoro Club</a><span>/</span>About</p>
-      <p class="eyebrow">About</p>
-      <h1 class="display">The fish is the invitation.</h1>
-      <p class="lede">
-        Otoro Club is a seafood social club in La Jolla and greater San
-        Diego &mdash; the tuna-cutting ceremony is the headline offering, and
-        the community that keeps showing up for it is the real sell.
-      </p>
+  <!-- ===================== HERO: THE DEFINITION ===================== -->
+  <section class="ab-hero" aria-labelledby="abH">
+    <div class="container ab-hero-inner">
+      <p class="eyebrow">About Otoro Club</p>
+      <h1 id="abH" class="display ab-h1">What does otoro mean?</h1>
+      <div class="ab-entry">
+        <p class="ab-headword">
+          <span class="ab-word">ōtoro</span>
+          <span class="ab-meta"><span lang="ja" class="ab-ja">大トロ</span><span class="ab-dot" aria-hidden="true">&middot;</span><i>OH-toh-roh</i><span class="ab-dot" aria-hidden="true">&middot;</span><span class="ab-pos">noun</span></span>
+        </p>
+        <p class="ab-sense">The fattiest cut of the tuna, taken from the belly. It&rsquo;s pale pink, heavily marbled, and soft enough to melt.</p>
+        <p class="ab-note"><i>Toro</i> is the fatty belly of the tuna, named for the way it melts in your mouth. Put <i>ō</i>, meaning big, in front and you get the fattiest part of all.</p>
+        <p class="ab-note">It comes from big tuna like bluefin, and even a big fish only has a little. That&rsquo;s what makes it rare.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section s--cream" aria-labelledby="whoH">
-    <div class="container narrow reveal">
-      <p class="label">Who we are</p>
-      <hr class="rule" />
-      <h2 id="whoH" class="display">A ceremony, made portable.</h2>
-      <div class="about-body">
-        <!-- Settled Sept 2026: the sourcing lineage stays off the site. Founding
-             dates and sourced-direct claims are banned permanently; the ceremony is
-             the differentiator, not provenance. Do not reinstate from older docs. -->
-        <p class="lede">A whole bluefin, broken down by hand in the room, served in sequence as it is cut.</p>
-        <p>
-          We built Otoro Club around a single idea: the most memorable part of
-          an evening should happen in front of the guests, not behind a kitchen
-          door. So the whole fish comes into the room, the itamae works it by
-          hand, and every cut is served as it is taken. There is no
-          back-of-house.
-        </p>
-        <p>
-          We do events only — no restaurant, no retail, no fish sold at market.
-          Every engagement is quoted to the venue, the date, and the headcount,
-          and run by our team from load-in to load-out.
-        </p>
+  <!-- ===================== I. THE WHOLE FISH ===================== -->
+  <section class="section s--navy ab-fish" id="whole-fish" aria-labelledby="fishH">
+    <div class="container ab-split reveal">
+      <figure class="ab-split-photo"><img src="/assets/library/full/brendon-jasso.jpg" alt="Brendon Jasso holding out a plate of sliced tuna sashimi with shiso, smiling behind yellow-tinted glasses." loading="lazy" decoding="async" width="1333" height="2000" /></figure>
+      <div class="ab-split-copy">
+        <p class="label">I. The whole fish</p>
+        <h2 id="fishH" class="display">Why we buy the whole fish.</h2>
+        <p class="lede">Buy tuna by the piece and you might not get the otoro. We wanted to be sure we could serve it, so we started ordering the whole fish.</p>
+        <p class="lede">Now we cut it by hand in front of our guests and serve each cut as it comes off.</p>
+        <p class="format-cta"><a class="ald-link ald-link--light" href="/ceremony">See how the ceremony works</a></p>
       </div>
-      <p class="format-cta"><a class="btn" href="/about/team">Meet the team</a></p>
     </div>
   </section>
 
-  <section class="section s--navy" id="service-area" aria-labelledby="saH">
+  <!-- ===================== II. THE FOUNDERS ===================== -->
+  <section class="section s--cream ab-founders" id="founders" aria-labelledby="foundH">
     <div class="container narrow reveal">
-      <p class="label">Service area</p>
-      <hr class="rule" />
-      <h2 id="saH" class="display">La Jolla and greater San Diego.</h2>
-      <div class="about-body">
-        <p>
-          We are based in <span class="honored">La Jolla</span> and serve
-          greater San Diego. The ceremony travels, and setup, service, and
-          clean-up travel with it. If a venue sits outside the immediate area,
-          it is worth asking.
-        </p>
+      <p class="label">II. The founders</p>
+      <h2 id="foundH" class="display">We met in college.</h2>
+      <p class="lede">Kevin Charles Macaraeg and Brendon Jasso met at San Francisco State. Today they run Otoro Club together in San Diego.</p>
+    </div>
+    <div class="container reveal">
+      <figure class="ab-pair"><img src="/assets/library/full/known-party19.jpg" alt="Kevin Charles Macaraeg, left, in white, and Brendon Jasso, right, in a dark chef's jacket, standing arm in arm under string lights." loading="lazy" decoding="async" width="1333" height="2000" /></figure>
+      <div class="ab-bios">
+        <article class="ab-bio">
+          <p class="ab-side" aria-hidden="true">Left</p>
+          <h3 class="ab-name">Kevin Charles Macaraeg</h3>
+          <p class="ab-role">Co-founder, Creative and Community Director</p>
+          <p class="ab-text">Kevin is a first-generation Filipino American. He leads the brand and hosts the room.</p>
+        </article>
+        <article class="ab-bio">
+          <p class="ab-side" aria-hidden="true">Right</p>
+          <h3 class="ab-name">Brendon Jasso</h3>
+          <p class="ab-role">Co-founder, Operations</p>
+          <p class="ab-text">Brendon descends from Californios, the Spanish-speaking families who lived in California before it was a state. He runs the event from kitchen setup to breakdown.</p>
+        </article>
       </div>
+      <p class="format-cta ab-center"><a class="ald-link" href="/about/team">Meet the whole team</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== III. THE FIRST YEAR ===================== -->
+  <section class="ab-year" id="first-year" aria-labelledby="yearH">
+    <figure class="ab-year-photo"><img src="/assets/library/full/kiku-room1.jpg" alt="Kevin Charles Macaraeg in headphones at the DJ booth, grinning back at the camera, with a packed bar dancing behind him." loading="lazy" decoding="async" width="2000" height="1333" /></figure>
+    <div class="section s--deep ab-year-copy">
+      <div class="container narrow reveal">
+        <p class="label">III. The first year</p>
+        <h2 id="yearH" class="display">It started at a house party.</h2>
+        <p class="lede">Our first tuna cutting was at a home party at Windansea Beach. In 2026 we hosted seven nights of our own, and all seven sold out.</p>
+        <p class="format-cta"><a class="ald-link ald-link--light" href="/gallery">See the photos</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IV. WHERE WE WORK ===================== -->
+  <section class="section s--cream cta-band" id="service-area" aria-labelledby="saH">
+    <div class="container reveal">
+      <p class="label">IV. Where we work</p>
+      <h2 id="saH" class="display centered">Based in La Jolla.</h2>
+      <p class="lede centered">We serve greater San Diego, and we bring the setup, the service and the cleanup. Somewhere farther out? Ask us.</p>
       <p class="format-cta"><a class="btn" href="/inquire">Inquire about a date</a></p>
     </div>
   </section>
