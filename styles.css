@@ -4308,3 +4308,10 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 .ab-entry { text-align: center; }
 .ab-headword { justify-content: center; }
 .ab-note { margin-inline: auto; }
+/* the "rare" line, set as the entry's closing note */
+.ab-rare { max-width: 30em; margin: 30px auto 0; padding-top: 26px; position: relative; text-align: center; }
+.ab-rare::before { content: ""; position: absolute; top: 0; left: 50%; width: 44px; height: 1px; background: var(--navy); opacity: .5; transform: translateX(-50%); }
+.ab-rare-lead { display: block; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; color: var(--ink); }
+.ab-rare-punch { display: block; margin-top: 14px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--navy); }
+@media (max-width: 640px) { .ab-rare { margin-top: 22px; padding-top: 20px; } }
+.ab-rare-lead { text-wrap: balance; }
