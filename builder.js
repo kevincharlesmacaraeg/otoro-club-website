@@ -64,6 +64,15 @@
       $("bldTinName").classList.toggle("is-set", !!lidName);
     }
 
+    // Gyotaku print flyout: opens when "Gyotaku prints" is picked.
+    const gyoOn = go.includes("Gyotaku prints");
+    if ($("bldGyo")) {
+      $("bldGyo").classList.toggle("is-open", gyoOn);
+      $("bldGyo").setAttribute("aria-hidden", gyoOn ? "false" : "true");
+      $("bldGyo").querySelectorAll("a").forEach((l) => (l.tabIndex = gyoOn ? 0 : -1));
+      $("bldGyoFish").textContent = fish.noun;
+    }
+
     const serv = fish.lb.map((lb) => r10((lb * YIELD * 16) / fmt.oz));
     const guests = (serv[0] + serv[1]) / 2;
     const service = r5((guests * fmt.chefMin) / k.chefs);

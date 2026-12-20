@@ -4153,6 +4153,17 @@ header.mnav a.btn.mnav-cta:hover { color: var(--cream) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .bld-lid, .bld-lid .cv-tin { transition: none; } }
 
+/* Gyotaku print flyout (builder step 06), the twin of the caviar lid above */
+.bld-gyo.is-open { margin-top: 12px; }
+.gyo-frame-wrap { perspective: 900px; }
+.gyo-frame { width: 230px; box-shadow: 0 26px 44px -26px rgba(0,0,0,.5); transform: rotateY(-10deg) scale(.92); transition: transform 1200ms var(--silk); }
+.bld-gyo.is-open .gyo-frame { transform: rotateY(-4deg) scale(1); }
+.gyo-frame-wrap:hover .gyo-frame { transform: rotateY(0deg) scale(1.02); }
+.gyo-title { font-family: var(--serif); font-size: 22px; line-height: 1.2; margin: 0 0 4px; }
+.gyo-link { display: inline-block; margin-top: 14px; font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+@media (max-width: 640px) { .gyo-frame { width: 200px; } }
+@media (prefers-reduced-motion: reduce) { .gyo-frame { transition: none; } }
+
 /* Ceremony page hero: crowd around the whole fish, framed low so the fish shows (Dec 17 2026) */
 .page-hero-bg img.cer-hero-img { object-position: 50% 60%; }
 
