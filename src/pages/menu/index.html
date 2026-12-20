@@ -36,7 +36,7 @@ META-->
        Highest to lowest. The handroll bar is the lowest offering. Sushi & sashimi
        displays are retired (no longer offered); private chef removed with them. -->
   <!-- ===================== BUILD YOUR CEREMONY (featured app, Dec 16 2026) =====================
-       Kevin's brief: appetizer or main course · bluefin or bigeye (together they
+       Kevin's brief: appetizer or main course · bluefin, bigeye or a yellowfin loin (together they
        set servings per fish) · kitchen size (more chefs, faster service, sets the
        length) · add-ons · to-go. Ends in a prefilled email, no prices.
        Logic lives in /builder.js. Fish weights from the Ceremony Menu PDF. -->
@@ -60,9 +60,10 @@ META-->
 
           <fieldset class="bld-step">
             <legend><span class="bld-n">02</span> The fish</legend>
-            <div class="bld-opts bld-opts--2">
-              <label class="bld-opt"><input type="radio" name="fish" value="bluefin" checked><span class="bld-card bld-card--bf"><span class="bld-bf-logo"><img src="/assets/brand-2027/bluefina-logo.png" alt="Bluefiná" width="600" height="618" loading="lazy" /></span><span class="bld-t"><span class="honored">Bluefin&aacute;</span> bluefin tuna</span><span class="bld-d">One whole 110&ndash;130 lb ranched bluefin, harvested calm in Ensenada and iced right away.</span><span class="bld-d">Deep marbling and a clean, sweet finish. Firm akami, melting ch&#363;toro and the rich &#333;toro belly, all from one fish.</span><span class="bld-otoro">Exclusive prized &#333;toro cut</span><a class="bld-ig" href="https://bluefina.com/" target="_blank" rel="noopener">bluefina.com &nearr;</a></span></label>
+            <div class="bld-opts bld-opts--3">
+              <label class="bld-opt"><input type="radio" name="fish" value="bluefin" checked><span class="bld-card bld-card--bf"><span class="bld-bf-logo"><img src="/assets/brand-2027/bluefina-logo.png" alt="Bluefiná" width="600" height="618" loading="lazy" /></span><span class="bld-t"><span class="honored">Bluefin&aacute;</span> bluefin tuna</span><span class="bld-d">One whole 110&ndash;130 lb ranched bluefin, harvested calm in Ensenada and iced right away.</span><span class="bld-d">Deep marbling and a clean, sweet finish. Firm akami, melting ch&#363;toro and the rich &#333;toro belly, all from one fish.</span><span class="bld-otoro-badge"><span class="bld-otoro-word">&#332;toro</span><span class="bld-otoro-sub">The prized belly cut, only on bluefin</span></span><a class="bld-ig" href="https://bluefina.com/" target="_blank" rel="noopener">bluefina.com &nearr;</a></span></label>
               <label class="bld-opt"><input type="radio" name="fish" value="bigeye"><span class="bld-card bld-card--be"><span class="bld-be-badge"><span>Hawai&#699;i</span></span><span class="bld-t">Bigeye tuna</span><span class="bld-d">One whole 60&ndash;80 lb bigeye, flown in fresh from Hawai&#699;i.</span><span class="bld-d">Deep ruby red and clean on the palate. Bright, silky akami and a buttery ch&#363;toro, cut cold off the knife.</span><span class="bld-otoro">Made for sashimi and handrolls.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="fish" value="yellowfin"><span class="bld-card bld-card--yf"><span class="bld-be-badge bld-yf-badge"><span>20 lb</span></span><span class="bld-t">Yellowfin tuna loin</span><span class="bld-d">One 20 lb yellowfin (ahi) loin, cut in front of the room.</span><span class="bld-otoro">Our smallest offering.</span></span></label>
             </div>
           </fieldset>
 
@@ -94,13 +95,14 @@ META-->
               <label class="bld-opt bld-opt--check"><input type="checkbox" name="addon" value="display"><span class="bld-card"><span class="bld-t">Grand sashimi display</span><span class="bld-d">A big photo moment for the room. Adds 30 minutes.</span></span></label>
               <label class="bld-opt bld-opt--check"><input type="checkbox" name="addon" value="rolls"><span class="bld-card"><span class="bld-t">Additional sushi rolls</span><span class="bld-d">Inquire about our signature rolls. Adds an hour of service.</span></span></label>
             </div>
+            <p class="bld-hint bld-hint--after">Veggie temaki is included at no charge. Specific rolls cost extra. Want another meat option? Add one more sous chef and we can make it.</p>
           </fieldset>
 
           <fieldset class="bld-step">
             <legend><span class="bld-n">06</span> To go</legend>
             <div class="bld-opts bld-opts--2">
               <label class="bld-opt bld-opt--check"><input type="checkbox" name="togo" value="Caviar with your name on the lid"><span class="bld-card"><span class="bld-t">Caviar, your name on the lid</span><span class="bld-d">Tins for your guests to take home.</span></span></label>
-              <label class="bld-opt bld-opt--check"><input type="checkbox" name="togo" value="Gyotaku prints"><span class="bld-card"><span class="bld-t">Gyotaku prints</span><span class="bld-d">Jacelyn Rene paints live from the fish, right after the breakdown.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="togo" value="Gyotaku prints"><span class="bld-card"><span class="bld-t">Gyotaku prints</span><span class="bld-d">Jacelyn Rene paints live from the fish, right after the breakdown.</span><span class="bld-d bld-off-note">Needs a whole fish. Not available with the loin.</span></span></label>
             </div>
             <div class="bld-lid" id="bldLid" aria-hidden="true">
               <div class="bld-lid-in">
@@ -169,7 +171,7 @@ META-->
       <div class="pc-layout">
         <ol class="pc-steps">
           <li><span class="pc-num">01</span><span class="pc-name">Welcome drinks</span><span class="pc-text">Guests arrive to a drink. Caviar service and the oyster bar open here, when added.</span></li>
-          <li><span class="pc-num">02</span><span class="pc-name">Tuna cutting</span><span class="pc-text">Blake Ito or Brandon Greenwell opens the whole Blue&shy;fin&aacute; bluefin or Hawai&#699;i bigeye in front of the room and names each cut as it comes off the knife.</span></li>
+          <li><span class="pc-num">02</span><span class="pc-name">Tuna cutting</span><span class="pc-text">Blake Ito or Brandon Greenwell opens the whole Blue&shy;fin&aacute; bluefin or Hawai&#699;i bigeye, or breaks down the yellowfin loin, in front of the room and names each cut as it comes off the knife.</span></li>
           <li><span class="pc-num">03</span><span class="pc-name">Inari tofu appetizer</span><span class="pc-text">Sweet tofu pockets, passed while you watch the cutting.</span></li>
           <li><span class="pc-num">04</span><span class="pc-name">First course</span><span class="pc-text">Akami, the lean loin. Tray passed.</span></li>
           <li><span class="pc-num">05</span><span class="pc-name">Grazing table</span><span class="pc-text">The sashimi display, buffet style. Add the grand sashimi display for a big photo moment.</span></li>

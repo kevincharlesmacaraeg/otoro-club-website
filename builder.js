@@ -10,7 +10,9 @@
   const form = document.getElementById("builder");
   if (!form) return;
 
-  const FISH = { bluefin: { name: "Bluefiná bluefin", noun: "Bluefiná bluefin", lb: [110, 130] }, bigeye: { name: "Bigeye", noun: "bigeye", lb: [60, 80] } };
+  const FISH = { bluefin: { name: "Bluefiná bluefin", noun: "Bluefiná bluefin", lb: [110, 130] }, bigeye: { name: "Bigeye", noun: "bigeye", lb: [60, 80] },
+    // Dec 20 2026: smallest offering. A trimmed loin, not a whole fish: ~80% usable (Kevin's call), no gyotaku.
+    yellowfin: { name: "Yellowfin tuna loin", noun: "yellowfin loin", lb: [20, 20], yield: 0.8, loin: true } };
   const FORMAT = {
     appetizer: { name: "Cocktail hour appetizers", short: "cocktail hour", oz: 4, chefMin: 1.5 },
     main: { name: "All you can eat sashimi & temaki", short: "all you can eat", oz: 8, chefMin: 4 },
@@ -50,6 +52,13 @@
 
   function update() {
     const fishKey = val("fish"), fish = FISH[fishKey], fmt = FORMAT[val("format")], k = KITCHEN[val("kitchen")];
+    // Gyotaku needs a whole fish: switch it off for the loin.
+    const gyoBox = form.querySelector('input[name="togo"][value="Gyotaku prints"]');
+    if (gyoBox) {
+      gyoBox.disabled = !!fish.loin;
+      if (fish.loin) gyoBox.checked = false;
+      gyoBox.closest(".bld-opt").classList.toggle("is-off", !!fish.loin);
+    }
     const chef = val("chef"), adds = all("addon"), go = all("togo");
     const has = (a) => adds.includes(a);
 
@@ -73,7 +82,7 @@
       $("bldGyoFish").textContent = fish.noun;
     }
 
-    const serv = fish.lb.map((lb) => r10((lb * YIELD * 16) / fmt.oz));
+    const serv = fish.lb.map((lb) => r10((lb * (fish.yield || YIELD) * 16) / fmt.oz));
     const guests = (serv[0] + serv[1]) / 2;
     const service = r5((guests * fmt.chefMin) / k.chefs);
 
@@ -82,7 +91,7 @@
     let t = 0;
     const step = (name, text, mins) => { ros.push({ at: t, name, text }); t += mins; };
     step("Arrival", "Welcome drinks." + (has("caviar") ? " Caviar bumps as guests walk in." : ""), ARRIVAL);
-    step("The cutting", chef + " opens the whole " + fish.noun + " in front of the room and names each cut." +
+    step("The cutting", chef + (fish.loin ? " breaks down the " + fish.noun : " opens the whole " + fish.noun) + " in front of the room and names each cut." +
       (has("inari") ? " Inari tofu pockets go around while the cutting runs." : ""), CUT);
     if (go.includes("Gyotaku prints")) ros.push({ at: t, name: "Live gyotaku", text: "Right after the breakdown, Jacelyn Rene paints a print from the fish, live." });
     if (has("display")) step("Grand sashimi display", "The full display goes out. The photo moment.", DISPLAY);
@@ -94,7 +103,7 @@
     ros.push({ at: t, name: "Departure", text: go.length ? go.join(" and ") + " go home with your guests." : "Guests head out." });
 
     // Summary
-    $("bldServ").textContent = serv[0] + "–" + serv[1];
+    $("bldServ").textContent = serv[0] === serv[1] ? String(serv[0]) : serv[0] + "–" + serv[1];
     $("bldLen").textContent = clock(t);
     $("bldTeam").textContent = k.chefs + k.foh;
     $("bldLine").textContent = fish.name + " · " + fmt.short + " · " + k.name + " kitchen · " + chef + " on the knife";
@@ -106,7 +115,7 @@
       "Date:", "Venue:", "Guests:", "",
       "My ceremony",
       "Servings: " + fmt.name,
-      "Fish: " + fish.name + ", " + fish.lb[0] + "–" + fish.lb[1] + " lb",
+      "Fish: " + fish.name + ", " + (fish.lb[0] === fish.lb[1] ? fish.lb[0] : fish.lb[0] + "–" + fish.lb[1]) + " lb",
       "Chef on the knife: " + chef,
       "Kitchen: " + k.name + " (executive chef + " + (k.chefs - 1) + " sous, " + k.foh + " front of house)",
       "Add-ons: " + (adds.length ? adds.map((a) => addNames[a]).join(", ") : "None"),
