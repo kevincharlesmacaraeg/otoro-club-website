@@ -4223,3 +4223,11 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
   .ald-tile-name { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .ald-tile-img img, .ald-tile-cta span { transition: none; } .ald-tile:hover .ald-tile-img img { transform: none; } }
+
+/* =====================================================================
+   EXCURSIONS (coming soon, Dec 20 2026). Reuses the caviar page parts;
+   only the hero button row and the photo crop are new.
+   ===================================================================== */
+.ex-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 28px; }
+.page-hero .ex-actions { margin-top: 28px; }
+.ex-hero .page-hero-bg img { object-position: center 30%; }
