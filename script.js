@@ -230,6 +230,7 @@
       if (item.k) {
         var kanji = document.createElement("span");
         kanji.className = "gl-kanji";
+        kanji.lang = "ja";
         kanji.textContent = item.k;
         head.appendChild(kanji);
       }
@@ -699,4 +700,102 @@
   new IntersectionObserver(function (es, io) {
     if (es[0].isIntersecting) { list.classList.add('is-in'); io.disconnect(); }
   }, { threshold: 0.25 }).observe(list);
+})();
+
+/* ===================== "WHAT DOES OTORO MEAN?" CARD (Dec 20 2026) =====================
+   A small place card, bottom right (a slim bar on phones), linking to /about.
+   Edit the page list here. Shows after half the page is scrolled or 20 s,
+   whichever comes first; once per visit. Closed: back in 30 days. Clicked, or
+   /about visited: never again on this browser. Waits while anything else is
+   up (cookie bar, menu, glossary, the Build-your-ceremony welcome, typing),
+   and steps aside when it would cover the footer, an Inquire button or the
+   home film's sound toggle. No personal data stored. No events tracked (the
+   site doesn't track clicks yet). */
+(function () {
+  var SHOW_ON = [/^\/$/, /^\/caviar$/, /^\/products$/, /^\/gallery$/, /^\/faq$/, /^\/occasions(\/.*)?$/, /^\/excursions$/];
+  var KEY = "otoro.otoroPop", VISIT = "otoro.otoroPopVisit", DAYS30 = 30 * 864e5;
+  var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1") || "/";
+
+  function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+  function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }
+  function done() { set("localStorage", KEY, JSON.stringify({ done: true })); }
+
+  if (/^\/about(\/|$)/.test(path)) { done(); return; }
+  if (!SHOW_ON.some(function (re) { return re.test(path); })) return;
+
+  var saved = null;
+  try { saved = JSON.parse(get("localStorage", KEY) || "null"); } catch (e) {}
+  if (saved && (saved.done || (saved.closed && Date.now() - saved.closed < DAYS30))) return;
+  if (get("sessionStorage", VISIT)) return;
+  // The Build-your-ceremony welcome is a real pop-up and goes first: if it
+  // hasn't been seen yet, it may open on this page, so this card waits for another.
+  if (document.getElementById("bpop") && !get("localStorage", "otoro.buildPopSeen")) return;
+
+  var card, ready = false, shown = false, gone = false;
+
+  function busy() {
+    var cb = document.getElementById("cookiebar"), bp = document.getElementById("bpop"), gl = document.getElementById("glossaryPanel");
+    var a = document.activeElement;
+    return (cb && !cb.hidden && cb.getClientRects().length > 0) ||
+      (bp && !bp.hidden) ||
+      document.documentElement.classList.contains("drawer-open") ||
+      (gl && !gl.hasAttribute("inert")) ||
+      (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT" || a.isContentEditable) && !(card && card.contains(a)));
+  }
+  function overlaps() {
+    var r = card.getBoundingClientRect();
+    var guards = document.querySelectorAll(".site-footer, #homeFilmSound, a[href='/inquire'], a[href^='mailto:'].btn, .bld-bar");
+    for (var i = 0; i < guards.length; i++) {
+      var g = guards[i].getBoundingClientRect();
+      if (!g.width || !g.height) continue;
+      if (g.left < r.right && g.right > r.left && g.top < r.bottom && g.bottom > r.top) return true;
+    }
+    return false;
+  }
+  function lift() {
+    var tab = document.getElementById("glossaryTab");
+    var h = tab && tab.getClientRects().length ? tab.offsetHeight : 0;
+    document.documentElement.style.setProperty("--otp-lift", h + "px");
+  }
+  function build() {
+    card = document.createElement("aside");
+    card.className = "otp";
+    card.setAttribute("aria-label", "About the name");
+    card.innerHTML = '<p class="otp-q">What does otoro mean?</p><a class="otp-go" href="/about">Find out</a>' +
+      '<button type="button" class="otp-x" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
+    document.body.appendChild(card);
+    card.querySelector(".otp-go").addEventListener("click", function () { done(); });
+    card.querySelector(".otp-x").addEventListener("click", function () { close(true); });
+  }
+  function sync() {
+    if (!ready || gone) return;
+    var show = !busy();
+    if (show) { card.classList.add("is-on"); show = !overlaps(); }   // measure in place, then decide
+    card.classList.toggle("is-on", show);
+    card.inert = !show;
+    document.documentElement.classList.toggle("otp-bar-on", show && matchMedia("(max-width: 640px)").matches);
+    if (show && !shown) { shown = true; set("sessionStorage", VISIT, "1"); }
+  }
+  function trigger() {
+    if (ready || gone) return;
+    ready = true; lift(); build();
+    requestAnimationFrame(sync);
+  }
+  function close(user) {
+    gone = true;
+    if (user) set("localStorage", KEY, JSON.stringify({ closed: Date.now() }));
+    card.classList.remove("is-on"); card.inert = true;
+    document.documentElement.classList.remove("otp-bar-on");
+  }
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0 && scrollY / max >= 0.5) trigger();
+    sync();
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shown && !gone && card.classList.contains("is-on")) close(true); });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { if (ready) { lift(); sync(); } });
+  document.addEventListener("focusin", sync); document.addEventListener("focusout", function () { setTimeout(sync, 0); });
+  setTimeout(trigger, 20000);
+  setInterval(sync, 1000);
 })();

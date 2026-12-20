@@ -15,6 +15,11 @@
   ],
   "redirects": [
     {
+      "source": "/about/team",
+      "destination": "/about#founders",
+      "permanent": true
+    },
+    {
       "source": "/formats",
       "destination": "/menu",
       "permanent": true
