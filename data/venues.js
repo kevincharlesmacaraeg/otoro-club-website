@@ -11,6 +11,8 @@
 //   type               -> 'venue' today; later 'artist', 'supplier', 'bar'. Type filters
 //                         appear only once more than one type is published.
 //   builder            -> a number: listed as a card, in that order, in "Build your activation" (/occasions/corporate#brand).
+//   logo               -> optional venue logo, a LIGHT mark on transparent (shown as is on green,
+//                         printed dark on the builder's white cards). Decorative: the name is text.
 //   photo              -> a file in assets/library (thumb + full), or a site path. Never use
 //                         one venue's photo on another. No photo: the card is text only.
 //
@@ -63,6 +65,7 @@ export default [
     address: "964 Fifth Ave, San Diego, CA 92101",
     lat: 32.7154912, lng: -117.1604523, areaLat: 32.7114994, areaLng: -117.1601398, // 964 5th Ave, Gaslamp Quarter
     capacity: 40, room: "Parlor",
+    logo: "/assets/photos/venues/logos/granger-hotel.png",
     note: "",
     photo: "/assets/photos/venues/granger-hotel.jpg", photoAlt: "The Granger Hotel, downtown, at dusk.",
     showAddress: true, published: true, builder: 6,
@@ -72,6 +75,7 @@ export default [
     address: "500 W Broadway, San Diego, CA 92101",
     lat: 32.7160045, lng: -117.1677154, areaLat: 32.7089266, areaLng: -117.1642635, // 500 W Broadway, Core–Columbia
     capacity: 20, room: "Penthouse",
+    logo: "/assets/photos/venues/logos/guild-hotel.svg",
     note: "",
     photo: "/assets/photos/venues/guild-hotel.jpg", photoAlt: "The Guild Hotel, downtown.",
     showAddress: true, published: true, builder: 5,
@@ -81,6 +85,7 @@ export default [
     address: "1460 Island Ave, San Diego, CA 92101",
     lat: 32.7105355, lng: -117.1509923, areaLat: 32.713731, areaLng: -117.1536398, // 1460 Island Ave, East Village
     capacity: 200, room: "",
+    logo: "/assets/photos/venues/logos/heroic-athletic-club.png",
     note: "",
     photo: "/assets/photos/venues/heroic-athletic-club.jpg", photoThumb: "/assets/photos/venues/heroic-athletic-club-thumb.jpg",
     photoAlt: "Inside Heroic Athletic Club: timber beams over indoor courts, with a display case in front.",

@@ -4504,3 +4504,11 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 .vm:not(.is-js) .vm-map { display: none; }
 .vm:not(.is-js) .vm-list { max-height: none; overflow: visible; }
 .vm.vm--nomap, .vm:not(.is-js) { max-width: 760px; }
+
+/* Venue logos (Dec 20 2026). Logo files are LIGHT marks on transparent:
+   as is on Club green, printed dark on the builder's white cards. */
+.vm-logo { display: block; width: auto; max-width: 170px; height: 34px; object-fit: contain; object-position: left center; margin: 2px 0 12px; }
+.act .act-logo { display: flex; justify-content: center; align-items: center; height: 30px; margin: -2px 16px 4px; }
+.act .act-logo img { max-height: 30px; max-width: 150px; width: auto; height: auto; filter: brightness(0); opacity: .82; transition: filter 500ms var(--silk), opacity 500ms var(--silk); }
+.act .bld-opt input:checked + .bld-card .act-logo img { filter: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .act .act-logo img { transition: none; } }

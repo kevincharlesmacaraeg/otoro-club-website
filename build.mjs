@@ -62,7 +62,7 @@ const venues = VENUES_ALL.filter((v) => v.published).map((v) => {
   return {
     id: v.id, type: v.type || "venue", name: v.name, area: v.area, room: v.room || "",
     capacity: v.capacity, note: v.note || "", builder: v.builder || false,
-    photo: v.photo || "", photoThumb: v.photoThumb || "", photoAlt: v.photoAlt || "",
+    photo: v.photo || "", photoThumb: v.photoThumb || "", photoAlt: v.photoAlt || "", logo: v.logo || "",
     address: pub ? v.address : null, showAddress: pub,
     lat: lat ?? null, lng: lng ?? null,
   };
@@ -83,6 +83,7 @@ function renderVenueMap() {
     const n = i + 1;
     const meta = `${esc(v.area)} &middot; up to ${v.capacity} guests`;
     const lines = [
+      v.logo ? `<img class="vm-logo" src="${v.logo}" alt="" loading="lazy" />` : "",
       v.room ? `<p class="vm-room">${esc(v.room)}</p>` : "",
       `<p class="vm-addr">${v.showAddress ? esc(v.address) : "Address on request"}</p>`,
       v.note ? `<p class="vm-note">${esc(v.note)}</p>` : "",
@@ -114,7 +115,7 @@ function renderActVenues() {
   return venues.filter((v) => v.builder).sort((a, b) => a.builder - b.builder).map((v, i) => {
     const title = venueTitle(v);
     const media = v.photo ? venueImg(v, "act-img", "(max-width: 640px) 100vw, 360px") : `<span class="act-ph" aria-hidden="true"><span>${esc(v.name)}</span></span>`;
-    return `              <label class="bld-opt"><input type="radio" name="venue" value="${v.id}" data-cap="${v.capacity}" data-name="${esc(title)}"${i === 0 ? " checked" : ""}><span class="bld-card bld-card--chef act-card--media">${media}<span class="bld-t">${esc(title)}</span><span class="bld-d">${esc(v.area)} &middot; up to ${v.capacity} guests</span></span></label>`;
+    return `              <label class="bld-opt"><input type="radio" name="venue" value="${v.id}" data-cap="${v.capacity}" data-name="${esc(title)}"${i === 0 ? " checked" : ""}><span class="bld-card bld-card--chef act-card--media">${media}${v.logo ? `<span class="act-logo"><img src="${v.logo}" alt="" loading="lazy" /></span>` : ""}<span class="bld-t">${esc(title)}</span><span class="bld-d">${esc(v.area)} &middot; up to ${v.capacity} guests</span></span></label>`;
   }).join("\n");
 }
 const expand = (body) => body
