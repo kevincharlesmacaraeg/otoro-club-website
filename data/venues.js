@@ -101,7 +101,8 @@ export default [
     lat: null, lng: null, areaLat: 32.8149052, areaLng: -117.1403205, // address not found in OpenStreetMap (Dec 20 2026)
     capacity: 300, room: "",
     note: "",
-    photo: "", photoAlt: "",
+    photo: "/assets/photos/venues/coast-aviation-center.jpg", photoThumb: "/assets/photos/venues/coast-aviation-center-thumb.jpg",
+    photoAlt: "Coast Aviation Center at dusk, with aircraft lined up on the ramp outside the hangar.",
     showAddress: true, published: true, builder: false,
   },
 ];
