@@ -11,7 +11,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, "src");
@@ -46,6 +46,81 @@ const CLIENTS = partial("_clients.html");
 const SCRIPTS = partial("_scripts.html");
 const BUILDPOP = partial("_buildpop.html");
 
+
+// ---------- Venues (data/venues.js -> venue map + activation builder cards) ----------
+// data/venues.js holds the full facts and is never deployed (.vercelignore). Only what
+// a page needs is written into it. A venue with showAddress:false loses its street
+// address and exact coordinates here; its pin moves to the neighbourhood.
+const VENUES_ALL = (await import(pathToFileURL(join(ROOT, "data", "venues.js")).href)).default;
+const VENUEMAP = partial("_venuemap.html");
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const MAIL = "reservations@otoroclub.com";
+const mailto = (subject, body) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const venues = VENUES_ALL.filter((v) => v.published).map((v) => {
+  const pub = v.showAddress !== false;
+  const lat = pub ? v.lat : v.areaLat, lng = pub ? v.lng : v.areaLng;
+  return {
+    id: v.id, type: v.type || "venue", name: v.name, area: v.area, room: v.room || "",
+    capacity: v.capacity, note: v.note || "", builder: v.builder || false,
+    photo: v.photo || "", photoThumb: v.photoThumb || "", photoAlt: v.photoAlt || "",
+    address: pub ? v.address : null, showAddress: pub,
+    lat: lat ?? null, lng: lng ?? null,
+  };
+});
+const venueTitle = (v) => (v.room ? `${v.name}, ${v.room.toLowerCase()}` : v.name);
+function venueImg(v, cls, sizes) {
+  if (!v.photo) return "";
+  const alt = esc(v.photoAlt);
+  if (!v.photo.startsWith("/")) {
+    const t = `/assets/library/thumb/${v.photo}`, f = `/assets/library/full/${v.photo}`;
+    return `<img class="${cls}" src="${t}" srcset="${t} 900w, ${f} 2000w" sizes="${sizes}" alt="${alt}" loading="lazy" />`;
+  }
+  if (v.photoThumb) return `<img class="${cls}" src="${v.photoThumb}" srcset="${v.photoThumb} 900w, ${v.photo} 1500w" sizes="${sizes}" alt="${alt}" loading="lazy" />`;
+  return `<img class="${cls}" src="${v.photo}" alt="${alt}" loading="lazy" />`;
+}
+function renderVenueMap() {
+  const rows = venues.map((v, i) => {
+    const n = i + 1;
+    const meta = `${esc(v.area)} &middot; up to ${v.capacity} guests`;
+    const lines = [
+      v.room ? `<p class="vm-room">${esc(v.room)}</p>` : "",
+      `<p class="vm-addr">${v.showAddress ? esc(v.address) : "Address on request"}</p>`,
+      v.note ? `<p class="vm-note">${esc(v.note)}</p>` : "",
+    ].join("");
+    const links = [
+      `<a class="vm-link" href="${esc(mailto("Otoro Club — Venue inquiry", `Venue: ${venueTitle(v)}\nDate:\nGuests:\nOccasion:\n`))}">Inquire about this venue</a>`,
+      v.showAddress ? `<a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${v.name}, ${v.address}`)}" target="_blank" rel="noopener">Directions<span class="sr-only"> to ${esc(v.name)} (opens in a new tab)</span></a>` : "",
+      v.builder ? `<a class="vm-link" href="/occasions/corporate?venue=${v.id}#brand">Plan an activation here</a>` : "",
+    ].join("");
+    return `        <li class="vm-row" id="map-${v.id}" data-id="${v.id}" data-type="${esc(v.type)}">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-${v.id}"><span class="vm-n">${n}</span><span class="vm-name">${esc(v.name)}</span><span class="vm-meta">${meta}</span></button>
+          <div class="vm-card" id="vm-card-${v.id}">${venueImg(v, "vm-img", "(max-width: 760px) 100vw, 360px")}${lines}<p class="vm-links">${links}</p></div>
+        </li>`;
+  }).join("\n");
+  const types = [...new Set(venues.map((v) => v.type))];
+  const label = { venue: "Venues", artist: "Artists", supplier: "Suppliers", bar: "Bars" };
+  const filters = types.length > 1
+    ? `<div class="vm-filters" role="group" aria-label="Show"><button type="button" class="vm-filter" aria-pressed="true" data-type="all">All</button>${types.map((t) => `<button type="button" class="vm-filter" aria-pressed="false" data-type="${esc(t)}">${esc(label[t] || t)}</button>`).join("")}</div>`
+    : "";
+  const data = venues.map((v, i) => ({ id: v.id, n: i + 1, name: v.name, area: v.area, type: v.type, lat: v.lat, lng: v.lng }));
+  return fill(VENUEMAP, {
+    VM_ROWS: rows,
+    VM_FILTERS: filters,
+    VM_OWN_MAILTO: esc(mailto("Otoro Club — Venue inquiry", "Venue:\nDate:\nGuests:\nOccasion:\n")),
+    VM_DATA: JSON.stringify(data).replace(/</g, "\\u003c"),
+  });
+}
+function renderActVenues() {
+  return venues.filter((v) => v.builder).sort((a, b) => a.builder - b.builder).map((v, i) => {
+    const title = venueTitle(v);
+    const media = v.photo ? venueImg(v, "act-img", "(max-width: 640px) 100vw, 360px") : `<span class="act-ph" aria-hidden="true"><span>${esc(v.name)}</span></span>`;
+    return `              <label class="bld-opt"><input type="radio" name="venue" value="${v.id}" data-cap="${v.capacity}" data-name="${esc(title)}"${i === 0 ? " checked" : ""}><span class="bld-card bld-card--chef act-card--media">${media}<span class="bld-t">${esc(title)}</span><span class="bld-d">${esc(v.area)} &middot; up to ${v.capacity} guests</span></span></label>`;
+  }).join("\n");
+}
+const expand = (body) => body
+  .replace(/<!--@venuemap-->/g, () => renderVenueMap())
+  .replace(/[ \t]*<!--@actvenues-->/g, () => renderActVenues());
+
 const SITE = "https://otoroclub.com";
 const DEFAULT_OG = "/assets/og-image-green.jpg";
 
@@ -67,7 +142,8 @@ const routes = [];
 
 for (const file of files) {
   const raw = readFileSync(file, "utf8");
-  const { meta, body } = parseMeta(raw, file);
+  const parsed = parseMeta(raw, file);
+  const meta = parsed.meta, body = expand(parsed.body);
   const path = meta.path ?? relative(PAGES, file).replace(/\.html$/, "");
   const outRel = path === "index" || path === "" ? "index.html" : `${path}.html`;
   const canonical = path === "index" ? `${SITE}/` : `${SITE}/${path}`;

@@ -24,7 +24,7 @@
   const serves = (f, m) => FISH[f].lb.map((lb) => r10((lb * FISH[f].y * 16) / FORMAT[m].oz));
 
   function status(id, m, guests) {
-    if (id === "flight") return guests > 50 ? { off: "Best for up to 50 guests." } : {};
+    if (id === "flight") return {}; // Kevin, Dec 20 2026: the caviar flight has no guest limit.
     const max = serves(id, m)[1];
     if (FISH[id].whole && guests < 50) return { off: "A whole fish needs 50 guests or more." };
     if (id === "bluefin") return { fish: Math.max(1, Math.ceil(guests / max)) };
@@ -36,7 +36,7 @@
   const clock = (m) => Math.floor(m / 60) + ":" + String(Math.round(m % 60)).padStart(2, "0");
 
   const OCCASION = { launch: "Product launch", holiday: "Company holiday party", sales: "Sales meeting" };
-  const VENUE = { tori: "Tori Cafe", roam: "ROAM Homeware", medina: "Medina Art Studio", lotus: "The Lotus House", guild: "The Guild Hotel, penthouse", granger: "The Granger Hotel, parlor" };
+  // Venue names and capacities come from data/venues.js via the cards build.mjs renders.
   const CEREMONY = { bluefin: "Bluefiná bluefin", bigeye: "Hawaiʻi bigeye", yellowfin: "Yellowfin tuna loin", flight: "Caviar flight tasting" };
   const ORDER = ["bluefin", "bigeye", "yellowfin", "flight"];
   const PIECES = [
@@ -73,7 +73,7 @@
     $("actMinus").disabled = g <= MIN;
     $("actPlus").disabled = g >= cap;
     const v = val("venue");
-    $("actCapNote").textContent = v === "own" ? "From 10 to 500 guests." : VENUE[v] + " holds up to " + cap + ".";
+    $("actCapNote").textContent = v === "own" ? "From 10 to 500 guests." : radio("venue", v).dataset.name + " holds up to " + cap + ".";
   }
 
   let announce = "";
@@ -144,7 +144,7 @@
     // Summary
     const occText = $("actOccText").value.trim(), venText = $("actVenText").value.trim();
     const occName = occ === "own" ? occText : OCCASION[occ];
-    const venName = ven === "own" ? venText : VENUE[ven];
+    const venName = ven === "own" ? venText : radio("venue", ven).dataset.name;
     const multi = !isFlight && st[cer].fish > 1;
     const est = isFlight || multi ? null : minutes(cer, fmt, g);
 
@@ -233,6 +233,14 @@
   };
   $("actMinus").addEventListener("click", () => stepBy(-1));
   $("actPlus").addEventListener("click", () => stepBy(1));
+
+  // /occasions/corporate?venue=roam#brand (from the venue map) preselects that venue.
+  const want = new URLSearchParams(location.search).get("venue");
+  const wanted = want && /^[a-z0-9-]+$/.test(want) ? radio("venue", want) : null;
+  if (wanted && wanted.dataset.cap) {
+    wanted.checked = true;
+    guestsEl.value = wanted.dataset.cap;
+  }
 
   update();
 

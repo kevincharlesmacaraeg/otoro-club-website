@@ -111,7 +111,7 @@
       <summary>Brand Partnerships</summary>
       <div class="drawer-links">
         <a href="/occasions/corporate#brand">Build your activation</a>
-        <a href="/occasions/partnerships">Venues &amp; hotels</a>
+        <a href="/occasions/partnerships#map">Venues &amp; hotels</a>
         <a href="/occasions/corporate#client">Client dinners</a>
         <a href="/occasions/private-events">Private events</a>
         <a href="/occasions/weddings">Weddings</a>
@@ -142,7 +142,7 @@
         <a href="#brand">Build your activation</a>
         <a href="#work">Recent work</a>
         <a href="#client">Client dinners</a>
-        <a href="/occasions/partnerships">Venues &amp; hotels</a>
+        <a href="/occasions/partnerships#map">Venues &amp; hotels</a>
       </p>
     </div>
   </section>
@@ -151,9 +151,9 @@
        Twin of /menu#build: same .bld* look, own form (#activation) and own script
        (/activation.js). Occasion · venue + guests · ceremony (gray-out by guest count) ·
        branded pieces. Ends in a prefilled email, no prices.
-       Venue photos: a card without a photo uses the paper .act-ph panel. To add one later,
-       swap the panel for <img class="act-img" ...>, the same as the other venues.
-       Never use one venue's photo on another venue's card. -->
+       Venue cards are rendered by build.mjs from data/venues.js (venues with "builder": n,
+       in that order). A venue without a photo gets the paper .act-ph panel; give it a
+       "photo" in data/venues.js and it becomes a picture. Never use one venue's photo on another. -->
   <section class="section bld act" id="brand" aria-labelledby="actH">
     <div class="container narrow reveal">
       <p class="label">Brand activations</p>
@@ -181,12 +181,12 @@
           <fieldset class="bld-step">
             <legend><span class="bld-n">02</span> The venue</legend>
             <div class="bld-opts bld-opts--2 act-venues">
-              <label class="bld-opt"><input type="radio" name="venue" value="tori" data-cap="80" checked><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/library/thumb/tuna-test-kitchen9.jpg" srcset="/assets/library/thumb/tuna-test-kitchen9.jpg 900w, /assets/library/full/tuna-test-kitchen9.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="Tori Cafe, the full room." width="900" height="600" loading="lazy" /><span class="bld-t">Tori Cafe</span><span class="bld-d">Downtown &middot; up to 80 guests</span></span></label>
-              <label class="bld-opt"><input type="radio" name="venue" value="roam" data-cap="200"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/library/thumb/roam-homeware27.jpg" srcset="/assets/library/thumb/roam-homeware27.jpg 900w, /assets/library/full/roam-homeware27.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="The crowd at the cutting at ROAM Homeware." width="900" height="600" loading="lazy" /><span class="bld-t">ROAM Homeware</span><span class="bld-d">La Jolla &middot; up to 200 guests</span></span></label>
-              <label class="bld-opt"><input type="radio" name="venue" value="medina" data-cap="40"><span class="bld-card bld-card--chef act-card--media"><span class="act-ph" aria-hidden="true"><span>Medina Art Studio</span></span><span class="bld-t">Medina Art Studio</span><span class="bld-d">Pacific Beach &middot; up to 40 guests</span></span></label>
-              <label class="bld-opt"><input type="radio" name="venue" value="lotus" data-cap="100"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/lotus-house-thumb.jpg" srcset="/assets/photos/venues/lotus-house-thumb.jpg 900w, /assets/photos/venues/lotus-house.jpg 1500w" sizes="(max-width: 640px) 100vw, 360px" alt="The Lotus House on the hillside in La Jolla at sunset." width="900" height="674" loading="lazy" /><span class="bld-t">The Lotus House</span><span class="bld-d">La Jolla &middot; up to 100 guests</span></span></label>
-              <label class="bld-opt"><input type="radio" name="venue" value="guild" data-cap="20"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/guild-hotel.jpg" alt="The Guild Hotel, downtown." width="650" height="600" loading="lazy" /><span class="bld-t">The Guild Hotel, penthouse</span><span class="bld-d">Downtown &middot; up to 20 guests</span></span></label>
-              <label class="bld-opt"><input type="radio" name="venue" value="granger" data-cap="40"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/granger-hotel.jpg" alt="The Granger Hotel, downtown, at dusk." width="900" height="506" loading="lazy" /><span class="bld-t">The Granger Hotel, parlor</span><span class="bld-d">Downtown &middot; up to 40 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="tori" data-cap="80" data-name="Tori Cafe" checked><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/library/thumb/tuna-test-kitchen9.jpg" srcset="/assets/library/thumb/tuna-test-kitchen9.jpg 900w, /assets/library/full/tuna-test-kitchen9.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="Tori Cafe, the full room." loading="lazy" /><span class="bld-t">Tori Cafe</span><span class="bld-d">East Village &middot; up to 80 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="roam" data-cap="200" data-name="ROAM Homeware"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/library/thumb/roam-homeware27.jpg" srcset="/assets/library/thumb/roam-homeware27.jpg 900w, /assets/library/full/roam-homeware27.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="The crowd at the cutting at ROAM Homeware." loading="lazy" /><span class="bld-t">ROAM Homeware</span><span class="bld-d">La Jolla &middot; up to 200 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="medina" data-cap="40" data-name="Medina Art Studios"><span class="bld-card bld-card--chef act-card--media"><span class="act-ph" aria-hidden="true"><span>Medina Art Studios</span></span><span class="bld-t">Medina Art Studios</span><span class="bld-d">Pacific Beach &middot; up to 40 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="lotus" data-cap="100" data-name="The Lotus House"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/lotus-house-thumb.jpg" srcset="/assets/photos/venues/lotus-house-thumb.jpg 900w, /assets/photos/venues/lotus-house.jpg 1500w" sizes="(max-width: 640px) 100vw, 360px" alt="The Lotus House on the hillside in La Jolla at sunset." loading="lazy" /><span class="bld-t">The Lotus House</span><span class="bld-d">La Jolla &middot; up to 100 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="guild" data-cap="20" data-name="The Guild Hotel, penthouse"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/guild-hotel.jpg" alt="The Guild Hotel, downtown." loading="lazy" /><span class="bld-t">The Guild Hotel, penthouse</span><span class="bld-d">Downtown &middot; up to 20 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="granger" data-cap="40" data-name="The Granger Hotel, parlor"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/granger-hotel.jpg" alt="The Granger Hotel, downtown, at dusk." loading="lazy" /><span class="bld-t">The Granger Hotel, parlor</span><span class="bld-d">Gaslamp &middot; up to 40 guests</span></span></label>
               <label class="bld-opt"><input type="radio" name="venue" value="own"><span class="bld-card"><span class="bld-t">Add your own</span><span class="bld-d">Tell us where.</span></span></label>
             </div>
             <div class="act-own" id="actVenOwn" hidden>
@@ -215,7 +215,7 @@
               <label class="bld-opt"><input type="radio" name="ceremony" value="bluefin" checked><span class="bld-card bld-card--bf"><span class="bld-bf-logo"><img src="/assets/brand-2027/bluefina-logo.png" alt="Bluefiná" width="600" height="618" loading="lazy" /></span><span class="bld-t"><span class="honored">Bluefin&aacute;</span> bluefin tuna</span><span class="bld-d">One whole 110&ndash;130 lb ranched bluefin, harvested calm in Ensenada and iced right away.</span><span class="bld-d">Deep marbling and a clean, sweet finish. Firm akami, melting ch&#363;toro and the rich &#333;toro belly, all from one fish.</span><span class="bld-otoro-badge"><span class="bld-otoro-word">&#332;toro</span><span class="bld-otoro-sub">The prized belly cut, only on bluefin</span></span><span class="act-serves" data-serves="bluefin"></span><span class="act-off" data-off="bluefin"></span><a class="bld-ig" href="https://bluefina.com/" target="_blank" rel="noopener">bluefina.com &nearr;</a></span></label>
               <label class="bld-opt"><input type="radio" name="ceremony" value="bigeye"><span class="bld-card bld-card--be"><span class="bld-be-badge"><span>Hawai&#699;i</span></span><span class="bld-t">Bigeye tuna</span><span class="bld-d">One whole 60&ndash;80 lb bigeye, flown in fresh from Hawai&#699;i.</span><span class="bld-d">Deep ruby red and clean on the palate. Bright, silky akami and a buttery ch&#363;toro, cut cold off the knife.</span><span class="bld-otoro">Made for sashimi and handrolls.</span><span class="act-serves" data-serves="bigeye"></span><span class="act-off" data-off="bigeye"></span></span></label>
               <label class="bld-opt"><input type="radio" name="ceremony" value="yellowfin"><span class="bld-card bld-card--yf"><span class="bld-be-badge bld-yf-badge"><span>20 lb</span></span><span class="bld-t">Yellowfin tuna loin</span><span class="bld-d">One 20 lb yellowfin (ahi) loin, cut in front of the room.</span><span class="bld-otoro">Our smallest offering.</span><span class="act-serves" data-serves="yellowfin"></span><span class="act-off" data-off="yellowfin"></span></span></label>
-              <label class="bld-opt"><input type="radio" name="ceremony" value="flight"><span class="bld-card bld-card--cv"><span class="bld-be-badge act-cv-badge"><img src="/assets/photos/caviar-detail.jpg" alt="" width="1064" height="1600" loading="lazy" /></span><span class="bld-t">Caviar flight tasting</span><span class="bld-d">A seated tasting, led at the table.</span><span class="bld-d">Caviar side by side, with blinis, cr&egrave;me fra&icirc;che and the accompaniments.</span><span class="bld-otoro">Up to 50 guests</span><span class="act-off" data-off="flight"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="ceremony" value="flight"><span class="bld-card bld-card--cv"><span class="bld-be-badge act-cv-badge"><img src="/assets/photos/caviar-detail.jpg" alt="" width="1064" height="1600" loading="lazy" /></span><span class="bld-t">Caviar flight tasting</span><span class="bld-d">A seated tasting, led at the table.</span><span class="bld-d">Caviar side by side, with blinis, cr&egrave;me fra&icirc;che and the accompaniments.</span><span class="act-off" data-off="flight"></span></span></label>
             </div>
             <p class="bld-hint bld-hint--after act-live" id="actLive" aria-live="polite"></p>
           </fieldset>

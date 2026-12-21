@@ -111,7 +111,7 @@
       <summary>Brand Partnerships</summary>
       <div class="drawer-links">
         <a href="/occasions/corporate#brand">Build your activation</a>
-        <a href="/occasions/partnerships">Venues &amp; hotels</a>
+        <a href="/occasions/partnerships#map">Venues &amp; hotels</a>
         <a href="/occasions/corporate#client">Client dinners</a>
         <a href="/occasions/private-events">Private events</a>
         <a href="/occasions/weddings">Weddings</a>
@@ -140,6 +140,74 @@
       </p>
     </div>
   </section>
+
+  <!-- ===================== VENUE MAP (Dec 20 2026, OTO-100) =====================
+     Reusable: put the @venuemap marker comment in any page and build.mjs fills this in from
+     data/venues.js. The list is real HTML (works with JavaScript off, indexable);
+     the map is an extra that /venuemap.js loads only when the section is near the
+     screen. MapLibre GL JS (self-hosted, assets/vendor) + OpenFreeMap tiles. -->
+<section class="section vm-sec" id="map" aria-labelledby="vmH">
+  <div class="container narrow reveal">
+    <p class="label">Venues &amp; hotels</p>
+    <h2 id="vmH" class="display">Where we set up.</h2>
+    <p class="lede">Rooms we know around San Diego. Pick one, or bring us yours.</p>
+  </div>
+  <div class="container reveal">
+    <div class="vm" data-vm>
+      
+      <div class="vm-map" role="region" aria-label="Map of the venues">
+        <div class="vm-canvas"></div>
+        <button type="button" class="vm-all">See all</button>
+      </div>
+      <ol class="vm-list">
+        <li class="vm-row" id="map-roam" data-id="roam" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-roam"><span class="vm-n">1</span><span class="vm-name">ROAM Homeware</span><span class="vm-meta">La Jolla &middot; up to 200 guests</span></button>
+          <div class="vm-card" id="vm-card-roam"><img class="vm-img" src="/assets/library/thumb/roam-homeware27.jpg" srcset="/assets/library/thumb/roam-homeware27.jpg 900w, /assets/library/full/roam-homeware27.jpg 2000w" sizes="(max-width: 760px) 100vw, 360px" alt="The crowd at the cutting at ROAM Homeware." loading="lazy" /><p class="vm-addr">5661 La Jolla Blvd, La Jolla, CA 92037</p><p class="vm-note">Dinner Circle, 2026</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20ROAM%20Homeware%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=ROAM%20Homeware%2C%205661%20La%20Jolla%20Blvd%2C%20La%20Jolla%2C%20CA%2092037" target="_blank" rel="noopener">Directions<span class="sr-only"> to ROAM Homeware (opens in a new tab)</span></a><a class="vm-link" href="/occasions/corporate?venue=roam#brand">Plan an activation here</a></p></div>
+        </li>
+        <li class="vm-row" id="map-lotus" data-id="lotus" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-lotus"><span class="vm-n">2</span><span class="vm-name">The Lotus House</span><span class="vm-meta">La Jolla &middot; up to 100 guests</span></button>
+          <div class="vm-card" id="vm-card-lotus"><img class="vm-img" src="/assets/photos/venues/lotus-house-thumb.jpg" srcset="/assets/photos/venues/lotus-house-thumb.jpg 900w, /assets/photos/venues/lotus-house.jpg 1500w" sizes="(max-width: 760px) 100vw, 360px" alt="The Lotus House on the hillside in La Jolla at sunset." loading="lazy" /><p class="vm-addr">7799 Starlight Dr, La Jolla, CA 92037</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20The%20Lotus%20House%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Lotus%20House%2C%207799%20Starlight%20Dr%2C%20La%20Jolla%2C%20CA%2092037" target="_blank" rel="noopener">Directions<span class="sr-only"> to The Lotus House (opens in a new tab)</span></a><a class="vm-link" href="/occasions/corporate?venue=lotus#brand">Plan an activation here</a></p></div>
+        </li>
+        <li class="vm-row" id="map-medina" data-id="medina" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-medina"><span class="vm-n">3</span><span class="vm-name">Medina Art Studios</span><span class="vm-meta">Pacific Beach &middot; up to 40 guests</span></button>
+          <div class="vm-card" id="vm-card-medina"><p class="vm-addr">4502 Cass St, Second Floor, San Diego, CA 92109</p><p class="vm-note">Sushi + Art Nites 1 and 2, 2026</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20Medina%20Art%20Studios%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=Medina%20Art%20Studios%2C%204502%20Cass%20St%2C%20Second%20Floor%2C%20San%20Diego%2C%20CA%2092109" target="_blank" rel="noopener">Directions<span class="sr-only"> to Medina Art Studios (opens in a new tab)</span></a><a class="vm-link" href="/occasions/corporate?venue=medina#brand">Plan an activation here</a></p></div>
+        </li>
+        <li class="vm-row" id="map-tori" data-id="tori" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-tori"><span class="vm-n">4</span><span class="vm-name">Tori Cafe</span><span class="vm-meta">East Village &middot; up to 80 guests</span></button>
+          <div class="vm-card" id="vm-card-tori"><img class="vm-img" src="/assets/library/thumb/tuna-test-kitchen9.jpg" srcset="/assets/library/thumb/tuna-test-kitchen9.jpg 900w, /assets/library/full/tuna-test-kitchen9.jpg 2000w" sizes="(max-width: 760px) 100vw, 360px" alt="Tori Cafe, the full room." loading="lazy" /><p class="vm-addr">1100 F St, San Diego, CA 92101</p><p class="vm-note">Tuna Test Kitchen, 2026</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20Tori%20Cafe%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=Tori%20Cafe%2C%201100%20F%20St%2C%20San%20Diego%2C%20CA%2092101" target="_blank" rel="noopener">Directions<span class="sr-only"> to Tori Cafe (opens in a new tab)</span></a><a class="vm-link" href="/occasions/corporate?venue=tori#brand">Plan an activation here</a></p></div>
+        </li>
+        <li class="vm-row" id="map-granger" data-id="granger" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-granger"><span class="vm-n">5</span><span class="vm-name">The Granger Hotel</span><span class="vm-meta">Gaslamp &middot; up to 40 guests</span></button>
+          <div class="vm-card" id="vm-card-granger"><img class="vm-img" src="/assets/photos/venues/granger-hotel.jpg" alt="The Granger Hotel, downtown, at dusk." loading="lazy" /><p class="vm-room">Parlor</p><p class="vm-addr">964 Fifth Ave, San Diego, CA 92101</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20The%20Granger%20Hotel%2C%20parlor%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Granger%20Hotel%2C%20964%20Fifth%20Ave%2C%20San%20Diego%2C%20CA%2092101" target="_blank" rel="noopener">Directions<span class="sr-only"> to The Granger Hotel (opens in a new tab)</span></a><a class="vm-link" href="/occasions/corporate?venue=granger#brand">Plan an activation here</a></p></div>
+        </li>
+        <li class="vm-row" id="map-guild" data-id="guild" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-guild"><span class="vm-n">6</span><span class="vm-name">The Guild Hotel</span><span class="vm-meta">Downtown &middot; up to 20 guests</span></button>
+          <div class="vm-card" id="vm-card-guild"><img class="vm-img" src="/assets/photos/venues/guild-hotel.jpg" alt="The Guild Hotel, downtown." loading="lazy" /><p class="vm-room">Penthouse</p><p class="vm-addr">500 W Broadway, San Diego, CA 92101</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20The%20Guild%20Hotel%2C%20penthouse%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Guild%20Hotel%2C%20500%20W%20Broadway%2C%20San%20Diego%2C%20CA%2092101" target="_blank" rel="noopener">Directions<span class="sr-only"> to The Guild Hotel (opens in a new tab)</span></a><a class="vm-link" href="/occasions/corporate?venue=guild#brand">Plan an activation here</a></p></div>
+        </li>
+        <li class="vm-row" id="map-heroic" data-id="heroic" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-heroic"><span class="vm-n">7</span><span class="vm-name">Heroic Athletic Club</span><span class="vm-meta">East Village &middot; up to 200 guests</span></button>
+          <div class="vm-card" id="vm-card-heroic"><p class="vm-addr">1460 Island Ave, San Diego, CA 92101</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20Heroic%20Athletic%20Club%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=Heroic%20Athletic%20Club%2C%201460%20Island%20Ave%2C%20San%20Diego%2C%20CA%2092101" target="_blank" rel="noopener">Directions<span class="sr-only"> to Heroic Athletic Club (opens in a new tab)</span></a></p></div>
+        </li>
+        <li class="vm-row" id="map-kiku" data-id="kiku" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-kiku"><span class="vm-n">8</span><span class="vm-name">Kiku Room</span><span class="vm-meta">Little Italy &middot; up to 100 guests</span></button>
+          <div class="vm-card" id="vm-card-kiku"><img class="vm-img" src="/assets/library/thumb/kiku-room2.jpg" srcset="/assets/library/thumb/kiku-room2.jpg 900w, /assets/library/full/kiku-room2.jpg 2000w" sizes="(max-width: 760px) 100vw, 360px" alt="The room at Kiku Room during the Bastian Colores Art Show." loading="lazy" /><p class="vm-addr">2812 Kettner Blvd, San Diego, CA 92101</p><p class="vm-note">Bastian Colores Art Show, 2026</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20Kiku%20Room%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kiku%20Room%2C%202812%20Kettner%20Blvd%2C%20San%20Diego%2C%20CA%2092101" target="_blank" rel="noopener">Directions<span class="sr-only"> to Kiku Room (opens in a new tab)</span></a></p></div>
+        </li>
+        <li class="vm-row" id="map-coast" data-id="coast" data-type="venue">
+          <button type="button" class="vm-btn" aria-expanded="false" aria-controls="vm-card-coast"><span class="vm-n">9</span><span class="vm-name">Coast Aviation Center</span><span class="vm-meta">Montgomery Field &middot; up to 300 guests</span></button>
+          <div class="vm-card" id="vm-card-coast"><p class="vm-addr">3760 Glenn H Curtiss Rd, San Diego, CA 92123</p><p class="vm-links"><a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%20Coast%20Aviation%20Center%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire about this venue</a><a class="vm-link" href="https://www.google.com/maps/search/?api=1&amp;query=Coast%20Aviation%20Center%2C%203760%20Glenn%20H%20Curtiss%20Rd%2C%20San%20Diego%2C%20CA%2092123" target="_blank" rel="noopener">Directions<span class="sr-only"> to Coast Aviation Center (opens in a new tab)</span></a></p></div>
+        </li>
+        <li class="vm-row vm-row--own">
+          <p class="vm-own-t">Have your own room?</p>
+          <p class="vm-own-d">Send us the address and the date and we will tell you what is possible.</p>
+          <a class="vm-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Venue%20inquiry&amp;body=Venue%3A%0ADate%3A%0AGuests%3A%0AOccasion%3A%0A">Inquire</a>
+        </li>
+      </ol>
+      <script type="application/json" class="vm-data">[{"id":"roam","n":1,"name":"ROAM Homeware","area":"La Jolla","type":"venue","lat":32.8150073,"lng":-117.2701643},{"id":"lotus","n":2,"name":"The Lotus House","area":"La Jolla","type":"venue","lat":32.8519172,"lng":-117.24294},{"id":"medina","n":3,"name":"Medina Art Studios","area":"Pacific Beach","type":"venue","lat":32.797606,"lng":-117.252211},{"id":"tori","n":4,"name":"Tori Cafe","area":"East Village","type":"venue","lat":32.71373,"lng":-117.154535},{"id":"granger","n":5,"name":"The Granger Hotel","area":"Gaslamp","type":"venue","lat":32.7154912,"lng":-117.1604523},{"id":"guild","n":6,"name":"The Guild Hotel","area":"Downtown","type":"venue","lat":32.7160045,"lng":-117.1677154},{"id":"heroic","n":7,"name":"Heroic Athletic Club","area":"East Village","type":"venue","lat":32.7105355,"lng":-117.1509923},{"id":"kiku","n":8,"name":"Kiku Room","area":"Little Italy","type":"venue","lat":32.7329564,"lng":-117.173589},{"id":"coast","n":9,"name":"Coast Aviation Center","area":"Montgomery Field","type":"venue","lat":null,"lng":null}]</script>
+    </div>
+  </div>
+</section>
+<script src="/venuemap.js" defer></script>
+
 
   <section class="section s--cream" id="preferred" aria-labelledby="preH">
     <div class="container narrow reveal">

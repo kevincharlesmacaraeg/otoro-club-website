@@ -45,8 +45,17 @@ const pages = walk(join(ROOT, "src/pages")).filter((f) => f.endsWith(".html")).m
 
 let out = "";
 out += "### Shared chrome (every page)\n\n";
-for (const name of ["_utility", "_nav", "_buildpop", "_clients", "_glossary", "_footer", "_cookie"]) {
+for (const name of ["_utility", "_nav", "_buildpop", "_venuemap", "_clients", "_glossary", "_footer", "_cookie"]) {
   try { out += `#### ${name}  \`src/partials/${name}.html\`\n\n${toText(readFileSync(join(ROOT, "src/partials", name + ".html"), "utf8"))}\n\n`; } catch {}
+}
+// Venue facts (data/venues.js) feed the venue map list and the activation builder's venue cards.
+{
+  const venues = (await import(new URL("../data/venues.js", import.meta.url).href)).default;
+  out += "#### Venues  `data/venues.js` (rendered into <!--@venuemap--> and <!--@actvenues-->)\n\n";
+  venues.filter((v) => v.published).forEach((v, i) => {
+    out += `${i + 1}. ${v.name}${v.room ? ", " + v.room : ""} · ${v.area} · up to ${v.capacity} guests${v.note ? " · " + v.note : ""}${v.showAddress ? "" : " · Address on request"}\n`;
+  });
+  out += "\n";
 }
 for (const p of pages) {
   const route = p.meta.path === "index" ? "/" : "/" + p.meta.path;

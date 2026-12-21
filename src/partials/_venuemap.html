@@ -1,0 +1,31 @@
+<!-- ===================== VENUE MAP (Dec 20 2026, OTO-100) =====================
+     Reusable: put the @venuemap marker comment in any page and build.mjs fills this in from
+     data/venues.js. The list is real HTML (works with JavaScript off, indexable);
+     the map is an extra that /venuemap.js loads only when the section is near the
+     screen. MapLibre GL JS (self-hosted, assets/vendor) + OpenFreeMap tiles. -->
+<section class="section vm-sec" id="map" aria-labelledby="vmH">
+  <div class="container narrow reveal">
+    <p class="label">Venues &amp; hotels</p>
+    <h2 id="vmH" class="display">Where we set up.</h2>
+    <p class="lede">Rooms we know around San Diego. Pick one, or bring us yours.</p>
+  </div>
+  <div class="container reveal">
+    <div class="vm" data-vm>
+      {{VM_FILTERS}}
+      <div class="vm-map" role="region" aria-label="Map of the venues">
+        <div class="vm-canvas"></div>
+        <button type="button" class="vm-all">See all</button>
+      </div>
+      <ol class="vm-list">
+{{VM_ROWS}}
+        <li class="vm-row vm-row--own">
+          <p class="vm-own-t">Have your own room?</p>
+          <p class="vm-own-d">Send us the address and the date and we will tell you what is possible.</p>
+          <a class="vm-link" href="{{VM_OWN_MAILTO}}">Inquire</a>
+        </li>
+      </ol>
+      <script type="application/json" class="vm-data">{{VM_DATA}}</script>
+    </div>
+  </div>
+</section>
+<script src="/venuemap.js" defer></script>

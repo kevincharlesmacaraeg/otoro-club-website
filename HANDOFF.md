@@ -225,7 +225,7 @@ Excursions, coming soon [→ /excursions]
 Gyotaku prints by Jacelyn Rene [→ /products#gyotaku]
 Brand Partnerships
 Build your activation [→ /occasions/corporate#brand]
-Venues & hotels [→ /occasions/partnerships]
+Venues & hotels [→ /occasions/partnerships#map]
 Client dinners [→ /occasions/corporate#client]
 Private events [→ /occasions/private-events]
 Weddings [→ /occasions/weddings]
@@ -244,6 +244,20 @@ Pick the fish, the chef, the kitchen and the extras. See your run of show before
 Start building [→ /menu#build]
 Not now
 Build your ceremony → [→ /menu#build]
+
+#### _venuemap  `src/partials/_venuemap.html`
+
+Venues & hotels
+
+## Where we set up.
+
+Rooms we know around San Diego. Pick one, or bring us yours.
+{{VM_FILTERS}}
+See all
+{{VM_ROWS}}
+Have your own room?
+Send us the address and the date and we will tell you what is possible.
+Inquire [→ {{VM_OWN_MAILTO}}]
 
 #### _clients  `src/partials/_clients.html`
 
@@ -316,6 +330,18 @@ We use a small set of cookies to understand how the site is used. You can declin
 Decline
 Manage [→ /legal/cookies]
 Accept
+
+#### Venues  `data/venues.js` (rendered into <!--@venuemap--> and <!--@actvenues-->)
+
+1. ROAM Homeware · La Jolla · up to 200 guests · Dinner Circle, 2026
+2. The Lotus House · La Jolla · up to 100 guests
+3. Medina Art Studios · Pacific Beach · up to 40 guests · Sushi + Art Nites 1 and 2, 2026
+4. Tori Cafe · East Village · up to 80 guests · Tuna Test Kitchen, 2026
+5. The Granger Hotel, Parlor · Gaslamp · up to 40 guests
+6. The Guild Hotel, Penthouse · Downtown · up to 20 guests
+7. Heroic Athletic Club · East Village · up to 200 guests
+8. Kiku Room · Little Italy · up to 100 guests · Bastian Colores Art Show, 2026
+9. Coast Aviation Center · Montgomery Field · up to 300 guests
 
 ---
 
@@ -1430,7 +1456,7 @@ a corporate room a center and a reason to stay in it.
 Build your activation [→ #brand]
 Recent work [→ #work]
 Client dinners [→ #client]
-Venues & hotels [→ /occasions/partnerships]
+Venues & hotels [→ /occasions/partnerships#map]
 Brand activations
 
 ##### Build your activation.
@@ -1443,17 +1469,6 @@ Sales meeting A reason to stay after the last slide.
 Add your own Tell us what you are planning.
 Your occasion
 02 The venue
-[photo: Tori Cafe, the full room.]
-Tori Cafe Downtown · up to 80 guests
-[photo: The crowd at the cutting at ROAM Homeware.]
-ROAM Homeware La Jolla · up to 200 guests
-Medina Art Studio Medina Art Studio Pacific Beach · up to 40 guests
-[photo: The Lotus House on the hillside in La Jolla at sunset.]
-The Lotus House La Jolla · up to 100 guests
-[photo: The Guild Hotel, downtown.]
-The Guild Hotel, penthouse Downtown · up to 20 guests
-[photo: The Granger Hotel, downtown, at dusk.]
-The Granger Hotel, parlor Downtown · up to 40 guests
 Add your own Tell us where.
 Venue or neighborhood
 Guests
@@ -1468,7 +1483,7 @@ Servings apply to tuna ceremonies.
 Bluefiná bluefin tuna One whole 110–130 lb ranched bluefin, harvested calm in Ensenada and iced right away. Deep marbling and a clean, sweet finish. Firm akami, melting chūtoro and the rich ōtoro belly, all from one fish. Ōtoro The prized belly cut, only on bluefin bluefina.com ↗ [→ https://bluefina.com/]
 Hawaiʻi Bigeye tuna One whole 60–80 lb bigeye, flown in fresh from Hawaiʻi. Deep ruby red and clean on the palate. Bright, silky akami and a buttery chūtoro, cut cold off the knife. Made for sashimi and handrolls.
 20 lb Yellowfin tuna loin One 20 lb yellowfin (ahi) loin, cut in front of the room. Our smallest offering.
-Caviar flight tasting A seated tasting, led at the table. Caviar side by side, with blinis, crème fraîche and the accompaniments. Up to 50 guests
+Caviar flight tasting A seated tasting, led at the table. Caviar side by side, with blinis, crème fraîche and the accompaniments.
 04 Activation pieces
 To photograph
 [photo: Guests posing in front of an Otoro Club backdrop at ROAM Homeware.]
