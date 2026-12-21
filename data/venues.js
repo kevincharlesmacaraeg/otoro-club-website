@@ -82,7 +82,8 @@ export default [
     lat: 32.7105355, lng: -117.1509923, areaLat: 32.713731, areaLng: -117.1536398, // 1460 Island Ave, East Village
     capacity: 200, room: "",
     note: "",
-    photo: "", photoAlt: "",
+    photo: "/assets/photos/venues/heroic-athletic-club.jpg", photoThumb: "/assets/photos/venues/heroic-athletic-club-thumb.jpg",
+    photoAlt: "Inside Heroic Athletic Club: timber beams over indoor courts, with a display case in front.",
     showAddress: true, published: true, builder: false,
   },
   {
