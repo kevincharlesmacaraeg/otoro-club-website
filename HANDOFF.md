@@ -1456,7 +1456,7 @@ a corporate room a center and a reason to stay in it.
 Build your activation [→ #brand]
 Recent work [→ #work]
 Client dinners [→ #client]
-Venues & hotels [→ /occasions/partnerships#map]
+Venues & hotels [→ #map]
 Brand activations
 
 ##### Build your activation.

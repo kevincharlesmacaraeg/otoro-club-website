@@ -238,6 +238,23 @@
       });
     }
 
+    // On the page that holds the activation builder, "Plan an activation here" picks the
+    // venue in place instead of reloading the page.
+    var builder = document.getElementById("activation");
+    if (builder) root.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href*="?venue="]');
+      if (!a) return;
+      var id = (/[?&]venue=([a-z0-9-]+)/.exec(a.getAttribute("href")) || [])[1];
+      var radio = id && builder.querySelector('input[name="venue"][value="' + id + '"]');
+      if (!radio) return;
+      e.preventDefault();
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+      var target = document.getElementById("brand");
+      if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      setTimeout(function () { radio.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    });
+
     var allBtn = root.querySelector(".vm-all");
     if (allBtn) allBtn.addEventListener("click", fitAll);
 

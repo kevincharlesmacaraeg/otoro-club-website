@@ -89,7 +89,7 @@ export default [
     note: "",
     photo: "/assets/photos/venues/heroic-athletic-club.jpg", photoThumb: "/assets/photos/venues/heroic-athletic-club-thumb.jpg",
     photoAlt: "Inside Heroic Athletic Club: timber beams over indoor courts, with a display case in front.",
-    showAddress: true, published: true, builder: false,
+    showAddress: true, published: true, builder: 7,
   },
   {
     id: "kiku", type: "venue", name: "Kiku Room", area: "Little Italy",
@@ -98,7 +98,7 @@ export default [
     capacity: 100, room: "",
     note: "Bastian Colores Art Show, 2026",
     photo: "kiku-room2.jpg", photoAlt: "The room at Kiku Room during the Bastian Colores Art Show.",
-    showAddress: true, published: true, builder: false,
+    showAddress: true, published: true, builder: 8,
   },
   {
     id: "coast", type: "venue", name: "Coast Aviation Center", area: "Montgomery Field",
@@ -109,6 +109,6 @@ export default [
     note: "",
     photo: "/assets/photos/venues/coast-aviation-center.jpg", photoThumb: "/assets/photos/venues/coast-aviation-center-thumb.jpg",
     photoAlt: "Coast Aviation Center at dusk, with aircraft lined up on the ramp outside the hangar.",
-    showAddress: true, published: true, builder: false,
+    showAddress: true, published: true, builder: 9,
   },
 ];
