@@ -40,11 +40,12 @@
   const CEREMONY = { bluefin: "Bluefiná bluefin", bigeye: "Hawaiʻi bigeye", yellowfin: "Yellowfin tuna loin", flight: "Caviar flight tasting" };
   const ORDER = ["bluefin", "bigeye", "yellowfin", "flight"];
   // Kevin, Dec 20 2026: each occasion suggests a ceremony (and the servings that suit it).
-  // Sales meeting: caviar flight for now; the "temaki bar" Kevin also named isn't a builder option yet.
+  // Sales meeting: caviar flight (picked) and the yellowfin loin (tagged too). The "temaki bar"
+  // Kevin also named isn't a builder option yet. `also` = extra cards tagged, not picked.
   const SUGGEST = {
     launch: { cer: "bigeye", fmt: "appetizer", label: "Suggested for a product launch" },
     holiday: { cer: "bluefin", fmt: "main", label: "Suggested for a holiday party" },
-    sales: { cer: "flight", label: "Suggested for a sales meeting" },
+    sales: { cer: "flight", also: ["yellowfin"], label: "Suggested for a sales meeting" },
   };
   const PIECES = [
     ["To photograph", { photo: "Photo op", station: "Branded cutting station", head: "The fish head portrait", reveal: "Product reveal" }],
@@ -120,7 +121,7 @@
     });
     const sg = SUGGEST[occ];
     form.querySelectorAll("[data-rec]").forEach((el) => {
-      const on = !!sg && el.dataset.rec === sg.cer;
+      const on = !!sg && (el.dataset.rec === sg.cer || (sg.also || []).includes(el.dataset.rec));
       el.hidden = !on;
       el.textContent = on ? sg.label : "";
     });
