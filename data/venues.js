@@ -45,7 +45,8 @@ export default [
     lat: 32.797606, lng: -117.252211, areaLat: 32.7978268, areaLng: -117.2403183, // 4502 Cass St, Pacific Beach
     capacity: 40, room: "",
     note: "Sushi + Art Nites 1 and 2, 2026",
-    photo: "", photoAlt: "",
+    photo: "/assets/photos/venues/medina-art-studios.jpg", photoThumb: "/assets/photos/venues/medina-art-studios-thumb.jpg",
+    photoAlt: "A bright room at Medina Art Studios with sheer curtains, a lounge chair and a tall mirror.",
     showAddress: true, published: true, builder: 3,
   },
   {
