@@ -4574,3 +4574,9 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 .act .act-rec[hidden] { display: none; }
 .act .bld-opt input:checked + .bld-card .act-rec { border-color: var(--cream); color: var(--cream); }
 .act .bld-opt.is-off .act-rec { opacity: .7; }
+/* Builder venue row: bigger cards (Kevin, Dec 20 2026) */
+.act .act-venues > .bld-opt { flex-basis: 260px; }
+.act .act-venues .act-img, .act .act-venues .act-ph { aspect-ratio: 1 / 1; }
+.act .act-venues .bld-t { font-size: 21px; }
+.act .act-venues .act-ph span { font-size: 26px; }
+@media (max-width: 640px) { .act .act-venues > .bld-opt { flex-basis: 80%; } }

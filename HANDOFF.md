@@ -247,7 +247,7 @@ Build your ceremony → [→ /menu#build]
 
 #### _venuemap  `src/partials/_venuemap.html`
 
-Our venue partners
+Venue partners
 
 ## Where we set up.
 
