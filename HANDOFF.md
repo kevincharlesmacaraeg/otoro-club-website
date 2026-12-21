@@ -1469,6 +1469,7 @@ Sales meeting A reason to stay after the last slide.
 Add your own Tell us what you are planning.
 Your occasion
 02 The venue
+← →
 Add your own Tell us where.
 Venue or neighborhood
 Guests
@@ -1643,6 +1644,59 @@ hour — sashimi and hand rolls cut to order, passed while the room
 mingles. It sits alongside your caterer and bar rather than replacing
 them, and the pacing is set with your planner and itamae.
 Design your journey [→ /journey]
+Two ways to serve it
+
+##### The appetizer, or the meal.
+
+The same whole fish and the same cutting. What changes is where it sits in the day, and how many guests one fish serves.
+[photo: A tray of sashimi carried through the room beside a glass of sparkling wine.]
+Scenario 01 · Cocktail hour
+
+###### The cutting as the appetizer
+
+The breakdown opens the hour between the vows and the reception. Sashimi, nigiri and temaki are passed and stationed while the room mingles, then guests sit down to your caterer's dinner.
+- 01 Welcome drinks as guests arrive from the ceremony.
+- 02 The cutting. The chef opens the whole fish in front of the room and names each cut.
+- 03 Sashimi, nigiri and temaki, passed and stationed.
+- 04 Guests head in to the reception dinner.
+One whole Bluefiná bluefin
+200–230 guests
+One whole Hawaiʻi bigeye
+110–140 guests
+[photo: Long tables set for dinner at ROAM Homeware.]
+Scenario 02 · Reception
+
+###### The cutting as the main course
+
+The breakdown opens the reception and the fish is the meal. Courses come off the fish and handrolls are made to order until the room is full.
+- 01 Welcome drinks.
+- 02 The cutting opens the reception, in front of the room.
+- 03 Akami, then chūtoro, tray passed.
+- 04 Ōtoro, torched, as the grand finale. Bluefin only.
+- 05 Handrolls made to order, all night long.
+One whole Bluefiná bluefin
+100–120 guests
+One whole Hawaiʻi bigeye
+50–70 guests
+Estimates. We confirm the fish, the count and the timing with your date. Add a gyotaku print: Jacelyn Rene paints live from the fish, right after the breakdown.
+Build your ceremony [→ /menu#build]
+At ROAM Homeware
+
+##### The room, the fish, the table.
+
+[photo: Rolls topped with ikura, plated for passing.]
+[photo: A scallop shell of dressed tuna, finished by hand.]
+[photo: A long sashimi and roll display, with guests serving themselves.]
+[photo: Rows of plated tuna with greens.]
+[photo: Guests seated along a long table for dinner.]
+[photo: Two scallop shells of tuna held out to guests.]
+[photo: A host serving from the display at ROAM Homeware.]
+[photo: Plated bites of seared tuna, ready to pass.]
+[photo: A platter of nigiri.]
+[photo: A chef finishing plates of tuna with a squeeze bottle.]
+[photo: Guests at dinner along the long tables.]
+[photo: A guest holding a plate of sashimi and cucumber.]
+Dinner Circle at ROAM Homeware, La Jolla, 2026
 
 ##### Plan the hour.
 

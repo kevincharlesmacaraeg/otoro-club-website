@@ -4512,3 +4512,60 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 .act .act-logo img { max-height: 30px; max-width: 150px; width: auto; height: auto; filter: brightness(0); opacity: .82; transition: filter 500ms var(--silk), opacity 500ms var(--silk); }
 .act .bld-opt input:checked + .bld-card .act-logo img { filter: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .act .act-logo img { transition: none; } }
+
+/* ===================== WEDDINGS: two scenarios + ROAM gallery (Dec 20 2026) ===================== */
+.wed-sec { background: #fff; }
+.wed-sec, .wed-sec .display, .wed-sec .lede { color: var(--copy-ink) !important; }
+.wed-sec .label { color: var(--ald-mid) !important; }
+.wed-scn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1120px; margin: 48px auto 0; }
+.wed-card { display: flex; flex-direction: column; border: 1px solid var(--ald-line); background: #fff; text-align: left; }
+.wed-card-img { margin: 0; }
+.wed-card-img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.wed-card > *:not(.wed-card-img) { margin-inline: 28px !important; }
+.wed-card-k { margin-top: 24px !important; font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase; color: var(--ald-mid) !important; text-align: left !important; }
+.wed-card-t { margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--copy-ink); }
+.wed-card-d { margin-top: 12px !important; max-width: none !important; text-align: left !important; color: var(--copy-ink) !important; }
+.wed-steps { list-style: none; margin-top: 20px !important; padding: 0; border-top: 1px solid var(--ald-line); }
+.wed-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--ald-line); font-family: var(--sans); font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); color: var(--copy-ink); }
+.wed-n { color: var(--ald-mid); font-size: var(--copy-meta); letter-spacing: .08em; padding-top: 2px; }
+.wed-serves { margin: auto 0 0 !important; padding: 22px 0 28px; }
+.wed-serves > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 16px; background: var(--navy); color: var(--cream); }
+.wed-serves > div + div { margin-top: 2px; }
+.wed-serves dt { font-family: var(--sans); font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; }
+.wed-serves dd { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1; white-space: nowrap; }
+.wed-foot { margin: 24px auto 0 !important; color: var(--ald-mid) !important; text-align: center; }
+/* Gallery: three columns of mixed photos; a swipe row on phones */
+.wed-g { columns: 3; column-gap: 12px; max-width: 1120px; margin: calc(var(--gap) * 1.4) auto 0; }
+.wed-g-item { margin: 0 0 12px; break-inside: avoid; }
+.wed-g-item img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .wed-scn { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .wed-card > *:not(.wed-card-img) { margin-inline: 18px !important; }
+  .wed-g { columns: auto; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -20px; padding: 0 20px; }
+  .wed-g::-webkit-scrollbar { display: none; }
+  .wed-g-item { flex: 0 0 78%; margin: 0; scroll-snap-align: center; }
+  .wed-g-item img { height: 62vh; max-height: 480px; object-fit: cover; }
+}
+.wed-g:focus-visible { outline: 1px solid var(--cream); outline-offset: 6px; }
+
+/* Builder step 02: venues in one sideways row (Dec 20 2026, Kevin: less real estate). */
+.act .act-venues { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 2px; padding: 2px 2px 14px; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--ald-line) transparent; }
+.act .act-venues::-webkit-scrollbar { height: 4px; }
+.act .act-venues::-webkit-scrollbar-thumb { background: var(--ald-line); }
+.act .act-venues > .bld-opt { flex: 0 0 210px; scroll-snap-align: start; grid-column: auto !important; }
+.act .act-venues .act-img, .act .act-venues .act-ph { aspect-ratio: 4 / 3; margin-bottom: 10px; }
+.act .act-venues .act-ph span { font-size: 22px; }
+.act .act-venues .bld-card { padding-bottom: 14px; gap: 6px; }
+.act .act-venues .bld-card:not(.bld-card--chef) { justify-content: center; min-height: 100%; }
+.act .act-venues .bld-t { font-size: 19px; }
+.act .act-venues .act-logo { height: 22px; margin-top: -2px; }
+.act .act-venues .act-logo img { max-height: 22px; max-width: 120px; }
+.act .act-venues .bld-opt:hover .bld-card { transform: none; }
+.act .act-rownav { display: flex; justify-content: flex-end; gap: 6px; margin: -6px 0 10px; }
+.act .act-rowbtn { width: 44px; height: 36px; border: 1px solid var(--ald-line); background: #fff; color: var(--copy-ink); font-size: 16px; line-height: 1; cursor: pointer; transition: background 300ms var(--silk), color 300ms var(--silk); }
+.act .act-rowbtn:hover:not(:disabled) { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.act .act-rowbtn:disabled { color: #C4C4C4; cursor: default; }
+@media (max-width: 640px) {
+  .act .act-venues > .bld-opt { flex-basis: 70%; }
+  .act .act-rownav { display: none; }
+}

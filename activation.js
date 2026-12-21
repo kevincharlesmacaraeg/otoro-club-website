@@ -244,6 +244,30 @@
 
   update();
 
+  // Venue cards sit in one sideways row. Arrows page it; the chosen card is brought into view.
+  const row = $("actVenues");
+  if (row) {
+    const reduceMo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (el) => {
+      if (!el) return;
+      const card = el.closest(".bld-opt");
+      const left = card.offsetLeft - row.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: reduceMo ? "auto" : "smooth" });
+    };
+    form.querySelectorAll(".act-rowbtn").forEach((b) => b.addEventListener("click", () => {
+      row.scrollBy({ left: +b.dataset.row * row.clientWidth * 0.8, behavior: reduceMo ? "auto" : "smooth" });
+    }));
+    const edges = () => {
+      form.querySelector('.act-rowbtn[data-row="-1"]').disabled = row.scrollLeft < 4;
+      form.querySelector('.act-rowbtn[data-row="1"]').disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+    };
+    row.addEventListener("scroll", edges, { passive: true });
+    window.addEventListener("resize", edges);
+    form.addEventListener("change", (e) => { if (e.target.name === "venue") show(e.target); });
+    // Start with the chosen venue in view (e.g. ?venue=coast), without moving the page.
+    requestAnimationFrame(() => { const c = form.querySelector('input[name="venue"]:checked'); if (c && c.value !== "tori") { row.scrollLeft = 0; show(c); } edges(); });
+  }
+
   /* Phones: a slim results bar pinned to the bottom while the steps are on screen */
   const bar = $("actBar"), sum = $("actSum");
   if (bar && sum && "IntersectionObserver" in window) {
