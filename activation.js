@@ -39,6 +39,13 @@
   // Venue names and capacities come from data/venues.js via the cards build.mjs renders.
   const CEREMONY = { bluefin: "Bluefiná bluefin", bigeye: "Hawaiʻi bigeye", yellowfin: "Yellowfin tuna loin", flight: "Caviar flight tasting" };
   const ORDER = ["bluefin", "bigeye", "yellowfin", "flight"];
+  // Kevin, Dec 20 2026: each occasion suggests a ceremony (and the servings that suit it).
+  // Sales meeting: caviar flight for now; the "temaki bar" Kevin also named isn't a builder option yet.
+  const SUGGEST = {
+    launch: { cer: "bigeye", fmt: "appetizer", label: "Suggested for a product launch" },
+    holiday: { cer: "bluefin", fmt: "main", label: "Suggested for a holiday party" },
+    sales: { cer: "flight", label: "Suggested for a sales meeting" },
+  };
   const PIECES = [
     ["To photograph", { photo: "Photo op", station: "Branded cutting station", head: "The fish head portrait", reveal: "Product reveal" }],
     ["On the table", { display: "Sashimi display branding", tins: "Custom caviar display tins", roll: "A roll with your name", bands: "Handroll bands", menus: "Menus and place cards" }],
@@ -78,6 +85,15 @@
 
   let announce = "";
 
+  // Pick the occasion's suggested ceremony. Runs on an occasion click and on first load,
+  // never on other changes, so a visitor's own ceremony choice stands.
+  function suggest() {
+    const sg = SUGGEST[val("occasion")];
+    if (!sg) return;
+    if (sg.fmt) radio("format", sg.fmt).checked = true;
+    radio("ceremony", sg.cer).checked = true;
+  }
+
   function update() {
     const occ = val("occasion"), ven = val("venue"), g = guests();
     $("actOccOwn").hidden = occ !== "own";
@@ -101,6 +117,12 @@
         if (!st[id].off && st[id].fish > 1) line = (COUNT[st[id].fish] || st[id].fish) + " fish for this room.";
         sv.textContent = line;
       }
+    });
+    const sg = SUGGEST[occ];
+    form.querySelectorAll("[data-rec]").forEach((el) => {
+      const on = !!sg && el.dataset.rec === sg.cer;
+      el.hidden = !on;
+      el.textContent = on ? sg.label : "";
     });
     if (st[cer].off) {
       const next = ORDER.find((id) => !st[id].off);
@@ -211,6 +233,7 @@
       else clampGuests();
       if (t.value === "own") setTimeout(() => $("actVenText").focus({ preventScroll: true }), 0);
     }
+    if (t.name === "occasion") suggest();
     if (t.name === "occasion" && t.value === "own") setTimeout(() => $("actOccText").focus({ preventScroll: true }), 0);
     if (t === guestsEl) clampGuests();
     update();
@@ -233,6 +256,8 @@
   };
   $("actMinus").addEventListener("click", () => stepBy(-1));
   $("actPlus").addEventListener("click", () => stepBy(1));
+
+  suggest();
 
   // /occasions/corporate?venue=roam#brand (from the venue map) preselects that venue.
   const want = new URLSearchParams(location.search).get("venue");

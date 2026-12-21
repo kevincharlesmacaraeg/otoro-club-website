@@ -4569,3 +4569,8 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
   .act .act-venues > .bld-opt { flex-basis: 70%; }
   .act .act-rownav { display: none; }
 }
+/* Builder: "Suggested for …" tag on the occasion's ceremony (Dec 20 2026) */
+.act .act-rec { align-self: center; order: -1; margin-bottom: 2px; padding: 5px 10px 4px; border: 1px solid var(--copy-ink); font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--copy-ink); }
+.act .act-rec[hidden] { display: none; }
+.act .bld-opt input:checked + .bld-card .act-rec { border-color: var(--cream); color: var(--cream); }
+.act .bld-opt.is-off .act-rec { opacity: .7; }
