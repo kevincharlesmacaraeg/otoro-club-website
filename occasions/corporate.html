@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Corporate — Occasions — Otoro Club</title>
-<meta name="description" content="Client dinners, brand activations, and team evenings built around a live bluefin ceremony." />
+<title>Brand Partnerships — Otoro Club</title>
+<meta name="description" content="Plan a brand activation in San Diego: choose the occasion, the venue, a live tuna ceremony or caviar flight, and the branded pieces around it." />
 <link rel="canonical" href="https://otoroclub.com/occasions/corporate" />
 
 <!-- Display serif carries headlines above the fold — preload so H1 paints
@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Corporate — Occasions — Otoro Club" />
-<meta property="og:description" content="Client dinners, brand activations, and team evenings built around a live bluefin ceremony." />
+<meta property="og:title" content="Brand Partnerships — Otoro Club" />
+<meta property="og:description" content="Plan a brand activation in San Diego: choose the occasion, the venue, a live tuna ceremony or caviar flight, and the branded pieces around it." />
 <meta property="og:image" content="https://otoroclub.com/assets/og-image-green.jpg" />
 <meta property="og:url" content="https://otoroclub.com/occasions/corporate" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -110,7 +110,7 @@
     <details class="drawer-group">
       <summary>Brand Partnerships</summary>
       <div class="drawer-links">
-        <a href="/occasions/corporate#brand">Brand activations</a>
+        <a href="/occasions/corporate#brand">Build your activation</a>
         <a href="/occasions/partnerships">Venues &amp; hotels</a>
         <a href="/occasions/corporate#client">Client dinners</a>
         <a href="/occasions/private-events">Private events</a>
@@ -131,13 +131,194 @@
   <section class="page-hero page-hero--photo">
     <div class="page-hero-bg" aria-hidden="true"><img class="corp-hero-img" src="/assets/library/full/known-party12.jpg" alt="" loading="eager" width="2000" height="1333" /></div>
     <div class="container narrow">
-      <p class="crumb"><a href="/">Otoro Club</a><span>/</span><a href="/occasions">Occasions</a><span>/</span>Corporate</p>
-      <p class="eyebrow">Corporate</p>
+      <p class="crumb"><a href="/">Otoro Club</a><span>/</span><a href="/occasions">Occasions</a><span>/</span>Brand Partnerships</p>
+      <p class="eyebrow">Brand Partnerships</p>
       <h1 class="display">Something for the room to gather around.</h1>
       <p class="lede">
         Client dinners, brand activations, and team evenings. The ceremony gives
         a corporate room a center and a reason to stay in it.
       </p>
+      <p class="menu-jump">
+        <a href="#brand">Build your activation</a>
+        <a href="#work">Recent work</a>
+        <a href="#client">Client dinners</a>
+        <a href="/occasions/partnerships">Venues &amp; hotels</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== BUILD YOUR ACTIVATION (Dec 20 2026, OTO-100) =====================
+       Twin of /menu#build: same .bld* look, own form (#activation) and own script
+       (/activation.js). Occasion · venue + guests · ceremony (gray-out by guest count) ·
+       branded pieces. Ends in a prefilled email, no prices.
+       Venue photos: a card without a photo uses the paper .act-ph panel. To add one later,
+       swap the panel for <img class="act-img" ...>, the same as the other venues.
+       Never use one venue's photo on another venue's card. -->
+  <section class="section bld act" id="brand" aria-labelledby="actH">
+    <div class="container narrow reveal">
+      <p class="label">Brand activations</p>
+      <h2 id="actH" class="display">Build your activation.</h2>
+      <p class="lede">Choose the occasion, the venue, the ceremony and the pieces that carry your name. Then send it to us.</p>
+    </div>
+    <div class="container reveal">
+      <form class="bld-app" id="activation" onsubmit="return false" novalidate>
+        <div class="bld-steps">
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">01</span> The occasion</legend>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt"><input type="radio" name="occasion" value="launch" checked><span class="bld-card"><span class="bld-t">Product launch</span><span class="bld-d">The cutting gathers the room. Your product is there when it does.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="occasion" value="holiday"><span class="bld-card"><span class="bld-t">Company holiday party</span><span class="bld-d">One long table, one whole fish, the whole team.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="occasion" value="sales"><span class="bld-card"><span class="bld-t">Sales meeting</span><span class="bld-d">A reason to stay after the last slide.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="occasion" value="own"><span class="bld-card"><span class="bld-t">Add your own</span><span class="bld-d">Tell us what you are planning.</span></span></label>
+            </div>
+            <div class="act-own" id="actOccOwn" hidden>
+              <label class="cv-input-label" for="actOccText">Your occasion</label>
+              <input class="cv-input act-text" id="actOccText" type="text" maxlength="60" autocomplete="off" />
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">02</span> The venue</legend>
+            <div class="bld-opts bld-opts--2 act-venues">
+              <label class="bld-opt"><input type="radio" name="venue" value="tori" data-cap="80" checked><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/library/thumb/tuna-test-kitchen9.jpg" srcset="/assets/library/thumb/tuna-test-kitchen9.jpg 900w, /assets/library/full/tuna-test-kitchen9.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="Tori Cafe, the full room." width="900" height="600" loading="lazy" /><span class="bld-t">Tori Cafe</span><span class="bld-d">Downtown &middot; up to 80 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="roam" data-cap="200"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/library/thumb/roam-homeware27.jpg" srcset="/assets/library/thumb/roam-homeware27.jpg 900w, /assets/library/full/roam-homeware27.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="The crowd at the cutting at ROAM Homeware." width="900" height="600" loading="lazy" /><span class="bld-t">ROAM Homeware</span><span class="bld-d">La Jolla &middot; up to 200 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="medina" data-cap="40"><span class="bld-card bld-card--chef act-card--media"><span class="act-ph" aria-hidden="true"><span>Medina Art Studio</span></span><span class="bld-t">Medina Art Studio</span><span class="bld-d">Pacific Beach &middot; up to 40 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="lotus" data-cap="100"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/lotus-house-thumb.jpg" srcset="/assets/photos/venues/lotus-house-thumb.jpg 900w, /assets/photos/venues/lotus-house.jpg 1500w" sizes="(max-width: 640px) 100vw, 360px" alt="The Lotus House on the hillside in La Jolla at sunset." width="900" height="674" loading="lazy" /><span class="bld-t">The Lotus House</span><span class="bld-d">La Jolla &middot; up to 100 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="guild" data-cap="20"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/guild-hotel.jpg" alt="The Guild Hotel, downtown." width="650" height="600" loading="lazy" /><span class="bld-t">The Guild Hotel, penthouse</span><span class="bld-d">Downtown &middot; up to 20 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="granger" data-cap="40"><span class="bld-card bld-card--chef act-card--media"><img class="act-img" src="/assets/photos/venues/granger-hotel.jpg" alt="The Granger Hotel, downtown, at dusk." width="900" height="506" loading="lazy" /><span class="bld-t">The Granger Hotel, parlor</span><span class="bld-d">Downtown &middot; up to 40 guests</span></span></label>
+              <label class="bld-opt"><input type="radio" name="venue" value="own"><span class="bld-card"><span class="bld-t">Add your own</span><span class="bld-d">Tell us where.</span></span></label>
+            </div>
+            <div class="act-own" id="actVenOwn" hidden>
+              <label class="cv-input-label" for="actVenText">Venue or neighborhood</label>
+              <input class="cv-input act-text" id="actVenText" type="text" maxlength="60" autocomplete="off" />
+            </div>
+            <div class="act-guests">
+              <label class="cv-input-label" for="actGuests">Guests</label>
+              <div class="act-stepper">
+                <button type="button" class="act-step" id="actMinus" aria-label="10 fewer guests">&minus;</button>
+                <input class="act-num" id="actGuests" type="number" inputmode="numeric" min="10" max="80" step="10" value="80" aria-describedby="actCapNote" />
+                <button type="button" class="act-step" id="actPlus" aria-label="10 more guests">+</button>
+              </div>
+              <p class="bld-d act-cap" id="actCapNote">Tori Cafe holds up to 80.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">03</span> The ceremony</legend>
+            <div class="bld-opts bld-opts--2 act-format">
+              <label class="bld-opt"><input type="radio" name="format" value="appetizer"><span class="bld-card"><span class="bld-t">Cocktail hour appetizers</span><span class="bld-d">Sashimi, nigiri and temaki while the room mingles.</span></span></label>
+              <label class="bld-opt"><input type="radio" name="format" value="main" checked><span class="bld-card"><span class="bld-t">All you can eat sashimi &amp; temaki</span><span class="bld-d">The meal. Courses off the fish and handrolls until the room is full.</span></span></label>
+            </div>
+            <p class="bld-hint act-fmt-note" id="actFmtNote" hidden>Servings apply to tuna ceremonies.</p>
+            <div class="bld-opts bld-opts--2 act-cer">
+              <label class="bld-opt"><input type="radio" name="ceremony" value="bluefin" checked><span class="bld-card bld-card--bf"><span class="bld-bf-logo"><img src="/assets/brand-2027/bluefina-logo.png" alt="Bluefiná" width="600" height="618" loading="lazy" /></span><span class="bld-t"><span class="honored">Bluefin&aacute;</span> bluefin tuna</span><span class="bld-d">One whole 110&ndash;130 lb ranched bluefin, harvested calm in Ensenada and iced right away.</span><span class="bld-d">Deep marbling and a clean, sweet finish. Firm akami, melting ch&#363;toro and the rich &#333;toro belly, all from one fish.</span><span class="bld-otoro-badge"><span class="bld-otoro-word">&#332;toro</span><span class="bld-otoro-sub">The prized belly cut, only on bluefin</span></span><span class="act-serves" data-serves="bluefin"></span><span class="act-off" data-off="bluefin"></span><a class="bld-ig" href="https://bluefina.com/" target="_blank" rel="noopener">bluefina.com &nearr;</a></span></label>
+              <label class="bld-opt"><input type="radio" name="ceremony" value="bigeye"><span class="bld-card bld-card--be"><span class="bld-be-badge"><span>Hawai&#699;i</span></span><span class="bld-t">Bigeye tuna</span><span class="bld-d">One whole 60&ndash;80 lb bigeye, flown in fresh from Hawai&#699;i.</span><span class="bld-d">Deep ruby red and clean on the palate. Bright, silky akami and a buttery ch&#363;toro, cut cold off the knife.</span><span class="bld-otoro">Made for sashimi and handrolls.</span><span class="act-serves" data-serves="bigeye"></span><span class="act-off" data-off="bigeye"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="ceremony" value="yellowfin"><span class="bld-card bld-card--yf"><span class="bld-be-badge bld-yf-badge"><span>20 lb</span></span><span class="bld-t">Yellowfin tuna loin</span><span class="bld-d">One 20 lb yellowfin (ahi) loin, cut in front of the room.</span><span class="bld-otoro">Our smallest offering.</span><span class="act-serves" data-serves="yellowfin"></span><span class="act-off" data-off="yellowfin"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="ceremony" value="flight"><span class="bld-card bld-card--cv"><span class="bld-be-badge act-cv-badge"><img src="/assets/photos/caviar-detail.jpg" alt="" width="1064" height="1600" loading="lazy" /></span><span class="bld-t">Caviar flight tasting</span><span class="bld-d">A seated tasting, led at the table.</span><span class="bld-d">Caviar side by side, with blinis, cr&egrave;me fra&icirc;che and the accompaniments.</span><span class="bld-otoro">Up to 50 guests</span><span class="act-off" data-off="flight"></span></span></label>
+            </div>
+            <p class="bld-hint bld-hint--after act-live" id="actLive" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">04</span> Activation pieces</legend>
+
+            <p class="act-sub">To photograph</p>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="photo"><span class="bld-card bld-card--chef act-card--media act-card--piece"><img class="act-img" src="/assets/library/thumb/roam-homeware2.jpg" srcset="/assets/library/thumb/roam-homeware2.jpg 900w, /assets/library/full/roam-homeware2.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="Guests posing in front of an Otoro Club backdrop at ROAM Homeware." width="900" height="600" loading="lazy" /><span class="bld-t">Photo op</span><span class="bld-d">A backdrop in your colors, set beside the station.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="station" data-needs="tuna"><span class="bld-card"><span class="bld-t">Branded cutting station</span><span class="bld-d">Your name on the front of the board, in every photo of the cutting.</span><span class="act-off" data-off="station"></span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="head" data-needs="whole"><span class="bld-card bld-card--chef act-card--media act-card--piece"><img class="act-img" src="/assets/library/thumb/popup-bagels2.jpg" srcset="/assets/library/thumb/popup-bagels2.jpg 900w, /assets/library/full/popup-bagels2.jpg 2000w" sizes="(max-width: 640px) 100vw, 360px" alt="The team at Popup Bagels holding up the head of the bluefin." width="900" height="600" loading="lazy" /><span class="bld-t">The fish head portrait</span><span class="bld-d">Guests hold up the head of the fish. The photo people post.</span><span class="act-off" data-off="head"></span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="reveal" data-needs="tuna"><span class="bld-card"><span class="bld-t">Product reveal</span><span class="bld-d">Your product comes out as the first cut comes off.</span><span class="act-off" data-off="reveal"></span></span></label>
+            </div>
+
+            <p class="act-sub">On the table</p>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="display" data-needs="tuna"><span class="bld-card bld-card--chef act-card--media act-card--piece"><img class="act-img" src="/assets/library/thumb/roam-homeware24.jpg" srcset="/assets/library/thumb/roam-homeware24.jpg 600w, /assets/library/full/roam-homeware24.jpg 1333w" sizes="(max-width: 640px) 100vw, 360px" alt="A host serving from the display at ROAM Homeware." width="600" height="900" loading="lazy" /><span class="bld-t">Sashimi display branding</span><span class="bld-d">Your logo and colors built into the sashimi display.</span><span class="act-off" data-off="display"></span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="tins"><span class="bld-card"><span class="bld-t">Custom caviar display tins</span><span class="bld-d">Tins with your logo on the lid, set out on ice.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="roll" data-needs="tuna"><span class="bld-card"><span class="bld-t">A roll with your name</span><span class="bld-d">A signature roll named for the launch, on the handroll bar.</span><span class="act-off" data-off="roll"></span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="bands" data-needs="tuna"><span class="bld-card"><span class="bld-t">Handroll bands</span><span class="bld-d">A printed paper band around every handroll.</span><span class="act-off" data-off="bands"></span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="menus"><span class="bld-card"><span class="bld-t">Menus and place cards</span><span class="bld-d">Printed with your mark beside ours.</span></span></label>
+            </div>
+
+            <p class="act-sub">To take home</p>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="gifttins"><span class="bld-card"><span class="bld-t">Caviar, your name on the lid</span><span class="bld-d">Tins for your guests to take home.</span></span></label>
+              <label class="bld-opt bld-opt--check"><input type="checkbox" name="piece" value="print" data-needs="whole"><span class="bld-card"><span class="bld-t">A gyotaku print for the office</span><span class="bld-d">Jacelyn Rene paints live from the fish, right after the breakdown.</span><span class="act-off" data-off="print"></span></span></label>
+            </div>
+
+            <div class="bld-lid" id="actLid" aria-hidden="true">
+              <div class="bld-lid-in">
+                <div class="cv-tin-wrap">
+                  <div class="cv-tin" aria-hidden="true">
+                    <div class="cv-tin-face">
+                      <img class="cv-tin-logo" src="/assets/brand-2027/logo-on-green.png" alt="" />
+                      <span class="cv-tin-name" id="actTinName">Your brand</span>
+                      <span class="cv-tin-meta">Caviar</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bld-lid-copy">
+                  <label class="cv-input-label" for="actTinInput">Your brand</label>
+                  <input class="cv-input" id="actTinInput" type="text" maxlength="28" placeholder="Your brand" autocomplete="off" tabindex="-1" />
+                  <p class="bld-d">The name that goes on the lid. It goes in your email.</p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="bld-sum" id="actSum">
+          <p class="bld-sum-label">Your activation</p>
+          <div class="bld-stats">
+            <div class="bld-stat bld-stat--wide"><span class="bld-v" id="actSumGuests">80</span><span class="bld-k">Guests</span></div>
+            <div class="bld-stat"><span class="bld-v" id="actSumLen">2:30</span><span class="bld-k">Hours, start to finish</span></div>
+            <div class="bld-stat"><span class="bld-v" id="actSumPieces">0</span><span class="bld-k">Branded pieces</span></div>
+          </div>
+          <p class="bld-line" id="actLine">Product launch &middot; Tori Cafe &middot; Bluefin&aacute; bluefin &middot; all you can eat</p>
+          <div class="act-list" id="actList"><p class="act-empty">No pieces yet.</p></div>
+          <a class="btn" id="actSend" href="mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Brand%20activation&amp;body=Date%3A%0ACompany%3A%0AOccasion%3A%0AVenue%3A%0AGuests%3A%0A">Inquire</a>
+          <p class="act-addr">reservations@otoroclub.com</p>
+          <p class="bld-note">Estimates. We confirm the venue, the fish, the count and the timing with your date. Pricing is shared when we confirm the date.</p>
+        </aside>
+      </form>
+      <a class="bld-bar" id="actBar" href="#actSum" aria-hidden="true" tabindex="-1">
+        <span class="bld-bar-stat"><span class="bld-bar-v" id="actBarGuests">&nbsp;</span><span class="bld-bar-k">Guests</span></span>
+        <span class="bld-bar-stat"><span class="bld-bar-v" id="actBarPieces">&nbsp;</span><span class="bld-bar-k">Pieces</span></span>
+        <span class="bld-bar-go">See your activation <span aria-hidden="true">&darr;</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section s--navy" id="work" aria-labelledby="braH">
+    <div class="container narrow reveal">
+      <p class="label">Brand activations</p>
+      <hr class="rule" />
+      <h2 id="braH" class="display">Built to be in the room, not on a screen.</h2>
+      <div class="about-body">
+        <p class="lede">A live moment a brand evening can be planned around.</p>
+        <p>
+          The whole fish, the knife, and the sequence give an activation a
+          genuine centerpiece — one that photographs and holds a standing crowd.
+          We work with your team on the format, the pass, and how it sits inside
+          the wider night.
+        </p>
+      </div>
+    </div>
+    <div class="container reveal">
+      <div class="cg cg--brand">
+        <figure class="cg-item cg-wide"><img src="/assets/library/full/popup-bagels2.jpg" alt="The Otoro Club team behind the counter at Popup Bagels, holding up the bluefin head." loading="lazy" width="2000" height="1334" /></figure>
+        <figure class="cg-item"><img src="/assets/library/full/popup-bagels4.jpg" alt="A host outside Popup Bagels carrying a plate of fresh-cut bluefin." loading="lazy" width="1333" height="2000" /></figure>
+        <figure class="cg-item"><img src="/assets/library/full/popup-bagels9.jpg" alt="Guests gathered at the counter watching the breakdown." loading="lazy" width="1333" height="2000" /></figure>
+        <figure class="cg-item"><img src="/assets/library/full/popup-bagels12.jpg" alt="The itamae working the bluefin head in front of the crowd." loading="lazy" width="1333" height="2000" /></figure>
+        <figure class="cg-item"><img src="/assets/library/full/popup-bagels5.jpg" alt="A plate of akami and chūtoro passed through the crowd at sunset." loading="lazy" width="1333" height="2000" /></figure>
+      </div>
+      <p class="cg-cap">Popup Bagels &middot; a live bluefin breakdown for the brand and its crowd</p>
+      <!-- Real comment, Adam Goldberg (@theonlyadamgoldberg) on the Otoro Club Popup Bagels post,
+           instagram.com/p/DYF9hLrgWsJ (May 2026). Words his; punctuation and the @handle tidied. -->
+      <figure class="quote">
+        <blockquote><p class="quote-text">&ldquo;This was one of the top culinary experiences I can recall. Great job, Otoro Club. Keep on crushing it.&rdquo;</p></blockquote>
+        <figcaption><span class="quote-name">Adam Goldberg</span><span class="quote-role">Founder, Popup Bagels</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -163,40 +344,6 @@
     </div>
   </section>
 
-  <section class="section s--navy" id="brand" aria-labelledby="braH">
-    <div class="container narrow reveal">
-      <p class="label">Brand activations</p>
-      <hr class="rule" />
-      <h2 id="braH" class="display">Built to be in the room, not on a screen.</h2>
-      <div class="about-body">
-        <p class="lede">A live moment a brand evening can be planned around.</p>
-        <p>
-          The whole fish, the knife, and the sequence give an activation a
-          genuine centerpiece — one that photographs and holds a standing crowd.
-          We work with your team on the format, the pass, and how it sits inside
-          the wider night.
-        </p>
-      </div>
-      <p class="format-cta"><a class="btn" href="/journey">Design your journey</a></p>
-    </div>
-    <div class="container reveal">
-      <div class="cg cg--brand">
-        <figure class="cg-item cg-wide"><img src="/assets/library/full/popup-bagels2.jpg" alt="The Otoro Club team behind the counter at Popup Bagels, holding up the bluefin head." loading="lazy" width="2000" height="1334" /></figure>
-        <figure class="cg-item"><img src="/assets/library/full/popup-bagels4.jpg" alt="A host outside Popup Bagels carrying a plate of fresh-cut bluefin." loading="lazy" width="1333" height="2000" /></figure>
-        <figure class="cg-item"><img src="/assets/library/full/popup-bagels9.jpg" alt="Guests gathered at the counter watching the breakdown." loading="lazy" width="1333" height="2000" /></figure>
-        <figure class="cg-item"><img src="/assets/library/full/popup-bagels12.jpg" alt="The itamae working the bluefin head in front of the crowd." loading="lazy" width="1333" height="2000" /></figure>
-        <figure class="cg-item"><img src="/assets/library/full/popup-bagels5.jpg" alt="A plate of akami and chūtoro passed through the crowd at sunset." loading="lazy" width="1333" height="2000" /></figure>
-      </div>
-      <p class="cg-cap">Popup Bagels &middot; a live bluefin breakdown for the brand and its crowd</p>
-      <!-- Real comment, Adam Goldberg (@theonlyadamgoldberg) on the Otoro Club Popup Bagels post,
-           instagram.com/p/DYF9hLrgWsJ (May 2026). Words his; punctuation and the @handle tidied. -->
-      <figure class="quote">
-        <blockquote><p class="quote-text">&ldquo;This was one of the top culinary experiences I can recall. Great job, Otoro Club. Keep on crushing it.&rdquo;</p></blockquote>
-        <figcaption><span class="quote-name">Adam Goldberg</span><span class="quote-role">Founder, Popup Bagels</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="section s--deep cta-band" aria-labelledby="corCta">
     <div class="container reveal">
       <h2 id="corCta" class="display centered">Plan a corporate evening.</h2>
@@ -205,6 +352,7 @@
     </div>
   </section>
 </main>
+<script src="/activation.js" defer></script>
 <!-- ===================== GUEST NOTICES (§5) ===================== -->
 <section class="notices" aria-label="Guest notices">
   <div class="notices-inner">
@@ -533,31 +681,6 @@
   </div>
 </div>
 
-<!-- ===================== BUILD-YOUR-CEREMONY WELCOME (Dec 17 2026) =====================
-     Shown once to first-time visitors (localStorage otoro.buildPopSeen), after a pause
-     or some scrolling. Never on legal pages. Esc, backdrop or "Not now" closes it. -->
-<div class="bpop" id="bpop" role="dialog" aria-modal="true" aria-labelledby="bpopH" hidden>
-  <div class="bpop-veil" data-bpop-close></div>
-  <div class="bpop-card">
-    <button type="button" class="bpop-x" data-bpop-close aria-label="Close"><span></span><span></span></button>
-    <figure class="bpop-img"><img src="/assets/library/full/world-auto-haus13.jpg" alt="" loading="lazy" /></figure>
-    <div class="bpop-body">
-      <p class="bpop-label">First time here</p>
-      <h2 id="bpopH" class="bpop-title">Build your ceremony.</h2>
-      <p class="bpop-text">Pick the fish, the chef, the kitchen and the extras. See your run of show before you inquire.</p>
-      <p class="bpop-actions"><a class="btn" href="/menu#build" data-bpop-go>Start building</a></p>
-      <p><button type="button" class="bpop-later" data-bpop-close>Not now</button></p>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== FLOATING "BUILD YOUR CEREMONY" (Dec 17 2026) =====================
-     Bottom-right on every page after a little scroll. Hidden while the builder itself is on
-     screen, while the cookie bar or welcome popup is up, and on legal pages. -->
-<a class="bfab" id="bfab" href="/menu#build" aria-label="Build your ceremony">
-  <span class="bfab-label">Build your ceremony</span>
-  <span class="bfab-arrow" aria-hidden="true">&rarr;</span>
-</a>
 
 <script src="/script.js" defer></script>
 

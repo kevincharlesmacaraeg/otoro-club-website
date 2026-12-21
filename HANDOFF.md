@@ -221,9 +221,10 @@ How the ceremony works [→ /ceremony]
 What is included [→ /ceremony/included]
 Products
 Caviar, coming soon [→ /caviar]
+Excursions, coming soon [→ /excursions]
 Gyotaku prints by Jacelyn Rene [→ /products#gyotaku]
 Brand Partnerships
-Brand activations [→ /occasions/corporate#brand]
+Build your activation [→ /occasions/corporate#brand]
 Venues & hotels [→ /occasions/partnerships]
 Client dinners [→ /occasions/corporate#client]
 Private events [→ /occasions/private-events]
@@ -248,7 +249,7 @@ Build your ceremony → [→ /menu#build]
 
 Past projects
 
-## Who we have cooked for.
+## Esteemed clientele.
 
 [photo: The Bishop's School, Known, Popup Bagels, Kiku Room, ROAM, Granger Hotel San Diego, World Auto Haus, Tori and Medina Art Studios.]
 
@@ -280,6 +281,7 @@ Additions [→ /menu#take-home]
 Alternative menus [→ /menu#alternative]
 Products [→ /products]
 Caviar [→ /caviar]
+Excursions [→ /excursions]
 Gyotaku prints [→ /products#gyotaku]
 Brand Partnerships
 Venues & hotels [→ /occasions/partnerships]
@@ -288,7 +290,6 @@ Private events [→ /occasions/private-events]
 Weddings [→ /occasions/weddings]
 About
 Who we are [→ /about]
-The team [→ /about/team]
 Gallery [→ /gallery]
 FAQ [→ /faq]
 Press & media kit [→ /about/press]
@@ -337,9 +338,9 @@ We bring a whole bluefin into the room and cut it by hand in front of
 your guests, then serve it in the order it comes off the knife: akami,
 chutoro, otoro. Everything happens in the room. There is no
 back-of-house.
-[photo: An itamae in black gloves opening a whole bluefin on the board.] Catering From a tuna handroll bar to the full bluefin ceremony. [→ /menu]
-[photo: Caviar on a cracker with crème fraîche, lifted off a tray of tins on ice.] Products Caviar, coming soon. Gyotaku prints by Jacelyn Rene. [→ /products]
-[photo: Boards of bluefin and rolls, guests reaching in.] Brand Partnerships Activations, venue programming and client dinners. [→ /occasions/partnerships]
+[photo: An itamae in black gloves opening a whole bluefin on the board.] Catering From a tuna handroll bar to the full bluefin ceremony. Build your ceremony → [→ /menu]
+[photo: Caviar on a cracker with crème fraîche, lifted off a tray of tins on ice.] Products Caviar, coming soon. Gyotaku prints by Jacelyn Rene. See the products → [→ /products]
+[photo: Boards of bluefin and rolls, guests reaching in.] Brand Partnerships Activations, venue programming and client dinners. Partner with us → [→ /occasions/partnerships]
 [photo: A chef holding up a plate of bluefin sashimi.]
 [photo: Martinis raised beside a tuna handroll.]
 [photo: A guest served straight off the board.]
@@ -359,6 +360,22 @@ back-of-house.
 [photo: A chef breaking down the loin.]
 ←
 →
+[photo: Two of the Otoro Club team smiling at one of the season's pop-ups.]
+
+##### Otoro Club closes out
+
+2026 inaugural season
+We started with a tuna cutting ceremony at a beautiful home for a grand party at Windansea Beach. We pieced together a kitchen division led by our friends Blake Ito and Brandon Greenwell. Throughout the year, we catered mansion parties, grand openings, celebrity birthdays and more.
+Our momentum led us to start hosting our own events. Each of the 7 chances we took on ourselves have paid out in full with sell outs of every room we stepped in.
+The lessons we have learned and the friends we have met along the way are priceless.
+- Sushi+Art Nite 1 Sold out
+- Sushi+Art Nite 2 Sold out
+- Tuna Test Kitchen Sold out
+- Dinner Circle Sold out
+- Bastian Colores Art Show Sold out
+- In Good Company Sold out
+- Comedy, Painting, Sushi Sold out
+Photography by Lauren Evelyn · New dates on Instagram at @otoroclub [→ https://www.instagram.com/otoroclub/]
 Questions
 
 ##### Tuna cutting and sushi catering, answered.
@@ -378,7 +395,7 @@ It depends on the fish and the size of the room. A Grand bigeye tuna cutting ser
 See the full menu [→ /menu#ceremonies]
 03 Where does your tuna come from?
 [photo: An itamae holding a whole bluefin head overhead.]
-Our bluefin is ranched by Bluefiná in Ensenada, Mexico, just down the coast from San Diego. Our bigeye comes from Hawaii. Because the bluefin is ranched, we can source it year-round, so your date does not depend on the local season. If a whole bluefin is ever unavailable, we tell you first and offer an equivalent grade.
+Our bluefin is ranched by Bluefiná [→ https://bluefina.com/] in Ensenada, Mexico, just down the coast from San Diego. Our bigeye comes from Hawaii. Because the bluefin is ranched, we can source it year-round, so your date does not depend on the local season. If a whole bluefin is ever unavailable, we tell you first and offer an equivalent grade.
 See the cuts [→ /ceremony#cuts]
 04 Can I see a tuna cutting without hosting an event?
 [photo: A full room at an Otoro Club night at Kiku Room.]
@@ -422,7 +439,7 @@ Check your date [→ /inquire#date]
 [photo: Bluefin sashimi served on shiso leaves.]
 Tell us in writing at least seven days before your event and we will plan the menu with you. Our service includes fish, shellfish, soy, sesame, wheat, and egg, and our house sauce contains dairy and cashew, so we cannot guarantee an allergen-free environment. Consuming raw or undercooked seafood may increase your risk of foodborne illness, especially if you have certain medical conditions.
 Read the allergen notice [→ /legal/food-safety-allergens]
-[photo: An itamae behind a whole bluefin.]
+[photo: A chef in a red bandana opening a whole bluefin as guests look on.]
 
 ##### Inquire about a date.
 
@@ -433,39 +450,56 @@ Send the date, the guest count and the venue
 
 ### /about  —  `src/pages/about/index.html`
 
-**Title:** About — Otoro Club  
-**Description:** Otoro Club is a seafood social club in La Jolla — private tuna-cutting ceremonies, sushi display installs, and a running popup series. Who we are and where we serve.
+**Title:** What does otoro mean? — Otoro Club  
+**Description:** Otoro is the fattiest cut of the tuna. It's also why we started buying the whole fish. Meet Otoro Club and its founders, Kevin and Brendon.
 
-Otoro Club [→ /] / About
-About
+About Otoro Club
 
-#### The fish is the invitation.
+#### What does otoro mean?
 
-Otoro Club is a seafood social club in La Jolla and greater San
-Diego — the tuna-cutting ceremony is the headline offering, and
-the community that keeps showing up for it is the real sell.
-Who we are
+ōtoro
+大トロ · OH-toh-roh · noun
+The fattiest cut of the tuna, taken from the belly. It's pale pink, heavily marbled, and soft enough to melt.
+Toro is the fatty belly of the tuna, named for the way it melts in your mouth. Put ō , meaning big, in front and you get the fattiest part of all.
+It comes from big tuna like bluefin, and even a big fish only has a little. That's what makes it rare.
+[photo: Brendon Jasso holding out a plate of sliced tuna sashimi with shiso, smiling behind yellow-tinted glasses.]
+I. The whole fish
 
-##### A ceremony, made portable.
+##### Why we buy the whole fish.
 
-A whole bluefin, broken down by hand in the room, served in sequence as it is cut.
-We built Otoro Club around a single idea: the most memorable part of
-an evening should happen in front of the guests, not behind a kitchen
-door. So the whole fish comes into the room, the itamae works it by
-hand, and every cut is served as it is taken. There is no
-back-of-house.
-We do events only — no restaurant, no retail, no fish sold at market.
-Every engagement is quoted to the venue, the date, and the headcount,
-and run by our team from load-in to load-out.
-Meet the team [→ /about/team]
-Service area
+Buy tuna by the piece and you might not get the otoro. We wanted to be sure we could serve it, so we started ordering the whole fish.
+Now we cut it by hand in front of our guests and serve each cut as it comes off.
+See how the ceremony works [→ /ceremony]
+II. The founders
 
-##### La Jolla and greater San Diego.
+##### We met in college.
 
-We are based in La Jolla and serve
-greater San Diego. The ceremony travels, and setup, service, and
-clean-up travel with it. If a venue sits outside the immediate area,
-it is worth asking.
+Kevin Charles Macaraeg and Brendon Jasso met at San Francisco State. Today they run Otoro Club together in San Diego.
+[photo: Kevin Charles Macaraeg, left, in white, and Brendon Jasso, right, in a dark chef's jacket, standing arm in arm under string lights.]
+Left
+
+###### Kevin Charles Macaraeg
+
+Co-founder, Creative and Community Director
+Kevin is a first-generation Filipino American. He leads the brand and hosts the room.
+Right
+
+###### Brendon Jasso
+
+Co-founder, Operations
+Brendon descends from Californios, the Spanish-speaking families who lived in California before it was a state. He runs the event from kitchen setup to breakdown.
+[photo: Kevin Charles Macaraeg in headphones at the DJ booth, grinning back at the camera, with a packed bar dancing behind him.]
+III. The first year
+
+##### It started at a house party.
+
+Our first tuna cutting was at a home party at Windansea Beach. In 2026 we hosted seven nights of our own, and all seven sold out.
+See the photos [→ /gallery]
+IV. Where we work
+
+##### Based in La Jolla.
+
+We serve greater San Diego, and we bring the setup, the service and the cleanup. Somewhere farther out? Ask us.
 Inquire about a date [→ /inquire]
 
 ---
@@ -503,42 +537,6 @@ usage notes — is available on request. Email
 reservations@otoroclub.com [→ mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Press%20%26%20media%20kit]
 and we will send the current set.
 Contact us [→ /inquire]
-
----
-
-### /about/team  —  `src/pages/about/team.html`
-
-**Title:** The Team — About — Otoro Club  
-**Description:** The itamae at the board and the service team who run each Otoro Club engagement from load-in to load-out.
-
-Otoro Club [→ /] / About [→ /about] / The team
-The team
-
-#### The itamae and the service team.
-
-Every engagement is run by a chef at the board and a service team on the
-floor — the people who make the ceremony happen and leave the room clean.
-At the board
-
-##### One knife, the whole evening.
-
-The itamae leads the breakdown, sets the pace of the tasting, and
-keeps the room with the fish. The service team handles the station,
-the pass, and load-out, so the host does nothing operational — two
-staff members cover load-in and clean-up from end to end.
-[photo: The Otoro Club team together in their aprons before service.]
-the team, before the room fills.
-[photo: Kevin Charles Macaraeg at the board.]
-Kevin Charles Macaraeg
-[photo: Marcus Jasso in the kitchen.]
-Marcus Jasso
-[photo: Armand Vasseghi presenting a plate.]
-Armand Vasseghi
-[photo: Brandon Greenwell cutting at the board.]
-Brandon Greenwell
-[photo: Brendon Jasso presenting sashimi.]
-Brendon Jasso
-Inquire about a date [→ /inquire]
 
 ---
 
@@ -664,7 +662,7 @@ The cuts, in sequence
 lean to fat, laid out in sequence.
 The itamae
 
-##### One knife. One fish. In the room.
+##### A full kitchen in the room.
 
 The chef at the board works the whole engagement in front of the guests.
 The itamae leads the breakdown, sets the pace of the tasting, and
@@ -752,10 +750,13 @@ Venue requirements
 
 ##### What the room needs.
 
-A load-in path for equipment, a stable surface for the station,
-standard power, and access to water where possible. Most private
-homes, event spaces, hotels, and clubs qualify without changes. We
-walk the specifics for your venue before we confirm the date.
+- A load-in path for equipment
+- A stable surface for the station
+- Standard power
+- A kitchen sink with running water
+All four are required.
+Most private homes, event spaces, hotels, and clubs qualify without
+changes. We walk the specifics for your venue before we confirm the date.
 Setup & load-out
 
 ##### The room is handed back clean.
@@ -858,6 +859,41 @@ the loin, off the frame.
 
 Compose a journey course by course, or send us the date and let us shape it with you.
 Design your journey [→ /journey]
+
+---
+
+### /excursions  —  `src/pages/excursions.html`
+
+**Title:** Excursions — Otoro Club  
+**Description:** Food trips and hotel takeovers from Otoro Club. Coming soon. Join the list to hear first.
+
+Otoro Club Excursions · coming soon
+
+#### Go where the fish is.
+
+We're planning food trips and hotel takeovers. Join the list and you'll hear about the first one before anyone else.
+Join the list [→ mailto:reservations@otoroclub.com?subject=Otoro%20Club%20Excursions%20%E2%80%94%20Join%20the%20list&body=Name%3A%0ACity%3A%0AExcursions%2C%20hotel%20takeovers%20or%20both%3A%0A]
+Have a hotel? Host a takeover [→ #takeovers]
+I. Excursions
+
+##### A trip built around dinner.
+
+We plan the meals first, then the trip around them. Meet the people who raise, catch and cook the food, then sit down and eat it.
+[photo: A chef in blue gloves lifts a loin off a whole bluefin tuna while guests watch from behind the cutting table.]
+II. Hotel takeovers
+
+##### Our kitchen, your hotel.
+
+Otoro Club moves in and runs the food for one stay: a live tuna cutting, a long dinner, and a room upstairs when it's over.
+[photo: Guests seated along a long table with white tablecloths and greenery, eating dinner in a gallery room.]
+Host a takeover [→ mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Host%20a%20hotel%20takeover&body=Hotel%3A%0ACity%3A%0ANumber%20of%20rooms%3A%0AYour%20name%20and%20role%3A%0A]
+See how we work with venues [→ /occasions/partnerships]
+III. Coming soon
+
+##### Be first to go.
+
+Dates and destinations go to the list first. Joining is free and doesn't hold a spot.
+Join the list [→ mailto:reservations@otoroclub.com?subject=Otoro%20Club%20Excursions%20%E2%80%94%20Join%20the%20list&body=Name%3A%0ACity%3A%0AExcursions%2C%20hotel%20takeovers%20or%20both%3A%0A]
 
 ---
 
@@ -1185,8 +1221,9 @@ Cocktail hour appetizers Sashimi, nigiri and temaki while the room mingles.
 All you can eat sashimi & temaki The meal. Courses off the fish and handrolls until the room is full.
 02 The fish
 [photo: Bluefiná]
-Bluefiná bluefin tuna One whole 110–130 lb ranched bluefin, harvested calm in Ensenada and iced right away. Deep marbling and a clean, sweet finish. Firm akami, melting chūtoro and the rich ōtoro belly, all from one fish. Exclusive prized ōtoro cut
+Bluefiná bluefin tuna One whole 110–130 lb ranched bluefin, harvested calm in Ensenada and iced right away. Deep marbling and a clean, sweet finish. Firm akami, melting chūtoro and the rich ōtoro belly, all from one fish. Ōtoro The prized belly cut, only on bluefin bluefina.com ↗ [→ https://bluefina.com/]
 Hawaiʻi Bigeye tuna One whole 60–80 lb bigeye, flown in fresh from Hawaiʻi. Deep ruby red and clean on the palate. Bright, silky akami and a buttery chūtoro, cut cold off the knife. Made for sashimi and handrolls.
+20 lb Yellowfin tuna loin One 20 lb yellowfin (ahi) loin, cut in front of the room. Our smallest offering.
 03 The chef on the knife
 [photo: Chef Blake Ito holding up a side of tuna at a Popup Bagels kitchen.]
 Blake Ito Celebrity chef, owner of Riviera Seafood Club. @youngbluefin [→ https://www.instagram.com/youngbluefin/]
@@ -1204,9 +1241,19 @@ Caviar tasting board A board of caviar to taste side by side.
 Inari tofu pockets Sweet tofu pockets, served during the tuna cutting.
 Grand sashimi display A big photo moment for the room. Adds 30 minutes.
 Additional sushi rolls Inquire about our signature rolls. Adds an hour of service.
+Veggie temaki is included at no charge. Specific rolls cost extra. Want another meat option? Add one more sous chef and we can make it.
 06 To go
 Caviar, your name on the lid Tins for your guests to take home.
-Gyotaku prints Jacelyn Rene paints live from the fish, right after the breakdown.
+Gyotaku prints Jacelyn Rene paints live from the fish, right after the breakdown. Needs a whole fish. Not available with the loin.
+Your name here
+Sturgeon caviar · 30 g
+Try a name on the lid
+Your name, your date or your company. It goes in your email.
+[photo: A framed gyotaku print of a tuna tail by Jacelyn Rene.]
+Gyotaku by Jacelyn Rene
+A print of the exact fish.
+Right after the breakdown, Jacelyn takes the tail of your Bluefiná bluefin and prints it live, in the room. Hand signed.
+Meet Jacelyn [→ /products#gyotaku]
 Your ceremony
 100–120 guests from one fish
 2:45 hours, start to finish
@@ -1222,7 +1269,7 @@ I. The service
 
 The ceremony in the order your guests see it. With gyotaku added, Jacelyn Rene paints live from the fish right after the breakdown.
 - 01 Welcome drinks Guests arrive to a drink. Caviar service and the oyster bar open here, when added.
-- 02 Tuna cutting Blake Ito or Brandon Greenwell opens the whole Bluefiná bluefin or Hawaiʻi bigeye in front of the room and names each cut as it comes off the knife.
+- 02 Tuna cutting Blake Ito or Brandon Greenwell opens the whole Bluefiná bluefin or Hawaiʻi bigeye, or breaks down the yellowfin loin, in front of the room and names each cut as it comes off the knife.
 - 03 Inari tofu appetizer Sweet tofu pockets, passed while you watch the cutting.
 - 04 First course Akami, the lean loin. Tray passed.
 - 05 Grazing table The sashimi display, buffet style. Add the grand sashimi display for a big photo moment.
@@ -1232,11 +1279,11 @@ The ceremony in the order your guests see it. With gyotaku added, Jacelyn Rene p
 [photo: The chef breaking down a whole tuna in front of guests.]
 Build your ceremony [→ #build]
 II. The fish
-[photo: Bluefiná. The best way to say bluefin.]
+[photo: Bluefiná. The best way to say bluefin.] [→ https://bluefina.com/]
 
 ##### The best ranched tuna in the game.
 
-Otoro Club cuts Bluefiná bluefin.
+Otoro Club cuts Bluefiná [→ https://bluefina.com/] bluefin.
 Bluefiná ranches Pacific bluefin to produce the best fish, not the most,
 and it is the fish we put in front of the room.
 Ranched · Bluefiná
@@ -1370,16 +1417,107 @@ Inquire about a date [→ /inquire]
 
 ### /occasions/corporate  —  `src/pages/occasions/corporate.html`
 
-**Title:** Corporate — Occasions — Otoro Club  
-**Description:** Client dinners, brand activations, and team evenings built around a live bluefin ceremony.
+**Title:** Brand Partnerships — Otoro Club  
+**Description:** Plan a brand activation in San Diego: choose the occasion, the venue, a live tuna ceremony or caviar flight, and the branded pieces around it.
 
-Otoro Club [→ /] / Occasions [→ /occasions] / Corporate
-Corporate
+Otoro Club [→ /] / Occasions [→ /occasions] / Brand Partnerships
+Brand Partnerships
 
 #### Something for the room to gather around.
 
 Client dinners, brand activations, and team evenings. The ceremony gives
 a corporate room a center and a reason to stay in it.
+Build your activation [→ #brand]
+Recent work [→ #work]
+Client dinners [→ #client]
+Venues & hotels [→ /occasions/partnerships]
+Brand activations
+
+##### Build your activation.
+
+Choose the occasion, the venue, the ceremony and the pieces that carry your name. Then send it to us.
+01 The occasion
+Product launch The cutting gathers the room. Your product is there when it does.
+Company holiday party One long table, one whole fish, the whole team.
+Sales meeting A reason to stay after the last slide.
+Add your own Tell us what you are planning.
+Your occasion
+02 The venue
+[photo: Tori Cafe, the full room.]
+Tori Cafe Downtown · up to 80 guests
+[photo: The crowd at the cutting at ROAM Homeware.]
+ROAM Homeware La Jolla · up to 200 guests
+Medina Art Studio Medina Art Studio Pacific Beach · up to 40 guests
+[photo: The Lotus House on the hillside in La Jolla at sunset.]
+The Lotus House La Jolla · up to 100 guests
+[photo: The Guild Hotel, downtown.]
+The Guild Hotel, penthouse Downtown · up to 20 guests
+[photo: The Granger Hotel, downtown, at dusk.]
+The Granger Hotel, parlor Downtown · up to 40 guests
+Add your own Tell us where.
+Venue or neighborhood
+Guests
+&minus;
++
+Tori Cafe holds up to 80.
+03 The ceremony
+Cocktail hour appetizers Sashimi, nigiri and temaki while the room mingles.
+All you can eat sashimi & temaki The meal. Courses off the fish and handrolls until the room is full.
+Servings apply to tuna ceremonies.
+[photo: Bluefiná]
+Bluefiná bluefin tuna One whole 110–130 lb ranched bluefin, harvested calm in Ensenada and iced right away. Deep marbling and a clean, sweet finish. Firm akami, melting chūtoro and the rich ōtoro belly, all from one fish. Ōtoro The prized belly cut, only on bluefin bluefina.com ↗ [→ https://bluefina.com/]
+Hawaiʻi Bigeye tuna One whole 60–80 lb bigeye, flown in fresh from Hawaiʻi. Deep ruby red and clean on the palate. Bright, silky akami and a buttery chūtoro, cut cold off the knife. Made for sashimi and handrolls.
+20 lb Yellowfin tuna loin One 20 lb yellowfin (ahi) loin, cut in front of the room. Our smallest offering.
+Caviar flight tasting A seated tasting, led at the table. Caviar side by side, with blinis, crème fraîche and the accompaniments. Up to 50 guests
+04 Activation pieces
+To photograph
+[photo: Guests posing in front of an Otoro Club backdrop at ROAM Homeware.]
+Photo op A backdrop in your colors, set beside the station.
+Branded cutting station Your name on the front of the board, in every photo of the cutting.
+[photo: The team at Popup Bagels holding up the head of the bluefin.]
+The fish head portrait Guests hold up the head of the fish. The photo people post.
+Product reveal Your product comes out as the first cut comes off.
+On the table
+[photo: A host serving from the display at ROAM Homeware.]
+Sashimi display branding Your logo and colors built into the sashimi display.
+Custom caviar display tins Tins with your logo on the lid, set out on ice.
+A roll with your name A signature roll named for the launch, on the handroll bar.
+Handroll bands A printed paper band around every handroll.
+Menus and place cards Printed with your mark beside ours.
+To take home
+Caviar, your name on the lid Tins for your guests to take home.
+A gyotaku print for the office Jacelyn Rene paints live from the fish, right after the breakdown.
+Your brand
+Caviar
+Your brand
+The name that goes on the lid. It goes in your email.
+Your activation
+80 Guests
+2:30 Hours, start to finish
+0 Branded pieces
+Product launch · Tori Cafe · Bluefiná bluefin · all you can eat
+No pieces yet.
+Inquire [→ mailto:reservations@otoroclub.com?subject=Otoro%20Club%20%E2%80%94%20Brand%20activation&body=Date%3A%0ACompany%3A%0AOccasion%3A%0AVenue%3A%0AGuests%3A%0A]
+reservations@otoroclub.com
+Estimates. We confirm the venue, the fish, the count and the timing with your date. Pricing is shared when we confirm the date.
+Guests Pieces See your activation ↓ [→ #actSum]
+Brand activations
+
+##### Built to be in the room, not on a screen.
+
+A live moment a brand evening can be planned around.
+The whole fish, the knife, and the sequence give an activation a
+genuine centerpiece — one that photographs and holds a standing crowd.
+We work with your team on the format, the pass, and how it sits inside
+the wider night.
+[photo: The Otoro Club team behind the counter at Popup Bagels, holding up the bluefin head.]
+[photo: A host outside Popup Bagels carrying a plate of fresh-cut bluefin.]
+[photo: Guests gathered at the counter watching the breakdown.]
+[photo: The itamae working the bluefin head in front of the crowd.]
+[photo: A plate of akami and chūtoro passed through the crowd at sunset.]
+Popup Bagels · a live bluefin breakdown for the brand and its crowd
+"This was one of the top culinary experiences I can recall. Great job, Otoro Club. Keep on crushing it."
+Adam Goldberg Founder, Popup Bagels
 Client dinners
 
 ##### A dinner that carries the room.
@@ -1390,24 +1528,6 @@ the conversation follows the fish. Discreet, seated, and run end to
 end by our team.
 [photo: Akami and chūtoro sliced and laid out on the board, ready to serve.]
 [photo: A guest taking bluefin sashimi from a plate with chopsticks.]
-Brand activations
-
-##### Built to be in the room, not on a screen.
-
-A live moment a brand evening can be planned around.
-The whole fish, the knife, and the sequence give an activation a
-genuine centerpiece — one that photographs and holds a standing crowd.
-We work with your team on the format, the pass, and how it sits inside
-the wider night.
-Design your journey [→ /journey]
-[photo: The Otoro Club team behind the counter at Popup Bagels, holding up the bluefin head.]
-[photo: A host outside Popup Bagels carrying a plate of fresh-cut bluefin.]
-[photo: Guests gathered at the counter watching the breakdown.]
-[photo: The itamae working the bluefin head in front of the crowd.]
-[photo: A plate of akami and chūtoro passed through the crowd at sunset.]
-Popup Bagels · a live bluefin breakdown for the brand and its crowd
-"This was one of the top culinary experiences I can recall. Great job, Otoro Club. Keep on crushing it."
-Adam Goldberg Founder, Popup Bagels
 
 ##### Plan a corporate evening.
 
@@ -1436,6 +1556,7 @@ As a preferred vendor, Otoro Club brings a repeatable centerpiece to
 your event calendar — one your team can offer hosts without building
 it from scratch each time. We handle the fish, the ceremony, and
 load-out; your room and your team stay yours.
+Host a hotel takeover [→ /excursions#takeovers]
 Resident chefs
 
 ##### A collaboration at the board.

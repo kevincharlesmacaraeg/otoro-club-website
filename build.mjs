@@ -100,7 +100,7 @@ ${CLIENTS}
 ${GLOSSARY}
 ${FOOTER}
 ${COOKIE}
-${BUILDPOP}
+${meta.hideBuildPop ? "" : BUILDPOP}
 ${SCRIPTS}
 </body>
 </html>

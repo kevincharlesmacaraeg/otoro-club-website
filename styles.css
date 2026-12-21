@@ -4345,3 +4345,84 @@ main section p.season-credit { margin: clamp(32px, 4vw, 44px) auto 0; font-size:
 .bld-opt.is-off .bld-off-note { display: block; }
 @media (min-width: 641px) and (max-width: 900px) { .bld-step .bld-opts--3 .bld-card--bf, .bld-step .bld-opts--3 .bld-card--be, .bld-step .bld-opts--3 .bld-card--yf { padding-inline: 12px; } }
 .bld-hint.bld-hint--after { margin: 16px auto 0 !important; text-align: center; }
+
+/* ===================== BUILD YOUR ACTIVATION (Dec 20 2026, OTO-100) =====================
+   /occasions/corporate#brand. Reuses the /menu .bld* system; everything here is scoped
+   to .act so /menu is untouched. Club green, paper, square corners. */
+/* Selected radios: a tick as well as the fill, so the state isn't color alone. */
+.act .bld-opt:not(.bld-opt--check) input:checked + .bld-card::after { content: "\2713"; position: absolute; top: 10px; right: 12px; z-index: 2; font-family: var(--sans); font-size: 13px; line-height: 1; color: var(--cream); }
+.act .act-card--media input:checked + .bld-card::after { top: 12px; }
+.act .bld-opt input:checked + .bld-card .act-serves { color: var(--cream); border-top-color: rgba(243,243,239,.2); }
+
+/* Venue + piece photos, cropped like the chef cards */
+.act .act-img, .act .act-ph { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; margin: 0 0 14px; filter: grayscale(.15); transition: transform 900ms var(--silk), filter 600ms ease; }
+.act .act-card--piece .act-img { aspect-ratio: 3 / 2; object-position: center 35%; }
+.act .bld-opt:hover .act-img { transform: scale(1.03); filter: none; }
+.act .bld-opt input:checked + .bld-card .act-img { filter: none; }
+/* Venues with no photo on file: a paper panel with the venue name */
+.act .act-ph { display: grid; place-items: center; padding: 20px; background: var(--cream); border-bottom: 1px solid var(--ald-line); filter: none; }
+.act .act-ph span { font-family: var(--serif); font-size: 30px; line-height: 1.1; color: var(--navy); text-align: center; }
+.act .bld-card--chef .act-serves, .act .bld-card--chef .act-off { margin-inline: 16px; }
+
+/* "Add your own" text fields and the guest stepper */
+.act .act-own { margin: 18px auto 0; text-align: center; }
+.act .act-own .cv-input-label { margin-top: 0; }
+.act .act-text { font-size: 20px; }
+.act .act-guests { margin: 28px auto 0; padding-top: 24px; border-top: 1px solid var(--ald-line); text-align: center; }
+.act .act-guests .cv-input-label { margin-top: 0; }
+.act .act-stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--ald-ink); }
+.act .act-step { width: 52px; min-height: 52px; border: 0; background: #fff; color: var(--copy-ink); font-family: var(--sans); font-size: 22px; line-height: 1; cursor: pointer; transition: background 400ms var(--silk), color 400ms var(--silk); }
+.act .act-step:hover:not(:disabled) { background: var(--navy); color: var(--cream); }
+.act .act-step:disabled { color: #9A9A9A; cursor: not-allowed; }
+.act .act-step:focus-visible, .act .act-num:focus-visible, .act .act-text:focus-visible, .act #actTinInput:focus-visible { outline: 1px solid var(--ald-ink); outline-offset: 3px; }
+.act .act-num { width: 96px; border: 0; border-inline: 1px solid var(--ald-line); background: #fff; font-family: var(--serif); font-size: 30px; line-height: 1; text-align: center; color: var(--copy-ink); -moz-appearance: textfield; appearance: textfield; }
+.act .act-num::-webkit-outer-spin-button, .act .act-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.act .act-cap { display: block; margin-top: 10px; }
+
+/* Ceremony cards */
+.act .act-cer { margin-top: 12px; }
+.act .act-serves { font-family: var(--sans); font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: var(--copy-ink); padding-top: 10px; border-top: 1px solid var(--ald-line); transition: color 500ms var(--silk); }
+.act .bld-otoro + .act-serves { margin-top: 0; }
+.act .act-cv-badge { overflow: hidden; padding: 0; }
+.act .act-cv-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.act .act-live:empty { display: none; }
+.act .act-live { color: var(--copy-ink) !important; }
+.act .act-fmt-note { margin: 12px auto 0 !important; text-align: center; }
+/* Servings while a caviar flight is chosen: held, not hidden */
+.act .bld-opt.is-muted { cursor: not-allowed; }
+.act .bld-opt.is-muted .bld-card { border-style: dashed; transform: none; box-shadow: none; }
+.act .bld-opt.is-muted input:checked + .bld-card { background: #fff; border-color: var(--ald-ink); }
+.act .bld-opt.is-muted input:checked + .bld-card .bld-t { color: var(--copy-ink); }
+.act .bld-opt.is-muted input:checked + .bld-card .bld-d { color: var(--ald-mid); }
+.act .bld-opt.is-muted input:checked + .bld-card::after { color: var(--copy-ink); }
+
+/* Unavailable cards: dashed edge, muted pictures, the reason in full ink.
+   Text stays at 4.5:1 or better (#6E6E6E on white is 5.1:1). No whole-card fade. */
+.act .act-off { display: none; }
+.act .bld-opt.is-off .bld-card { opacity: 1; border-style: dashed; background: #fff; transform: none; box-shadow: none; }
+.act .bld-opt.is-off .bld-t { color: var(--ald-mid); }
+.act .bld-opt.is-off .act-img, .act .bld-opt.is-off .bld-bf-logo, .act .bld-opt.is-off .bld-be-badge, .act .bld-opt.is-off .act-serves, .act .bld-opt.is-off .bld-otoro-badge, .act .bld-opt.is-off .bld-otoro { opacity: .45; filter: grayscale(1); }
+.act .bld-opt.is-off .act-off { display: block; order: 99; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--ald-line); font-family: var(--sans); font-size: var(--copy-body); line-height: var(--copy-body-lh); letter-spacing: var(--copy-body-ls); color: var(--copy-ink); }
+.act .bld-opt.is-off .act-off::before { content: "Not available. "; font-size: var(--copy-meta); letter-spacing: var(--copy-meta-ls); text-transform: uppercase; color: var(--ald-mid); display: block; margin-bottom: 4px; }
+.act .bld-opt--check.is-off .bld-card::before { content: "\2013"; }
+
+/* Activation pieces: small subheads over each group */
+.act .act-sub { margin: 26px auto 12px !important; text-align: center; font-family: var(--serif); font-size: 20px !important; line-height: 1.2 !important; color: var(--copy-ink) !important; }
+.act .bld-step > legend + .act-sub { margin-top: 0 !important; }
+
+/* Summary: chosen pieces grouped as in step 04 */
+.act .act-list { margin: 18px 0 26px; padding-top: 6px; border-top: 1px solid rgba(243,243,239,.18); text-align: left; }
+.act .act-list-h { margin: 12px 0 4px !important; font-size: var(--copy-meta) !important; letter-spacing: var(--copy-meta-ls) !important; text-transform: uppercase; color: rgba(243,243,239,.6) !important; }
+.act .act-list ul { list-style: none; margin: 0; padding: 0; }
+.act .act-list li { padding: 7px 0; border-bottom: 1px solid rgba(243,243,239,.12); font-family: var(--serif); font-size: 18px; line-height: 1.2; color: var(--cream); }
+.act .act-empty { margin: 14px 0 0 !important; text-align: center; color: rgba(243,243,239,.7) !important; }
+.act .act-addr { margin: 12px auto 0 !important; font-size: var(--copy-meta) !important; letter-spacing: .08em !important; color: var(--cream) !important; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .act .act-text, .act #actTinInput { font-size: 18px; }
+  .act .act-img, .act .act-ph { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .act .act-img, .act .act-step, .act .act-serves { transition: none; }
+  .act .bld-opt:hover .act-img { transform: none; }
+}
