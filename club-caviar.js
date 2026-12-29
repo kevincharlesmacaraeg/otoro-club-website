@@ -1,0 +1,223 @@
+/* Club Caviar by Otoro Club: /club-caviar only. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  var stages = [].slice.call(document.querySelectorAll("[data-stage]"));
+  var navs = [].slice.call(document.querySelectorAll(".cc-nav a"));
+  var active = -1;                       // lineup row being pointed at
+  var stage = 0, prev = 0, mixT = 1;     // the picture on the dots, and the one it came from
+  var kick = function () {};             // asks the canvas for a new frame
+
+  /* ---- which section is on screen ---- */
+  function read() {
+    // Halfway: by then the headline has left the screen, so it never sits on the story dots.
+    var line = innerHeight * 0.5, now = stages[0];
+    stages.forEach(function (el) { if (el.getBoundingClientRect().top <= line) now = el; });
+    var s = +now.dataset.stage;
+    if (s !== stage) { prev = stage; stage = s; mixT = reduce.matches ? 1 : 0; }
+    var sec = now.closest("[data-nav]"), id = sec ? "#" + sec.dataset.nav : "";
+    navs.forEach(function (a) {
+      if (a.getAttribute("href") === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    kick();
+  }
+  addEventListener("scroll", read, { passive: true });
+  addEventListener("resize", read);
+
+  /* ---- lineup rows light their bead ---- */
+  [].forEach.call(document.querySelectorAll(".cc-tins li"), function (li, i, all) {
+    function on() { [].forEach.call(all, function (o) { o.classList.toggle("is-on", o === li); }); active = i; kick(); }
+    ["pointerenter", "focus", "click"].forEach(function (e) { li.addEventListener(e, on); });
+  });
+
+  /* ---- the dots ---- */
+  var FRAG = [
+    "precision highp float;",
+    "uniform vec2 uRes; uniform float uDpr, uCell, uTime, uMix, uTop, uScroll, uOn; uniform vec2 uPtr;",
+    "uniform int uA, uB; uniform sampler2D uP1, uP2; uniform vec2 uS1, uS2;",
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+    // One bead. p is measured from its center; the light sits up and to the left.
+    "float bead(vec2 p, float R, float k){",
+    "  float a = atan(p.y, p.x);",
+    "  R *= 1. + k * (.006 * sin(a * 2. + uTime * .7) + .004 * sin(a * 3. - uTime * .9));",
+    "  float r = length(p) / R; if (r > 1.) return 0.;",
+    "  vec3 n = vec3(p / R, sqrt(1. - r * r));",
+    "  vec3 L = normalize(vec3(-.42 + uPtr.x * .1, -.62 + uPtr.y * .1, .62));",
+    "  float d = max(dot(n, L), 0.);",
+    "  float b = .05 + .10 * d;",
+    "  b += .50 * pow(smoothstep(.66, 1., r), 2.6);",                                     // soft bright rim
+    "  b += .42 * pow(max(dot(n, normalize(vec3(.50, .62, .42))), 0.), 3.);",             // light coming out the far side
+    "  b += .16 * pow(max(dot(n, normalize(vec3(.62, -.30, .60))), 0.), 5.);",
+    "  vec2 e = n.xy - vec2(.23 + .03 * sin(uTime * .23), -.46 + .025 * cos(uTime * .19));", // the eye: a soft shadow inside
+    "  b *= mix(.05, 1., smoothstep(.08, .34, length(e * vec2(1., 1.1))));",
+    "  b += .26 * pow(d, 26.) + 1.1 * smoothstep(.9875, .9925, d);",                      // the highlight
+    "  b += .8 * smoothstep(.9968, .9985, dot(n, normalize(L + vec3(.30, -.10, .02))));", // and its small echo
+    "  return b;",
+    "}",
+    "float photo(sampler2D t, vec2 s, vec2 c, vec2 f){",
+    "  float k = max(uRes.x / s.x, uRes.y / s.y); vec2 u = (c - uRes * f) / (s * k) + f;",
+    "  return texture2D(t, u).r;",
+    "}",
+    "float row7(vec2 c){",
+    "  float W = min(uRes.x * .94, 1200.), g = W / 7., i = floor((c.x - (uRes.x - W) * .5) / g);",
+    "  if (i < 0. || i > 6.) return 0.;",
+    "  vec2 o = vec2((uRes.x - W) * .5 + (i + .5) * g, uRes.x < 760. ? uRes.y * .22 : uRes.y * .235);",
+    "  float hit = 1. - step(.5, abs(i - uOn)), R = min(g * .42, uRes.y * .1);",
+    "  float b = bead(c - o, R * (1. + .1 * hit), 0.);",
+    "  return b * (uOn < 0. ? .9 : mix(.42, 1.35, hit)) + (b > 0. ? .16 * hit : 0.);",
+    "}",
+    // An open tin from above: a metal rim, a dark gap, then beads packed edge to edge.
+    "float tin(vec2 c){",
+    "  float R = min(uRes.y * .43, uRes.x * .43); vec2 p = c - vec2(uRes.x * .5, uRes.y * .45);",
+    "  float r = length(p) / R; if (r > 1.) return 0.;",
+    "  float lit = .5 + .5 * dot(p / (R * r + .01), normalize(vec2(-.5, -.8)));",
+    "  if (r > .935) return .22 + .75 * lit * lit;",
+    "  if (r > .895) return 0.;",
+    "  float s = uCell * (uRes.x < 760. ? 6. : 7.), best = 9., tone = 0.; vec2 q = p / s, rel = vec2(0.);",
+    "  float ry = floor(q.y / .866);",
+    "  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {",
+    "    float y = ry + float(j), x = floor(q.x - .5 * mod(y, 2.)) + float(i); vec2 id = vec2(x, y);",
+    "    vec2 m = vec2(x + .5 + .5 * mod(y, 2.), (y + .5) * .866) + .14 * (vec2(hash(id), hash(id + 7.)) - .5);",
+    "    float d = length(q - m); if (d < best) { best = d; rel = q - m; tone = hash(id + 3.); }",
+    "  }",
+    "  float b = best > .47 ? 0. : .13 + .12 * tone;",
+    "  b += (.65 + .5 * tone) * (1. - smoothstep(.13, .21, length(rel + vec2(.12, .13))));",
+    "  return b * (.55 + .6 * lit) * (1. - .35 * smoothstep(.7, .9, r));",
+    "}",
+    "float scene(int s, vec2 c){",
+    "  if (s == 0) { float R = uRes.x < 760. ? uRes.x * .74 : min(uRes.x * .38, uRes.y * .66); return bead(c - vec2(uRes.x * .5, uTop + R), R, 1.); }",
+    "  if (s == 1) { float R = max(uRes.x, uRes.y) * .95; return .8 * bead(c - vec2(uRes.x * .62, uRes.y * 1.02 - uScroll * .08), R, .6); }",
+    "  if (s == 2) return photo(uP1, uS1, c, vec2(.5, .32));",
+    "  if (s == 3) return photo(uP2, uS2, c, vec2(.5, .62));",
+    "  if (s == 4) return row7(c);",
+    "  return tin(c);",
+    "}",
+    "void main(){",
+    "  vec2 f = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;",
+    "  vec2 c = (floor(f / uCell) + .5) * uCell;",
+    "  float b = scene(uB, c); if (uMix < 1.) b = mix(scene(uA, c), b, uMix);",
+    "  float r = floor(sqrt(clamp(b, 0., 1.)) * 6. + .35) / 6. * uCell * .5;",
+    "  float a = r > 0. ? clamp((r - length(f - c)) * uDpr + .5, 0., 1.) : 0.;",
+    "  gl_FragColor = vec4(mix(vec3(.0275, .0314, .0392), vec3(.8902, .902, .8824), a), 1.);",
+    "}"
+  ].join("\n");
+
+  (function dots() {
+    var wrap = $("ccStill"), cv = $("ccCanvas"), h1 = $("ccH1"), gl = null;
+    try { gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); } catch (e) {}
+    function off() { wrap.classList.add("is-off"); kick = function () {}; }
+    if (!gl) return off();
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return off();
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ["uRes", "uDpr", "uCell", "uTime", "uMix", "uTop", "uScroll", "uOn", "uPtr", "uA", "uB", "uP1", "uP2", "uS1", "uS2"]
+      .forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+
+    function photo(unit, src, size) {
+      gl.activeTexture(gl.TEXTURE0 + unit); var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
+      gl.uniform2f(U[size], 720, 540);
+      var im = new Image();
+      im.onload = function () {
+        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.uniform2f(U[size], im.width, im.height); kick();
+      };
+      return function () { if (!im.src) im.src = src; };
+    }
+    var loads = [photo(0, "/assets/club-caviar/study.jpg", "uS1"), photo(1, "/assets/club-caviar/drops.jpg", "uS2")];
+    gl.uniform1i(U.uP1, 0); gl.uniform1i(U.uP2, 1);
+    addEventListener("scroll", function () { loads.forEach(function (f) { f(); }); }, { once: true, passive: true });
+
+    var W, H, D, raf = 0, last = 0, ptr = [0, 0], to = [0, 0];
+    function size() {
+      D = Math.min(devicePixelRatio || 1, 2); W = wrap.clientWidth; H = wrap.clientHeight;
+      cv.width = Math.round(W * D); cv.height = Math.round(H * D); gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uDpr, D); gl.uniform1f(U.uCell, W < 760 ? 5 : 6);
+      // The bead always starts clear of the headline.
+      var bottom = h1.getBoundingClientRect().bottom + scrollY;
+      gl.uniform1f(U.uTop, Math.max(H * 0.56, bottom + 40));
+      kick();
+    }
+    function frame(t) {
+      raf = 0;
+      var live = stage < 2 && !reduce.matches, moving = mixT < 1;
+      if (!moving && live && t - last < 32) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(t - last, 50); last = t;
+      if (moving) mixT = Math.min(1, mixT + dt / 450);
+      ptr[0] += (to[0] - ptr[0]) * 0.08; ptr[1] += (to[1] - ptr[1]) * 0.08;
+      gl.uniform1f(U.uTime, reduce.matches ? 0 : t / 1000);
+      gl.uniform1f(U.uScroll, reduce.matches ? 0 : Math.max(0, scrollY - H));
+      gl.uniform1f(U.uMix, mixT); gl.uniform1i(U.uA, prev); gl.uniform1i(U.uB, stage);
+      gl.uniform1f(U.uOn, active); gl.uniform2f(U.uPtr, ptr[0], ptr[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if ((live || moving) && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    kick = function () { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
+    addEventListener("resize", size);
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch" || reduce.matches) return;
+      to = [e.clientX / W * 2 - 1, e.clientY / H * 2 - 1];
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () { kick(); });
+    cv.addEventListener("webglcontextlost", off);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    size();
+  })();
+  read();
+
+  /* ---- the list ---- */
+  (function list() {
+    var form = $("ccForm"), msg = $("ccMsg"), btn = $("ccBtn"), email = $("ccEmail"), done = $("ccDone");
+    var FAIL = "That did not go through. Try again, or write to reservations@otoroclub.com.";
+    form.noValidate = true;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      msg.textContent = ""; email.removeAttribute("aria-invalid");
+      if (!form.elements.name.value.trim()) { form.elements.name.focus(); return; }
+      email.value = email.value.trim();
+      if (!email.checkValidity()) {
+        msg.textContent = "Check the email address."; email.setAttribute("aria-invalid", "true"); email.focus(); return;
+      }
+      btn.disabled = true; btn.textContent = "Adding";
+      fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form)) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || d.ok !== true) throw 0;
+          form.previousElementSibling.hidden = $("listH").hidden = form.hidden = true;
+          done.innerHTML = "You are on the list. <br>We will write when there is something to taste."; done.focus();
+        })
+        .catch(function () { msg.textContent = FAIL; btn.disabled = false; btn.textContent = "Add my name"; });
+    });
+  })();
+
+  /* ---- cookie notice: same stored choice as the rest of the site ---- */
+  (function cookies() {
+    var KEY = "otoro.cookieConsent", bar = $("cookiebar"), v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) {}
+    function analytics() {
+      ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].forEach(function (src) {
+        var s = document.createElement("script"); s.defer = true; s.src = src; document.body.appendChild(s);
+      });
+    }
+    if (v === "accept") analytics(); else if (!v) bar.hidden = false;
+    bar.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-cookie]"), a = el && el.getAttribute("data-cookie");
+      if (!a || a === "manage") return;
+      try { localStorage.setItem(KEY, a); } catch (x) {}
+      if (a === "accept") analytics();
+      bar.hidden = true;
+    });
+  })();
+})();

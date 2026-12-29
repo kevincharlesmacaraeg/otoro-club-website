@@ -1,0 +1,97 @@
+<!--META
+{
+  "path": "club-caviar",
+  "title": "Club Caviar by Otoro Club",
+  "description": "Introducing Club Caviar by Otoro Club. New flavors all of 2027, and a caviar flight tasting very soon. Join the list.",
+  "lastmod": "2026-12-29",
+  "chrome": "none",
+  "bodyClass": "cc",
+  "ogImage": "/assets/club-caviar/og.png",
+  "extraHead": "<meta name=\"theme-color\" content=\"#07080A\" />\n<link rel=\"icon\" href=\"/assets/club-caviar/favicon.svg\" type=\"image/svg+xml\" />\n<link rel=\"icon\" href=\"/assets/club-caviar/favicon-32.png\" sizes=\"32x32\" />\n<link rel=\"preload\" href=\"/assets/club-caviar/martian-mono-condensed.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />\n<link rel=\"stylesheet\" href=\"/club-caviar.css\" />\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap\" media=\"print\" onload=\"this.media='all'\" />\n<noscript><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap\" /><style>.cc-still{background-image:url(/assets/club-caviar/bead.png)}</style></noscript>\n"
+}
+META-->
+<a class="cc-skip" href="#story">Skip to the story</a>
+<div class="cc-still" id="ccStill" aria-hidden="true"><canvas id="ccCanvas"></canvas></div>
+<div class="cc-cross" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="cc-head">
+  <p class="cc-logo">Club Caviar</p>
+  <a class="cc-by" href="/">by Otoro Club</a>
+</header>
+
+<nav class="cc-nav" aria-label="On this page">
+  <a href="#story">The story</a>
+  <a href="#flight">The flight</a>
+  <a href="#list">The list</a>
+</nav>
+
+<main>
+  <section class="cc-hero" data-stage="0">
+    <h1 id="ccH1"><span>Introducing </span><span>Club </span><span>Caviar</span></h1>
+  </section>
+
+  <section class="cc-story" id="story" data-stage="1" data-nav="story" aria-labelledby="storyH">
+    <div class="cc-panel">
+      <h2 class="cc-sr" id="storyH">The story</h2>
+      <p class="cc-big">We started with the caviar we love. We tasted it side by side, plain, off the spoon. We took notes. We argued. We went back for more. Now we are opening the tins. <strong>New flavors.</strong> <strong>All of 2027.</strong></p>
+    </div>
+    <div class="cc-panel cc-panel--next">
+      <p class="cc-body">Club Caviar is the caviar side of Otoro Club. Same table, different room.</p>
+    </div>
+  </section>
+
+  <section class="cc-cards" data-stage="2" data-nav="story" aria-label="The study and the drops">
+    <i class="cc-mark" data-stage="3" aria-hidden="true"></i>
+    <div class="cc-pin">
+      <article class="cc-card cc-card--roe">
+        <h3><span>01</span> The study</h3>
+        <p>Mild and buttery. Nutty. Mineral. Smoked. We studied our favorite types until we could tell them apart with our eyes closed.</p>
+      </article>
+      <article class="cc-card cc-card--ink">
+        <h3><span>02</span> The drops</h3>
+        <p>New flavors, released through 2027. We will not announce them all at once. The list hears first.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cc-flight" id="flight" data-stage="4" data-nav="flight" aria-labelledby="flightH">
+    <div class="cc-panel">
+      <p class="cc-label">Very soon</p>
+      <h2 id="flightH">The caviar flight</h2>
+      <p class="cc-big cc-big--gap">Seven tins. <br />One sitting.</p>
+      <p class="cc-body">A guided tasting of seven kinds of caviar and roe, served in order. Small room. The list gets the first invitation.</p>
+    </div>
+    <div class="cc-panel cc-lineup">
+      <!--@ccflight-->
+    </div>
+  </section>
+
+  <section class="cc-list" id="list" data-stage="5" data-nav="list" aria-labelledby="listH">
+    <div class="cc-panel">
+      <h2 id="listH" class="cc-big">Do you want <br />to learn more?</h2>
+      <p class="cc-body">Add your name to the email list.</p>
+      <form class="cc-form" id="ccForm" action="/api/club-caviar" method="post">
+        <label for="ccName">Name</label>
+        <input id="ccName" name="name" type="text" maxlength="80" autocomplete="name" required />
+        <label for="ccEmail">Email</label>
+        <input id="ccEmail" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="ccMsg" />
+        <p class="cc-msg" id="ccMsg" role="alert"></p>
+        <button type="submit" id="ccBtn">Add my name</button>
+        <p class="cc-small">Club Caviar news from Otoro Club. Unsubscribe any time. <a href="/legal/privacy">Privacy</a></p>
+      </form>
+      <p class="cc-big cc-done" id="ccDone" role="status" tabindex="-1"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="cc-foot">
+  <p class="cc-foot-name">Club Caviar by Otoro Club</p>
+  <p class="cc-foot-links">
+    <span>&copy; 2026 Otoro Club LLC</span>
+    <a href="/legal/privacy">Privacy</a>
+    <a href="/legal/food-safety-allergens">Food safety &amp; allergens</a>
+    <a href="https://www.instagram.com/otoroclub/" target="_blank" rel="noopener">@otoroclub</a>
+  </p>
+  <p class="cc-foot-fine">Contains fish. Consuming raw or undercooked seafood may increase your risk of foodborne illness, especially if you have certain medical conditions.</p>
+</footer>
+<script src="/club-caviar.js" defer></script>

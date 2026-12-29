@@ -36,6 +36,7 @@ function walk(dir) {
 }
 
 const HEAD = partial("_head.html");
+const HEAD_BARE = partial("_head_bare.html");
 const UTILITY = partial("_utility.html");
 const NAV = partial("_nav.html");
 const NOTICES = partial("_notices.html");
@@ -118,7 +119,18 @@ function renderActVenues() {
     return `              <label class="bld-opt"><input type="radio" name="venue" value="${v.id}" data-cap="${v.capacity}" data-name="${esc(title)}"${i === 0 ? " checked" : ""}><span class="bld-card bld-card--chef act-card--media">${media}${v.logo ? `<span class="act-logo"><img src="${v.logo}" alt="" loading="lazy" /></span>` : ""}<span class="bld-t">${esc(title)}</span><span class="bld-d">${esc(v.area)} &middot; up to ${v.capacity} guests</span></span></label>`;
   }).join("\n");
 }
+
+// ---------- Club Caviar flight (data/club-caviar-flight.js -> /club-caviar) ----------
+// A null name or note is drawn as a solid bar; nothing about it is written into the page.
+const FLIGHT = (await import(pathToFileURL(join(ROOT, "data", "club-caviar-flight.js")).href)).default;
+const ccCell = (text, width, what) => text
+  ? `<span>${esc(text)}</span>`
+  : `<span><i class="cc-bar" style="--w:${width}" aria-hidden="true"></i><span class="cc-sr">${what} not announced yet</span></span>`;
+const renderFlight = () => `<ol class="cc-tins">
+${FLIGHT.map((t, i) => `        <li tabindex="0"><span>0${i + 1}</span>${ccCell(t.name, t.bar, "Name")}<span>${esc(t.type)}</span>${ccCell(t.note, t.noteBar, "Note")}</li>`).join("\n")}
+      </ol>`;
 const expand = (body) => body
+  .replace(/<!--@ccflight-->/g, () => renderFlight())
   .replace(/<!--@venuemap-->/g, () => renderVenueMap())
   .replace(/[ \t]*<!--@actvenues-->/g, () => renderActVenues());
 
@@ -152,7 +164,10 @@ for (const file of files) {
     .map((obj) => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>`)
     .join("\n");
 
-  const head = fill(HEAD, {
+  // "chrome": "none" in META = a page with its own look: bare head, no shared header,
+  // footer, popups or scripts. Only the cookie notice stays.
+  const bare = meta.chrome === "none";
+  const head = fill(bare ? HEAD_BARE : HEAD, {
     TITLE: meta.title,
     DESCRIPTION: meta.description,
     CANONICAL: canonical,
@@ -163,7 +178,17 @@ for (const file of files) {
     EXTRA_HEAD: (meta.extraHead || "") + jsonld,
   });
 
-  const doc = `<!doctype html>
+  const doc = bare ? `<!doctype html>
+<html lang="en">
+<head>
+${head}
+</head>
+<body${meta.bodyClass ? ` class="${meta.bodyClass}"` : ""} id="top">
+${body}
+${COOKIE}
+</body>
+</html>
+` : `<!doctype html>
 <html lang="en">
 <head>
 ${head}
