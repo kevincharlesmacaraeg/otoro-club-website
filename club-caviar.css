@@ -81,7 +81,7 @@ html { background: #07080A; -webkit-text-size-adjust: 100%; }
 .cc-drop { min-height: 200vh; padding: 62vh 0 70vh; }
 .cc .cc-drop .cc-panel { width: min(760px, 100% - 40px); text-align: center; }
 .cc .cc-drop h2 { font-size: min(100px, calc((100vw - 88px) / 4.3)); line-height: .95; }
-.cc-edition { display: inline-block; margin-top: 26px !important; padding: 8px 14px; border: 1px solid var(--cc-gold); font: 400 14px/1.2 var(--mono); text-transform: uppercase; }
+.cc .cc-edition { display: inline-block; margin-top: 26px !important; padding: 8px 14px; border: 1px solid var(--cc-gold); font: 400 14px/1.2 var(--mono); text-transform: uppercase; }
 
 .cc-flight { padding: 60vh 0 60vh; }
 .cc-big--gap { margin: 40px 0 28px !important; }
