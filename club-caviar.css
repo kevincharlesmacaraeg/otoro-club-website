@@ -96,7 +96,7 @@ html { overflow-x: clip; background: #07080A; -webkit-text-size-adjust: 100%; }
 .cc .cc-drop h2 { font-size: min(100px, calc((100vw - 88px) / 4.3)); line-height: .95; }
 .cc .cc-star { margin-top: 24px; font: 400 20px/1.35 var(--mono); text-transform: uppercase; text-wrap: balance; }
 .cc .cc-kevin { margin-top: 28px; font: 400 30px/1.25 var(--mono); text-transform: uppercase; letter-spacing: -.02em; }
-.cc-kevin strong { display: inline-block; padding: .12em .4em; border: 1px solid var(--cc-roe); color: var(--cc-roe); font-weight: 400; }
+.cc-kevin strong { display: inline-block; padding: .12em .4em; border: 1px solid var(--cc-roe); color: #FF5C33; font-weight: 400; }
 .cc .cc-drop .cc-notes { background: var(--cc-green); text-align: left; }
 .cc-notes h3 { font: 400 20px/1.3 var(--mono); text-transform: uppercase; }
 .cc-notes dl { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; margin: 26px 0 30px; }
