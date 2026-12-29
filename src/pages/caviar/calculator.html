@@ -1,0 +1,152 @@
+<!--META
+{
+  "path": "caviar/calculator",
+  "title": "Plan your caviar service — Otoro Club",
+  "description": "Choose your caviar, serving size and team. See how many guests it serves and an estimated price.",
+  "bodyClass": "page",
+  "hideBuildPop": true,
+  "excludeFromSitemap": true,
+  "lastmod": "2026-12-29",
+  "extraHead": "<meta name=\"robots\" content=\"noindex, nofollow\" /><link rel=\"stylesheet\" href=\"/caviar-calculator.css\" />"
+}
+META-->
+<!-- Caviar project calculator (Dec 29 2026). Unlisted: noindex, out of the nav, footer
+     and sitemap until Kevin decides whether prices go public.
+     Every price, count and limit comes from CONFIG in /caviar-pricing.js. An element with
+     data-c="..." is filled by /caviar-calculator.js, so never type a number here. -->
+<main>
+  <section class="page-hero cq-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Otoro Club Caviar</p>
+      <h1 class="display">Plan your caviar service.</h1>
+      <p class="lede">Choose your caviar, serving size and team. You'll see how many guests it serves and what it costs.</p>
+    </div>
+  </section>
+
+  <section class="section bld cq" aria-label="Caviar service estimate">
+    <div class="container">
+      <noscript><p class="cq-noscript">This calculator needs JavaScript. Email us at reservations@otoroclub.com and we will put an estimate together for you.</p></noscript>
+      <form class="bld-app" id="cq" novalidate>
+        <div class="bld-steps" id="cqSteps">
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">01</span> Choose your caviar</legend>
+            <div class="bld-opts bld-opts--2">
+              <div class="bld-card cq-tin">
+                <span class="bld-t" data-c="g500.label"></span>
+                <span class="cq-price" data-c="g500.price"></span>
+                <span class="bld-d" data-c="g500.note"></span>
+                <div class="cq-step" data-stepper>
+                  <button type="button" data-by="-1" aria-label="One fewer" data-label="One fewer {g500}">&minus;</button>
+                  <input type="number" inputmode="numeric" step="1" id="cq500" aria-label="Quantity" data-label="Quantity of {g500}" autocomplete="off" />
+                  <button type="button" data-by="1" aria-label="One more" data-label="One more {g500}">+</button>
+                </div>
+              </div>
+              <div class="bld-card cq-tin">
+                <span class="bld-t" data-c="g250.label"></span>
+                <span class="cq-price" data-c="g250.price"></span>
+                <span class="bld-d" data-c="g250.note"></span>
+                <div class="cq-step" data-stepper>
+                  <button type="button" data-by="-1" aria-label="One fewer" data-label="One fewer {g250}">&minus;</button>
+                  <input type="number" inputmode="numeric" step="1" id="cq250" aria-label="Quantity" data-label="Quantity of {g250}" autocomplete="off" />
+                  <button type="button" data-by="1" aria-label="One more" data-label="One more {g250}">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="cq-msg" id="cqSwap" role="status"></p>
+            <p class="bld-hint bld-hint--after">Every tin is branded with your organization, free of charge.</p>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">02</span> Choose the serving</legend>
+            <div class="bld-opts bld-opts--3">
+              <label class="bld-opt"><input type="radio" name="serving" value="small" checked><span class="bld-card"><span class="bld-t" data-c="small.grams"></span><span class="bld-use" data-c="small.label"></span><span class="bld-d" data-guests="small"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="serving" value="generous"><span class="bld-card"><span class="bld-t" data-c="generous.grams"></span><span class="bld-use" data-c="generous.label"></span><span class="bld-d" data-guests="generous"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="serving" value="tasting"><span class="bld-card"><span class="bld-t" data-c="tasting.grams"></span><span class="bld-use" data-c="tasting.label"></span><span class="bld-d" data-guests="tasting"></span></span></label>
+            </div>
+            <p class="cq-msg" id="cqSpare" role="status"></p>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">03</span> Add a tasting display</legend>
+            <label class="bld-opt bld-opt--check cq-display"><input type="checkbox" id="cqDisplay" aria-describedby="cqAllergen"><span class="bld-card"><img src="/assets/photos/caviar-detail.jpg" alt="" width="1064" height="1600" loading="lazy" /><span class="cq-display-copy"><span class="cq-rec" id="cqRec" hidden>Recommended with this serving</span><span class="bld-t">Tasting display</span><span class="bld-d">Chips, crème fraîche, chicken nuggets and blinis. <span data-c="display.price"></span>.</span></span></span></label>
+            <p class="bld-hint bld-hint--after" id="cqAllergen">Contains fish, milk, egg and wheat. Tell us about allergies in writing at least seven days before your event. <a href="/legal/food-safety-allergens">Food safety and allergens</a></p>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">04</span> Choose your service team</legend>
+            <p class="bld-hint" data-c="staff.hint"></p>
+            <div class="bld-opts bld-opts--3">
+              <label class="bld-opt"><input type="radio" name="tier" value="light"><span class="bld-card"><span class="bld-t">Light</span><span class="bld-use" data-c="light.staff"></span><span class="bld-d" data-c="light.price"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="tier" value="core"><span class="bld-card"><span class="bld-t">Core</span><span class="bld-use" data-c="core.staff"></span><span class="bld-d" data-c="core.price"></span></span></label>
+              <label class="bld-opt"><input type="radio" name="tier" value="speed"><span class="bld-card"><span class="bld-t">Speed</span><span class="bld-use" data-c="speed.staff"></span><span class="bld-d" data-c="speed.price"></span></span></label>
+            </div>
+            <div class="cq-row">
+              <label class="cv-input-label" for="cqStaff">Or set the number of staff</label>
+              <div class="cq-step" data-stepper>
+                <button type="button" data-by="-1" aria-label="One fewer team member">&minus;</button>
+                <input type="number" inputmode="numeric" step="1" id="cqStaff" autocomplete="off" />
+                <button type="button" data-by="1" aria-label="One more team member">+</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">05</span> Date and location</legend>
+            <p class="bld-hint" data-c="weekend.hint"></p>
+            <div class="cq-row">
+              <label class="cv-input-label" for="cqDate">Event date (optional)</label>
+              <input class="cq-field" type="date" id="cqDate" aria-describedby="cqDateMsg" />
+              <p class="cq-msg" id="cqDateMsg" role="status"></p>
+            </div>
+            <div class="bld-opts bld-opts--2" role="radiogroup" aria-label="Day of the week">
+              <label class="bld-opt cq-pick"><input type="radio" name="day" value="weekday" checked><span class="bld-card"><span class="bld-t">Weekday</span></span></label>
+              <label class="bld-opt cq-pick"><input type="radio" name="day" value="weekend"><span class="bld-card"><span class="bld-t">Weekend</span></span></label>
+            </div>
+            <p class="cq-q" id="cqSdQ">Is your event in San Diego County?</p>
+            <div class="bld-opts bld-opts--2" role="radiogroup" aria-labelledby="cqSdQ">
+              <label class="bld-opt cq-pick"><input type="radio" name="sd" value="yes"><span class="bld-card"><span class="bld-t">Yes</span></span></label>
+              <label class="bld-opt cq-pick"><input type="radio" name="sd" value="no"><span class="bld-card"><span class="bld-t">No</span></span></label>
+            </div>
+            <p class="cq-msg" id="cqTravel" role="status"></p>
+          </fieldset>
+
+          <!-- No name attributes here: contact details can never end up in the page URL. -->
+          <fieldset class="bld-step">
+            <legend><span class="bld-n">06</span> Your details</legend>
+            <div class="cq-fields">
+              <p><label class="cv-input-label" for="cqOrg">Organization</label><input class="cq-field" id="cqOrg" type="text" maxlength="80" autocomplete="organization" /></p>
+              <p><label class="cv-input-label" for="cqName">Name</label><input class="cq-field" id="cqName" type="text" maxlength="80" autocomplete="name" /></p>
+              <p><label class="cv-input-label" for="cqEmail">Email</label><input class="cq-field" id="cqEmail" type="email" maxlength="120" autocomplete="email" /></p>
+              <p><label class="cv-input-label" for="cqVenue">Venue or city</label><input class="cq-field" id="cqVenue" type="text" maxlength="100" autocomplete="off" /></p>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="bld-sum cq-sum" id="cqSum" aria-label="Your estimate" tabindex="-1">
+          <button type="button" class="cq-close" id="cqClose">Close</button>
+          <p class="bld-sum-label">Your estimate</p>
+          <p class="bld-line" id="cqEmpty" hidden>Choose at least one size to see your estimate.</p>
+          <div id="cqFull">
+            <p class="cq-serves"><span class="bld-k">Serves up to</span> <span class="bld-v" id="cqGuests"></span> <span class="bld-k">guests</span></p>
+            <p class="cq-total"><span class="bld-k" data-total-label></span> <span class="bld-v" id="cqTotal"></span></p>
+            <dl class="cq-lines" id="cqLines"></dl>
+            <p class="bld-line cq-per" id="cqPer"></p>
+          </div>
+          <button type="button" class="btn" id="cqSend">Send my estimate</button>
+          <button type="button" class="cq-copy" id="cqCopy">Copy my estimate</button>
+          <p class="bld-note" id="cqCopied" role="status"></p>
+          <p class="bld-note">This is an estimate, not a final quote. We'll confirm availability, travel and any applicable tax with your date.</p>
+          <p class="bld-note">Or write to <span class="is-address">reservations@otoroclub.com</span></p>
+        </aside>
+      </form>
+      <p class="cq-live" id="cqLive" role="status" aria-live="polite"></p>
+      <button type="button" class="bld-bar cq-bar" id="cqBar" aria-haspopup="dialog" aria-controls="cqSum">
+        <span class="bld-bar-stat"><span class="bld-bar-v" id="cqBarGuests"></span><span class="bld-bar-k">Guests</span></span>
+        <span class="bld-bar-stat"><span class="bld-bar-v" id="cqBarTotal"></span><span class="bld-bar-k" id="cqBarLabel"></span></span>
+        <span class="bld-bar-go">See estimate <span aria-hidden="true">&uarr;</span></span>
+      </button>
+    </div>
+  </section>
+</main>
+<script type="module" src="/caviar-calculator.js"></script>
