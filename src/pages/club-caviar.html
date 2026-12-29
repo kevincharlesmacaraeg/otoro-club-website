@@ -95,6 +95,8 @@ META-->
         <input id="ccName" name="name" type="text" maxlength="80" autocomplete="name" required />
         <label for="ccEmail">Email</label>
         <input id="ccEmail" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="ccMsg" />
+        <p class="cc-trap" aria-hidden="true"><label for="ccWebsite">Leave this empty</label><input id="ccWebsite" name="website" type="text" tabindex="-1" autocomplete="off" /></p>
+        <input type="hidden" name="took" id="ccTook" />
         <p class="cc-msg" id="ccMsg" role="alert"></p>
         <button type="submit" id="ccBtn">Add my name</button>
         <p class="cc-small">Club Caviar news from Otoro Club. Unsubscribe any time. <a href="/legal/privacy">Privacy</a></p>

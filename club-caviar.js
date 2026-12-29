@@ -257,6 +257,7 @@
   (function list() {
     var form = $("ccForm"), msg = $("ccMsg"), btn = $("ccBtn"), email = $("ccEmail"), done = $("ccDone");
     var FAIL = "That did not go through. Try again, or write to reservations@otoroclub.com.";
+    var opened = performance.now();
     form.noValidate = true;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -267,15 +268,17 @@
       if (!email.checkValidity()) {
         msg.textContent = "Check the email address."; email.setAttribute("aria-invalid", "true"); email.focus(); return;
       }
+      $("ccTook").value = Math.round(performance.now() - opened);
       btn.disabled = true; btn.textContent = "Adding";
       fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form)) })
-        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (!d || d.ok !== true) throw 0;
+          if (d.ok !== true) throw d;
+          form.parentNode.style.minHeight = form.parentNode.offsetHeight + "px";   // the panel keeps its size, so nothing jumps
           form.previousElementSibling.hidden = $("listH").hidden = form.hidden = true;
-          done.innerHTML = "You are on the list. <br>We will write when there is something to taste."; done.focus();
+          done.innerHTML = "You are on the list. <br>We will write when there is something to taste."; done.focus({ preventScroll: true });
         })
-        .catch(function () { msg.textContent = FAIL; btn.disabled = false; btn.textContent = "Add my name"; });
+        .catch(function (d) { msg.textContent = d && d.error === "email" ? "Check the email address." : FAIL; btn.disabled = false; btn.textContent = "Add my name"; });
     });
   })();
 

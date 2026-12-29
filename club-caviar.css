@@ -169,3 +169,6 @@ html { overflow-x: clip; background: #07080A; -webkit-text-size-adjust: 100%; }
 }
 .cc-star span { white-space: nowrap; }
 .cc-leave { position: fixed; inset: 0; z-index: 99; width: 100%; height: 100%; image-rendering: pixelated; }
+.cc-trap { position: absolute; left: -9999px; }
+.cc-reply { min-height: 100vh; display: grid; align-content: center; }
+.cc-reply .cc-body { margin-top: 28px; }
