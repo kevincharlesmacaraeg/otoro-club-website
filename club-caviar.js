@@ -279,6 +279,48 @@
     });
   })();
 
+  /* ---- back to Otoro Club: the page tears, dithers away to Club green, then the main site loads ----
+     Bright bands stay thin and few, so no large area flashes. Skipped with reduced motion. */
+  (function leave() {
+    var MS = 950, B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+    var GREEN = [28, 62, 40], DEEP = [20, 45, 29], SPARK = [[207, 170, 113], [243, 243, 239], [255, 74, 28]];
+    var parts = document.querySelectorAll(".cc-head, .cc-nav, .cc-still, .cc main, .cc-foot"), cv = null, timer = 0;
+    function reset() {
+      clearInterval(timer); if (cv) cv.remove(); cv = null;
+      [].forEach.call(parts, function (el) { el.style.transform = ""; });
+    }
+    function go(href) {
+      var cell = innerWidth < 760 ? 6 : 8, w = Math.ceil(innerWidth / cell), h = Math.ceil(innerHeight / cell), start = performance.now();
+      cv = document.createElement("canvas"); cv.className = "cc-leave"; cv.width = w; cv.height = h; cv.setAttribute("aria-hidden", "true");
+      document.body.appendChild(cv);
+      var cx = cv.getContext("2d"), im = cx.createImageData(w, h), d = im.data;
+      function step() {
+        var t = Math.min(1, (performance.now() - start) / MS), y = 0;
+        while (y < h) {                                         // one torn band at a time
+          var tall = 1 + Math.floor(Math.random() * Math.random() * 16), hot = Math.random() < .22 * (1 - t);
+          if (hot) tall = Math.min(tall, 4);
+          var slip = Math.floor((Math.random() - .5) * 24), cover = t * t * 1.1 + (hot ? .3 : 0);
+          var ink = hot ? SPARK[Math.floor(Math.random() * 3)] : Math.random() < t ? GREEN : DEEP;
+          for (var end = Math.min(h, y + tall); y < end; y++) for (var x = 0; x < w; x++) {
+            var i = (y * w + x) * 4;
+            if (t < 1 && cover <= (B[(y & 7) * 8 + ((x + slip) & 7)] + .5) / 64) { if (d[i + 3] && Math.random() < .5) continue; d[i + 3] = 0; continue; }
+            var c = t < 1 ? ink : GREEN; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+          }
+        }
+        cx.putImageData(im, 0, 0);
+        [].forEach.call(parts, function (el) { el.style.transform = "translateX(" + Math.round((Math.random() - .5) * 70 * t) + "px) skewX(" + ((Math.random() - .5) * 5 * t).toFixed(1) + "deg)"; });
+        if (t === 1) { clearInterval(timer); location.href = href; }
+      }
+      step(); timer = setInterval(step, 70);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href="/"]');
+      if (!a || reduce.matches || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); if (!cv) go(a.href);
+    });
+    addEventListener("pageshow", function (e) { if (e.persisted) reset(); });   // Back button: the page returns whole
+  })();
+
   /* ---- cookie notice: same stored choice as the rest of the site ---- */
   (function cookies() {
     var KEY = "otoro.cookieConsent", bar = $("cookiebar"), v = null;
