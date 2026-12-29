@@ -3,7 +3,7 @@
 // rebuild. Never write a real name here, even in a comment, before it is announced.
 // bar: width of the name bar. noteBar: width of the note bar, used when note is null.
 export default [
-  { type: "Caviar", name: "Royal Ossetra", note: "Mild, buttery" },
+  { type: "Caviar", name: "Royal Ossetra", note: "Nutty, dried fruit" },
   { type: "Caviar", name: null, note: null,             bar: 11, noteBar: 12 },
   { type: "Caviar", name: null, note: "Buttery, nutty", bar: 17 },
   { type: "Roe",    name: null, note: null,             bar: 9,  noteBar: 8 },
