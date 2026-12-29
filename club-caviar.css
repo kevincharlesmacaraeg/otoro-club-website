@@ -61,6 +61,17 @@ html { overflow-x: clip; background: #07080A; -webkit-text-size-adjust: 100%; }
 .cc-body { text-wrap: pretty; }
 
 .cc-story { padding: 45vh 0 90vh; }
+.cc-story .cc-panel:first-child { width: min(600px, 100% - 40px); padding: 56px; }
+.cc-beats { line-height: 1.35 !important; }
+.cc-beats > span { display: block; text-wrap: balance; }
+.cc-beats > span + span { margin-top: 1.15em; }
+.cc-beats strong { display: inline-block; margin: 0 .3em .35em 0; padding: .1em .35em; }
+
+/* ---- typing: the untyped part keeps its space, so nothing moves ---- */
+.cc-wait { color: transparent; }
+.cc-wait.is-now::before { content: ""; position: absolute; width: .5em; height: 1em; margin-top: .14em; background: var(--cc-gold); }
+.cc-card--roe .cc-wait.is-now::before { background: var(--cc-ink); }
+.cc-untyped { outline-color: transparent !important; border-color: transparent !important; }
 .cc-panel--next { margin-top: 55vh; }
 
 .cc-cards { position: relative; height: 330vh; }
@@ -68,10 +79,10 @@ html { overflow-x: clip; background: #07080A; -webkit-text-size-adjust: 100%; }
 .cc-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; justify-content: center; align-items: center; }
 .cc-card { width: 520px; max-width: 50%; min-height: 356px; padding: 40px; }
 .cc-card h3 { font: 400 30px/1.25 var(--mono); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 40px; }
-.cc-card h3 span { display: block; }
+.cc-card h3 > span:first-child { display: block; }
 .cc-card--roe { background: var(--cc-roe); color: var(--cc-ink); }
 .cc-card--ink { background: var(--cc-green); }
-.cc-card--ink h3 span { color: var(--cc-pearl); }
+.cc-card--ink h3 span:not(.cc-wait) { color: var(--cc-pearl); }
 
 .cc-by img { display: block; width: auto; height: 34px; }
 .cc-foot-logo { display: inline-flex; flex-direction: column; align-items: center; gap: 22px; margin-bottom: 44px; text-decoration: none; }
@@ -133,6 +144,7 @@ html { overflow-x: clip; background: #07080A; -webkit-text-size-adjust: 100%; }
   .cc-cross i { width: 17px; height: 17px; }
   .cc-panel { padding: 28px 24px; }
   .cc-big { font-size: 24px !important; }
+  .cc-story .cc-panel:first-child { padding: 36px 24px; }
   .cc h2 { font-size: 24px; }
   .cc-nav { padding: 0 4px; }
   .cc-nav a { padding: 0 9px; gap: 7px; font-size: 11px; }

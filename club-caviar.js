@@ -253,6 +253,75 @@
   })();
   read();
 
+  /* ---- typing ----
+     Each display line types once as it scrolls in, one line at a time per panel. A line scrolled past
+     finishes at once. The words stay in the page throughout, so screen readers get the full text.
+     The headline, body copy and email button never wait. */
+  (function typing() {
+    if (reduce.matches || !window.IntersectionObserver) return;
+    var CPS = 48, STOP = 170;            // letters a second, and the rest after a full stop
+    var els = [].slice.call(document.querySelectorAll(".cc-beats > span, .cc-label, .cc main h2:not(.cc-sr), .cc-card h3, .cc-kevin, .cc-star, .cc-edition, .cc-notes h3, .cc-notes dd, .cc-big--gap"));
+    var queues = new Map();
+
+    function prepare(el) {
+      var bits = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = walk.nextNode())) if (n.data.trim()) bits.push(n);
+      bits = bits.map(function (node) {
+        var rest = document.createElement("span"), text = node.data;
+        rest.className = "cc-wait"; rest.textContent = text;
+        node.data = ""; node.parentNode.insertBefore(rest, node.nextSibling);
+        return { node: node, rest: rest, text: text };
+      });
+      var boxes = [].slice.call(el.querySelectorAll("strong"));
+      if (el.classList.contains("cc-edition")) boxes.push(el);
+      boxes.forEach(function (b) { b.classList.add("cc-untyped"); });
+      return { el: el, bits: bits, boxes: boxes, done: false, queued: false };
+    }
+    function finish(job) {
+      if (job.done) return;
+      job.done = true;
+      job.bits.forEach(function (b) { b.node.data = b.text; b.rest.remove(); });
+      job.boxes.forEach(function (b) { b.classList.remove("cc-untyped"); });
+      seen.unobserve(job.el);
+    }
+    function type(job, next) {
+      var i = 0, at = 0, due = performance.now();
+      function step(now) {
+        if (job.done) return next();
+        while (due <= now) {
+          var b = job.bits[i];
+          if (!b) { finish(job); return next(); }
+          if (!at) job.boxes.forEach(function (x) { if (x.contains(b.node)) x.classList.remove("cc-untyped"); });
+          var ch = b.text.charAt(at++);
+          b.node.data = b.text.slice(0, at); b.rest.textContent = b.text.slice(at); b.rest.classList.add("is-now");
+          due += ch === "." ? STOP : 1000 / CPS;
+          if (at >= b.text.length) { b.rest.classList.remove("is-now"); i++; at = 0; }
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function run(q) {
+      var job = q.jobs.shift();
+      if (!job) { q.busy = false; return; }
+      q.busy = true; type(job, function () { run(q); });
+    }
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        var job = jobs.get(e.target);
+        if (!e.isIntersecting) { if (e.boundingClientRect.bottom < 0) finish(job); return; }
+        if (job.queued) return;
+        job.queued = true;
+        var key = job.el.closest(".cc-panel, .cc-card"), q = queues.get(key);
+        if (!q) queues.set(key, q = { jobs: [], busy: false });
+        q.jobs.push(job);
+        if (!q.busy) run(q);
+      });
+    }, { rootMargin: "0px 0px -14% 0px" });
+    var jobs = new Map(els.map(function (el) { return [el, prepare(el)]; }));
+    els.forEach(function (el) { seen.observe(el); });
+  })();
+
   /* ---- back to Otoro Club: the page tears, dithers away to Club green, then the main site loads ----
      Bright bands stay thin and few, so no large area flashes. Skipped with reduced motion. */
   (function leave() {
