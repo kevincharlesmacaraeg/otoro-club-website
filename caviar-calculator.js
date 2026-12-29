@@ -48,24 +48,14 @@ for (const [id, [lo, hi, start]] of Object.entries(limits)) {
   input.addEventListener("change", () => { input.value = read(id); update(); });
 }
 
-/* ---------- Date ---------- */
-const now = new Date();
-$("cqDate").min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-const longDate = (iso) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" });
-};
-let dayChoice = "weekday"; // the client's own choice, restored when the date is cleared
-
 /* ---------- Draw ---------- */
 let current = null, liveTimer;
 
 function state() {
-  const past = $("cqDate").validity.rangeUnderflow;
   const sd = pick("sd");
   return {
     g500: read("cq500"), g250: read("cq250"), serving: pick("serving"), display: $("cqDisplay").checked,
-    staff: read("cqStaff"), date: past ? "" : $("cqDate").value, past, weekend: dayChoice === "weekend",
+    staff: read("cqStaff"), weekend: pick("day") === "weekend",
     inSanDiego: sd ? sd === "yes" : undefined,
   };
 }
@@ -100,17 +90,11 @@ function update() {
   });
   form.querySelectorAll('input[name="tier"]').forEach((r) => { r.checked = CONFIG.staffTiers[r.value] === e.staff; });
   const pairs = Math.round(g500.grams / g250.grams), saving = pairs * g250.priceCents - g500.priceCents;
-  setText("cqSwap", s.g250 >= pairs && saving > 0 ? `One ${g500.label} is the same amount as ${word(pairs)} ${g250.label}, for ${money(saving)} less.` : "");
+  setText("cqSwap", s.g250 >= pairs && saving > 0 ? `One ${g500.label} is the same amount as ${word(pairs)} ${g250.label}.` : "");
   const spare = e.grams - e.guests * CONFIG.servings[s.serving].grams;
   setText("cqSpare", e.valid && spare ? `Serves ${e.guests}, with ${spare}g to spare.` : "");
   $("cqRec").hidden = s.serving !== "tasting";
 
-  form.querySelectorAll('input[name="day"]').forEach((r) => {
-    r.disabled = Boolean(s.date);
-    r.checked = (r.value === "weekend") === e.weekend;
-  });
-  setText("cqDateMsg", s.past ? "That date has passed. Choose a later one."
-    : s.date ? `${longDate(s.date)}. ${e.weekend ? `Weekend, ${percent} added.` : "Weekday rate."}` : "");
   setText("cqTravel", e.travelFeeApplies ? "A travel fee applies. We'll confirm it with your quote." : "");
 
   // Summary
@@ -143,14 +127,8 @@ function update() {
 /* ---------- Email and copy ---------- */
 function message() {
   const { s, e } = current, serving = CONFIG.servings[s.serving];
-  const field = (id) => $(id).value.trim();
-  const org = field("cqOrg");
   const body = [
-    `Organization: ${org}`,
-    `Name: ${field("cqName")}`,
-    `Email: ${field("cqEmail")}`,
-    `Venue or city: ${field("cqVenue")}`,
-    `Event date: ${s.date ? longDate(s.date) : "Not set"} (${e.weekend ? "weekend" : "weekday"})`,
+    `Day: ${e.weekend ? "Weekend" : "Weekday"}`,
     `In San Diego County: ${s.inSanDiego === undefined ? "Not answered" : s.inSanDiego ? "Yes" : "No"}`,
     "",
     `Serving: ${serving.grams}g per guest, ${serving.label.toLowerCase()}`,
@@ -163,7 +141,7 @@ function message() {
     "",
     "This is an estimate, not a final quote.",
   ];
-  return { subject: "Caviar service estimate" + (org ? ": " + org : ""), body };
+  return { subject: "Caviar service estimate", body };
 }
 
 $("cqSend").addEventListener("click", () => {
@@ -192,7 +170,6 @@ $("cqCopy").addEventListener("click", async () => {
 form.addEventListener("submit", (e) => e.preventDefault());
 form.addEventListener("input", (e) => {
   if (e.target.name === "tier") $("cqStaff").value = CONFIG.staffTiers[e.target.value];
-  if (e.target.name === "day") dayChoice = e.target.value;
   update();
 });
 

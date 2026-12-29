@@ -11,11 +11,12 @@
 }
 META-->
 <!-- Caviar project calculator (Dec 29 2026). Unlisted: noindex, out of the nav, footer
-     and sitemap until Kevin decides whether prices go public.
+     and sitemap. Password gate is /middleware.js.
      Every price, count and limit comes from CONFIG in /caviar-pricing.js. An element with
      data-c="..." is filled by /caviar-calculator.js, so never type a number here. -->
 <main>
-  <section class="page-hero cq-hero">
+  <section class="page-hero page-hero--photo cv-hero cq-hero">
+    <div class="page-hero-bg" aria-hidden="true"><img src="/assets/photos/caviar-calc-cover.jpg" alt="" loading="eager" width="1200" height="715" /></div>
     <div class="container narrow">
       <p class="eyebrow">Otoro Club Caviar</p>
       <h1 class="display">Plan your caviar service.</h1>
@@ -59,6 +60,7 @@ META-->
 
           <fieldset class="bld-step">
             <legend><span class="bld-n">02</span> Choose the serving</legend>
+            <img class="cq-photo" src="/assets/photos/caviar-calc-serving.jpg" alt="Caviar and crème fraîche on a cracker, held over open tins on ice" width="1064" height="600" loading="lazy" />
             <div class="bld-opts bld-opts--3">
               <label class="bld-opt"><input type="radio" name="serving" value="small" checked><span class="bld-card"><span class="bld-t" data-c="small.grams"></span><span class="bld-use" data-c="small.label"></span><span class="bld-d" data-guests="small"></span></span></label>
               <label class="bld-opt"><input type="radio" name="serving" value="generous"><span class="bld-card"><span class="bld-t" data-c="generous.grams"></span><span class="bld-use" data-c="generous.label"></span><span class="bld-d" data-guests="generous"></span></span></label>
@@ -69,7 +71,8 @@ META-->
 
           <fieldset class="bld-step">
             <legend><span class="bld-n">03</span> Add a tasting display</legend>
-            <label class="bld-opt bld-opt--check cq-display"><input type="checkbox" id="cqDisplay" aria-describedby="cqAllergen"><span class="bld-card"><img src="/assets/photos/caviar-detail.jpg" alt="" width="1064" height="1600" loading="lazy" /><span class="cq-display-copy"><span class="cq-rec" id="cqRec" hidden>Recommended with this serving</span><span class="bld-t">Tasting display</span><span class="bld-d">Chips, crème fraîche, chicken nuggets and blinis. <span data-c="display.price"></span>.</span></span></span></label>
+            <label class="bld-opt bld-opt--check cq-display"><input type="checkbox" id="cqDisplay" aria-describedby="cqAllergen"><span class="bld-card"><img src="/assets/photos/caviar-calc-display.jpg" alt="Otoro Club team serving caviar from two large branded tins on ice, with blinis, chips, chicken nuggets and crème fraîche" width="1600" height="900" loading="lazy" /><span class="cq-display-copy"><span class="cq-rec" id="cqRec" hidden>Recommended with this serving</span><span class="bld-t">Tasting display</span><span class="bld-d">Chips, crème fraîche, chicken nuggets and blinis. <span data-c="display.price"></span>.</span></span></span></label>
+            <p class="bld-hint bld-hint--after">Rendering, with sample tin branding.</p>
             <p class="bld-hint bld-hint--after" id="cqAllergen">Contains fish, milk, egg and wheat. Tell us about allergies in writing at least seven days before your event. <a href="/legal/food-safety-allergens">Food safety and allergens</a></p>
           </fieldset>
 
@@ -92,13 +95,8 @@ META-->
           </fieldset>
 
           <fieldset class="bld-step">
-            <legend><span class="bld-n">05</span> Date and location</legend>
+            <legend><span class="bld-n">05</span> Day and location</legend>
             <p class="bld-hint" data-c="weekend.hint"></p>
-            <div class="cq-row">
-              <label class="cv-input-label" for="cqDate">Event date (optional)</label>
-              <input class="cq-field" type="date" id="cqDate" aria-describedby="cqDateMsg" />
-              <p class="cq-msg" id="cqDateMsg" role="status"></p>
-            </div>
             <div class="bld-opts bld-opts--2" role="radiogroup" aria-label="Day of the week">
               <label class="bld-opt cq-pick"><input type="radio" name="day" value="weekday" checked><span class="bld-card"><span class="bld-t">Weekday</span></span></label>
               <label class="bld-opt cq-pick"><input type="radio" name="day" value="weekend"><span class="bld-card"><span class="bld-t">Weekend</span></span></label>
@@ -109,17 +107,6 @@ META-->
               <label class="bld-opt cq-pick"><input type="radio" name="sd" value="no"><span class="bld-card"><span class="bld-t">No</span></span></label>
             </div>
             <p class="cq-msg" id="cqTravel" role="status"></p>
-          </fieldset>
-
-          <!-- No name attributes here: contact details can never end up in the page URL. -->
-          <fieldset class="bld-step">
-            <legend><span class="bld-n">06</span> Your details</legend>
-            <div class="cq-fields">
-              <p><label class="cv-input-label" for="cqOrg">Organization</label><input class="cq-field" id="cqOrg" type="text" maxlength="80" autocomplete="organization" /></p>
-              <p><label class="cv-input-label" for="cqName">Name</label><input class="cq-field" id="cqName" type="text" maxlength="80" autocomplete="name" /></p>
-              <p><label class="cv-input-label" for="cqEmail">Email</label><input class="cq-field" id="cqEmail" type="email" maxlength="120" autocomplete="email" /></p>
-              <p><label class="cv-input-label" for="cqVenue">Venue or city</label><input class="cq-field" id="cqVenue" type="text" maxlength="100" autocomplete="off" /></p>
-            </div>
           </fieldset>
         </div>
 
