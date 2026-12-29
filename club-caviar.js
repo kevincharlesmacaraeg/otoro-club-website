@@ -34,7 +34,7 @@
   /* ---- the dots ---- */
   var FRAG = [
     "precision highp float;",
-    "uniform vec2 uRes; uniform float uDpr, uCell, uTime, uMix, uTop, uBase, uScroll, uOn, uGape, uLid; uniform vec3 uDrop; uniform vec2 uPtr;",
+    "uniform vec2 uRes; uniform float uDpr, uCell, uTime, uMix, uTop, uBase, uScroll, uOn, uGape, uLid; uniform vec3 uSpoon; uniform vec2 uPtr;",
     "uniform int uA, uB; uniform sampler2D uP1, uP2, uP3; uniform vec2 uS1, uS2;",
     // Brand paper, Club gold and roe. ink is whatever the current dot is printed in.
     "const vec3 PAPER = vec3(.953, .953, .937), GOLD = vec3(.812, .667, .443), ROE = vec3(1., .29, .11); vec3 ink;",
@@ -63,10 +63,29 @@
     "  for (int i = 0; i < 3; i++) { vec2 h = mod(g, 2.); v += w * (h.x == h.y ? h.x : 2. + h.y) / 2.; g = floor(g / 2.); w /= 4.; }",
     "  return (v + .5) / 64.;",
     "}",
+    // Black caviar: a dark bead, so it prints as a faint body, a black edge and one wet highlight.
+    "void egg(vec2 p, vec2 o, inout float b){",
+    "  vec2 d = (p - o) / 35.; float r = length(d); if (r > 1.) return;",
+    "  b = r > .84 ? 0. : length(d + vec2(.24, .28)) < .27 ? 1. : .05 + .16 * smoothstep(.2, 1.1, dot(d, vec2(.6, .8)));",
+    "}",
+    // The spoon, side on. p is measured from the middle of the bowl.
+    "float bowl(vec2 p){",
+    "  float b = 0.;",
+    "  if (uSpoon.z > .5) { ink = PAPER; egg(p, vec2(-30., -66.), b); egg(p, vec2(33., -68.), b); egg(p, vec2(-62., -12.), b); egg(p, vec2(63., -12.), b); egg(p, vec2(0., -18.), b); }",
+    "  if (p.y > 0. && length(p / vec2(104., 54.)) < 1.) { ink = GOLD; b = p.y < 12. ? 1. : .5; }",
+    "  return b;",
+    "}",
+    "float handle(vec2 p){",                                                              // distance to the handle's edge
+    "  vec2 a = vec2(92., 5.), d = vec2(.966, -.259); float t = clamp(dot(p - a, d), 0., 470.);",
+    "  return length(p - a - d * t) - mix(8., 15., t / 470.);",
+    "}",
     // The Otoro Club tuna. Art units are the logo file's own, 1080 square; the mouth points up.
     "float fish(vec2 c){",
     "  float k = (uBase - uTop) / 810.; vec2 p = vec2((c.x - uRes.x * .5) / k + 602., (c.y - uBase) / k + 990.);",
     "  if (p.y > 992.) return 0.;",
+    "  vec2 sp = p - uSpoon.xy; float h = handle(sp);",
+    "  if (h < 0.) { ink = GOLD; return .95; }",
+    "  if (h < 9. && sp.x > 104.) return 0.;",
     // Mouth: open or close the wedge between the jaws around the corner of the mouth.
     "  p *= .9; vec2 o = vec2(506., 386.), v = p - o; float an = degrees(atan(v.x, -v.y)), len = length(v);",
     "  float L = mix(21., -9., uGape), Q = mix(22., 44., uGape);",
@@ -85,11 +104,7 @@
     "    if (e.y < edge + .24) line = step(edge, e.y);",
     "    else if (uLid > .9) line = 0.;",
     "  }",
-    "  if (body < .5) {",                                                                  // the bead on its way in
-    "    vec2 d = c - vec2((uDrop.x - 602.) * k + uRes.x * .5, (uDrop.y - 990.) * k + uBase); float R = 46. * k * uDrop.z;",
-    "    if (R < 2. || length(d) > R) return 0.;",
-    "    float b = bead(d, R, 0.); ink = b > .9 ? PAPER : ROE; return .22 + b;",
-    "  }",
+    "  if (body < .5) return bowl(sp);",                                                  // the bowl goes in behind the jaws
     "  if (line > .5) { ink = PAPER; return .697; }",
     "  ink = GOLD; float tone = .80 - .42 * smoothstep(300., 700., p.x) + .22 * smoothstep(420., 860., p.y);",
     "  return tone > bayer(c) ? .697 : 0.;",
@@ -161,7 +176,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr); gl.useProgram(pr);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ["uP3", "uBase", "uGape", "uLid", "uDrop", "uRes", "uDpr", "uCell", "uTime", "uMix", "uTop", "uScroll", "uOn", "uPtr", "uA", "uB", "uP1", "uP2", "uS1", "uS2"]
+    var U = {}; ["uP3", "uBase", "uGape", "uLid", "uSpoon", "uRes", "uDpr", "uCell", "uTime", "uMix", "uTop", "uScroll", "uOn", "uPtr", "uA", "uB", "uP1", "uP2", "uS1", "uS2"]
       .forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
 
     function photo(unit, src, size) {
@@ -182,7 +197,7 @@
     gl.uniform1i(U.uP3, 2); gl.uniform1i(U.uP1, 0); gl.uniform1i(U.uP2, 1);
     addEventListener("scroll", function () { loads.forEach(function (f) { f(); }); }, { once: true, passive: true });
 
-    var W, H, D, cell, raf = 0, last = 0, ptr = [0, 0], to = [0, 0];
+    var W, H, D, cell, unit = 1, raf = 0, last = 0, ptr = [0, 0], to = [0, 0];
     function size() {
       D = Math.min(devicePixelRatio || 1, 2); W = wrap.clientWidth; H = wrap.clientHeight;
       cv.width = Math.round(W * D); cv.height = Math.round(H * D); gl.viewport(0, 0, cv.width, cv.height);
@@ -190,21 +205,25 @@
       // The fish stands on the bottom edge, as wide as the screen allows, always clear of the headline.
       var base = Math.min(innerHeight, H), bottom = h1.getBoundingClientRect().bottom + scrollY;
       gl.uniform1f(U.uBase, base + 6);
-      gl.uniform1f(U.uTop, base - Math.min(base - bottom - 62, W * (W < 760 ? 0.9 : 0.6)));
+      var tall = Math.min(base - bottom - 92, W * (W < 760 ? 0.9 : 0.6)); unit = (tall + 6) / 810;
+      gl.uniform1f(U.uTop, base - tall);
       kick();
     }
-    /* One loop: blink, open wide, a bead drops in, chomp, chew, blink. Rest pose is the logo as drawn. */
-    var LOOP = 7.6;
+    /* One loop: blink, open wide, the spoon comes in, bite, the spoon leaves empty, chew, blink.
+       It starts and ends on the logo as drawn. */
+    var LOOP = 8.4;
     function ease(a, b, t) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
     function keys(t, k) { for (var i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * ease(k[i - 1][0], k[i][0], t); return k[k.length - 1][1]; }
-    var GAPE = [[0, 1], [1.5, 1], [2.1, 1.25], [3.0, 1.25], [3.14, 0], [3.35, 0], [3.6, .5], [3.8, 0], [4.05, .4], [4.25, 0], [5.0, 0], [5.8, 1]];
+    var GAPE = [[0, 1], [1.5, 1], [2.2, 1.35], [2.95, 1.35], [3.1, .1], [3.45, .1], [3.62, .7], [3.95, .7], [4.15, 0], [4.45, .4], [4.7, 0], [4.95, .4], [5.2, 0], [5.9, 0], [6.7, 1]];
+    var IN = [[0, 1], [1.3, 1], [2.45, 0], [3.8, 0], [4.9, 1]];           // 1 is off the right edge, 0 is over the mouth
+    var DIP = [[0, 0], [2.35, 0], [2.9, 1], [3.5, 1], [3.85, 0]];         // 0 is above the jaws, 1 is in the bite
     function blink(t, at) { return ease(at, at + .11, t) - ease(at + .19, at + .36, t); }
     function act(t) {
       t = reduce.matches ? 0 : t % LOOP;
-      var fall = Math.max(0, Math.min(1, (t - 2.45) / .5)); fall *= fall;
+      var away = 602 + W / 2 / unit + 110, x = keys(t, IN), y = keys(t, DIP);
       gl.uniform1f(U.uGape, keys(t, GAPE));
-      gl.uniform1f(U.uLid, Math.min(1, blink(t, .7) + blink(t, 3.12) + blink(t, 4.55) + blink(t, 4.95) + blink(t, 6.7)));
-      gl.uniform3f(U.uDrop, 660 - 32 * fall, 166 + 205 * fall, t < 3.1 ? ease(1.6, 2.1, t) : 0);
+      gl.uniform1f(U.uLid, Math.min(1, blink(t, .7) + blink(t, 3.12) + blink(t, 5.35) + blink(t, 7.4)));
+      gl.uniform3f(U.uSpoon, 690 + (away - 690) * x - 56 * y, 108 + 150 * y, t < 3.2 ? 1 : 0);
     }
     function frame(t) {
       raf = 0;
