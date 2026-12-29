@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Otoro Travel Club</title>
+<meta name="description" content="By invitation." />
+<link rel="canonical" href="https://otoroclub.com/travel-club" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Otoro Travel Club" />
+<meta property="og:description" content="By invitation." />
+<meta property="og:image" content="https://otoroclub.com/assets/travel-club/og.jpg" />
+<meta property="og:url" content="https://otoroclub.com/travel-club" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0E1F15" />
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" />
+<script>(function(){var GATE=true;var d=document.documentElement;d.classList.add('tc-js');if(!GATE)return;var ok=false;try{ok=sessionStorage.getItem('otoro.tcOpen')==='1'}catch(e){}if(!ok)d.classList.add('tc-locked')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" />
+<link rel="preload" href="/assets/fonts/TCHamiltonArcScript-Regular.otf" as="font" type="font/otf" crossorigin />
+<link rel="stylesheet" href="/travel-club.css" />
+<script src="/travel-club.js" defer></script>
+
+</head>
+<body class="tc" id="top">
+<!-- Otoro Travel Club, pitch build. Copy is a draft for Kevin's approval.
+     The access phrase is a browser-side check: theater, not security. Everything
+     in this file is public, so it holds no place, venue, date or price.
+     The gate switch is GATE in the inline head script above.
+
+     PHOTO SLOTS (all Otoro's own; swap in scouting photos later):
+       hero, slow ......... /assets/travel-club/tc-01.jpg
+       hero, late ......... /assets/travel-club/tc-02.jpg
+       story, left edge ... /assets/travel-club/tc-04.jpg
+       story, right edge .. /assets/travel-club/tc-03.jpg
+       day 01 ............. /assets/travel-club/tc-05.jpg
+       day 02, slow ....... /assets/travel-club/tc-06.jpg
+       day 02, late ....... /assets/travel-club/tc-07.jpg
+       day 03 ............. /assets/travel-club/tc-08.jpg
+       stop 01 ............ /assets/travel-club/tc-12.jpg
+       stop 02 ............ /assets/travel-club/tc-13.jpg
+       stop 03 ............ /assets/travel-club/tc-14.jpg
+       stop 05 ............ /assets/travel-club/tc-10.jpg
+       stop 06, slow ...... /assets/travel-club/tc-09.jpg
+       the table, loop .... /assets/travel-club/tc-loop.mp4 (poster tc-loop.jpg)
+       tour party, wide ... /assets/travel-club/tc-11.jpg
+       tour manager ....... /assets/travel-club/tour-manager.jpg
+       closing corners .... tc-04, tc-12, tc-10, tc-14 (small versions, -s.jpg)
+-->
+
+<!-- ===================== THE DOORS ===================== -->
+<div class="tc-doors" id="tcDoors" role="dialog" aria-modal="true" aria-labelledby="tcDoorsH">
+  <img class="tc-doors-bg" src="/assets/travel-club/tc-01.jpg" alt="" />
+  <div class="tc-doors-scene" id="tcScene" aria-hidden="true">
+    <div class="tc-light"></div>
+    <div class="tc-leaf tc-leaf--l"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tc-leaf tc-leaf--r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="tc-seam-mark" src="/assets/travel-club/mark.png" alt="" width="240" height="136" />
+  </div>
+  <form class="tc-gate" id="tcGate" autocomplete="off" novalidate>
+    <h2 class="tc-sr" id="tcDoorsH">Otoro Travel Club, Tour No. 01</h2>
+    <label class="tc-label" for="tcPhrase">Access phrase</label>
+    <div class="tc-gate-row">
+      <input id="tcPhrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="tcGateMsg" />
+      <button type="submit" class="tc-btn tc-btn--gold">Enter</button>
+    </div>
+    <p class="tc-gate-msg" id="tcGateMsg" role="status" aria-live="assertive"></p>
+    <p class="tc-gate-ask">No phrase? <a href="mailto:reservations@otoroclub.com?subject=Otoro%20Travel%20Club%3A%20phrase">Ask for one.</a></p>
+  </form>
+</div>
+
+<a class="tc-skip" href="#main">Skip to the page</a>
+<div class="tc-progress" aria-hidden="true"><i id="tcProgress"></i></div>
+<div class="tc-ring" id="tcRing" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="tc-head" id="tcHead">
+  <nav class="tc-nav" aria-label="On this page">
+    <ul class="tc-nav-l">
+      <li><a href="#weekend-days">The itinerary</a></li>
+      <li><a href="#table">The table</a></li>
+    </ul>
+    <a class="tc-logo" href="#top"><img src="/assets/brand-2027/logo-on-green.png" alt="Otoro Club" width="1053" height="252" /></a>
+    <ul class="tc-nav-r">
+      <li><a href="#company">The tour party</a></li>
+      <li><a href="#build">Request an invitation</a></li>
+    </ul>
+    <button type="button" class="tc-burger" id="tcBurger" aria-expanded="false" aria-controls="tcMenu"><span class="tc-sr">Menu</span><i></i><i></i></button>
+  </nav>
+  <div class="tc-menu" id="tcMenu" hidden>
+    <a href="#weekend-days">The itinerary</a>
+    <a href="#table">The table</a>
+    <a href="#company">The tour party</a>
+    <a href="#build">Request an invitation</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== 1. HERO ===================== -->
+  <section class="tc-hero" id="tcHero" aria-labelledby="tcTitle">
+    <div class="tc-hero-media" aria-hidden="true">
+      <img class="tc-pace-img" data-pace-img="slow" src="/assets/travel-club/tc-01.jpg" alt="" fetchpriority="high" />
+      <img class="tc-pace-img" data-pace-img="late" src="/assets/travel-club/tc-02.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="tc-frame" aria-hidden="true"></div>
+    <div class="tc-hero-in">
+      <p class="tc-label tc-label--gold">Otoro Travel Club &middot; Tour No.&nbsp;01</p>
+      <h1 class="tc-script" id="tcTitle" tabindex="-1">Say nothing.</h1>
+      <p class="tc-hero-sub">A food tour, south of the border.</p>
+      <div class="tc-switch-wrap">
+        <p class="tc-label" id="tcSwitchL">Choose your tour</p>
+        <div class="tc-switch" role="group" aria-labelledby="tcSwitchL">
+          <button type="button" data-pace="slow" aria-pressed="true">Slow</button>
+          <button type="button" data-pace="late" aria-pressed="false">Late</button>
+        </div>
+      </div>
+    </div>
+    <a class="tc-cue" href="#story"><span>Come along</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- ===================== 2. THE TOUR ===================== -->
+  <section class="tc-story tc-sec" id="story" aria-labelledby="storyH">
+    <img class="tc-edge tc-edge--l" src="/assets/travel-club/tc-04.jpg" alt="Raw bluefin, close up, the fat running through it in white lines." loading="lazy" />
+    <img class="tc-edge tc-edge--r" src="/assets/travel-club/tc-03.jpg" alt="Two hands holding a slab of bluefin over the board." loading="lazy" />
+    <div class="tc-story-in tc-rv">
+      <p class="tc-label tc-label--gold">Tour No. 01</p>
+      <h2 class="tc-h" id="storyH">A food tour<br /><em>we are not posting about.</em></h2>
+      <p class="tc-p">A small group. Two nights, south of the border. We eat bluefin close to where it is raised, at tables we picked ourselves. Your tour manager handles the rest. That is most of what we can say.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 3. THE ITINERARY ===================== -->
+  <section class="tc-days tc-sec" id="weekend-days" aria-labelledby="daysH">
+    <div class="tc-days-media" aria-hidden="true">
+      <img class="tc-slide-img is-on" data-slide="0" src="/assets/travel-club/tc-05.jpg" alt="" loading="lazy" />
+      <img class="tc-slide-img" data-slide="1" data-pace-show="slow" src="/assets/travel-club/tc-06.jpg" alt="" loading="lazy" />
+      <img class="tc-slide-img" data-slide="1" data-pace-show="late" src="/assets/travel-club/tc-07.jpg" alt="" loading="lazy" />
+      <img class="tc-slide-img" data-slide="2" src="/assets/travel-club/tc-08.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="tc-days-top tc-rv">
+      <p class="tc-label tc-label--gold">The itinerary &middot; three days, two nights</p>
+      <h2 class="tc-h" id="daysH">You get the itinerary.<br /><em>The stops, on the way.</em></h2>
+      <div class="tc-tabs" role="tablist" aria-label="Days">
+        <button type="button" role="tab" id="tcTab0" aria-controls="tcDay0" aria-selected="true">Day 01 &middot; Friday</button>
+        <button type="button" role="tab" id="tcTab1" aria-controls="tcDay1" aria-selected="false" tabindex="-1">Day 02 &middot; Saturday</button>
+        <button type="button" role="tab" id="tcTab2" aria-controls="tcDay2" aria-selected="false" tabindex="-1">Day 03 &middot; Sunday</button>
+      </div>
+    </div>
+
+    <div class="tc-day is-on" role="tabpanel" id="tcDay0" aria-labelledby="tcTab0">
+      <p class="tc-label tc-label--gold">Day 01</p>
+      <h3 class="tc-day-t">Cross, then eat</h3>
+      <p class="tc-p">We meet at the border at noon. Tacos before anyone checks a phone. Dinner after dark.</p>
+      <ul class="tc-tags"><li>Border at noon</li><li>Tacos</li><li>Dinner</li></ul>
+    </div>
+    <div class="tc-day" role="tabpanel" id="tcDay1" aria-labelledby="tcTab1" hidden>
+      <p class="tc-label tc-label--gold">Day 02</p>
+      <div data-pace-show="slow">
+        <h3 class="tc-day-t">The water, then the table</h3>
+        <p class="tc-p">A morning on the water, if the sea allows. A long lunch. A longer dinner. Bed when you like.</p>
+        <ul class="tc-tags"><li>The water</li><li>Long lunch</li><li>Dinner</li></ul>
+      </div>
+      <div data-pace-show="late">
+        <h3 class="tc-day-t">The water, then the night</h3>
+        <p class="tc-p">A morning on the water, if the sea allows. Dinner. Then a room we will not name.</p>
+        <ul class="tc-tags"><li>The water</li><li>Dinner</li><li>Out late</li></ul>
+      </div>
+    </div>
+    <div class="tc-day" role="tabpanel" id="tcDay2" aria-labelledby="tcTab2" hidden>
+      <p class="tc-label tc-label--gold">Day 03</p>
+      <h3 class="tc-day-t">Nobody rushes</h3>
+      <p class="tc-p">Breakfast, one last lunch, and home before dinner.</p>
+      <ul class="tc-tags"><li>Breakfast</li><li>Last lunch</li><li>Home</li></ul>
+    </div>
+
+    <button type="button" class="tc-arrow tc-arrow--prev" data-step="-1"><span class="tc-sr">Previous day</span></button>
+    <button type="button" class="tc-arrow tc-arrow--next" data-step="1"><span class="tc-sr">Next day</span></button>
+    <div class="tc-days-foot">
+      <button type="button" class="tc-pause" id="tcDaysPause" aria-pressed="false">Pause</button>
+      <p class="tc-count" aria-hidden="true"><span id="tcDayN">01</span> / 03</p>
+    </div>
+  </section>
+
+  <!-- ===================== 4. THE STOPS ===================== -->
+  <section class="tc-stops tc-sec" id="stops" aria-labelledby="stopsH">
+    <div class="tc-stops-pin">
+      <div class="tc-stops-top tc-rv">
+        <p class="tc-label tc-label--gold">On the record</p>
+        <h2 class="tc-h" id="stopsH">Six stops.<br /><em><span data-pace-show="slow">One</span><span data-pace-show="late">Two</span> of them sealed.</em></h2>
+      </div>
+      <div class="tc-strip-wrap">
+        <ol class="tc-strip" id="tcStrip">
+          <li class="tc-card">
+            <div class="tc-card-img"><img src="/assets/travel-club/tc-12-s.jpg" alt="Chopsticks lifting bluefin off a platter." loading="lazy" /></div>
+            <p class="tc-card-n">Stop 01 / 06</p><h3 class="tc-card-t">The crossing</h3><p class="tc-card-d">On foot, together. Pack light.</p>
+          </li>
+          <li class="tc-card">
+            <div class="tc-card-img"><img src="/assets/travel-club/tc-13-s.jpg" alt="A gloved hand holding a plate of fish and rice." loading="lazy" /></div>
+            <p class="tc-card-n">Stop 02 / 06</p><h3 class="tc-card-t">The first stop</h3><p class="tc-card-d">It involves a tortilla.</p>
+          </li>
+          <li class="tc-card">
+            <div class="tc-card-img"><img src="/assets/travel-club/tc-14-s.jpg" alt="A side of bluefin, just opened." loading="lazy" /></div>
+            <p class="tc-card-n">Stop 03 / 06</p><h3 class="tc-card-t">The water</h3><p class="tc-card-d">A boat, if the sea and the season agree.</p>
+          </li>
+          <li class="tc-card tc-card--sealed">
+            <div class="tc-card-img"><span class="tc-seal" aria-hidden="true"><img src="/assets/travel-club/mark.png" alt="" width="240" height="136" /><b>Sealed</b></span></div>
+            <p class="tc-card-n">Stop 04 / 06</p><h3 class="tc-card-t">Sealed</h3><p class="tc-card-d">Ask us on the call.</p>
+          </li>
+          <li class="tc-card">
+            <div class="tc-card-img"><img src="/assets/travel-club/tc-10-s.jpg" alt="Bluefin cut and laid back on its own frame, flowers around it." loading="lazy" /></div>
+            <p class="tc-card-n">Stop 05 / 06</p><h3 class="tc-card-t">The long table</h3><p class="tc-card-d">Everyone sits. Nobody orders.</p>
+          </li>
+          <li class="tc-card" data-pace-show="slow">
+            <div class="tc-card-img"><img src="/assets/travel-club/tc-09-s.jpg" alt="A glass and a small plate, low light." loading="lazy" /></div>
+            <p class="tc-card-n">Stop 06 / 06</p><h3 class="tc-card-t">The quiet glass</h3><p class="tc-card-d">Wine, a small room, good chairs.</p>
+          </li>
+          <li class="tc-card tc-card--sealed" data-pace-show="late">
+            <div class="tc-card-img"><span class="tc-seal" aria-hidden="true"><img src="/assets/travel-club/mark.png" alt="" width="240" height="136" /><b>Sealed</b></span></div>
+            <p class="tc-card-n">Stop 06 / 06</p><h3 class="tc-card-t">Sealed</h3><p class="tc-card-d">Wear the other shoes.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. THE TABLE ===================== -->
+  <section class="tc-table tc-sec" id="table" aria-labelledby="tableH">
+    <div class="tc-table-media">
+      <video id="tcVideo" muted loop playsinline preload="none" poster="/assets/travel-club/tc-loop.jpg" aria-hidden="true">
+        <source src="/assets/travel-club/tc-loop.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="tc-table-panel">
+      <p class="tc-label tc-label--gold">What we came for</p>
+      <h2 class="tc-sr" id="tableH">The table</h2>
+      <div class="tc-venues" id="tcVenues" aria-live="off">
+        <div class="tc-venue is-on"><p class="tc-venue-n">01 / 03</p><h3 class="tc-venue-t">The counter</h3><p class="tc-p">A few seats, one chef, and fish that did not travel far.</p></div>
+        <div class="tc-venue"><p class="tc-venue-n">02 / 03</p><h3 class="tc-venue-t">The fire</h3><p class="tc-p">Baja cooking over wood, with bluefin on the menu.</p></div>
+        <div class="tc-venue"><p class="tc-venue-n">03 / 03</p><h3 class="tc-venue-t">The house table</h3><p class="tc-p">One long dinner with the whole group, cooked by people who live there.</p></div>
+      </div>
+      <div class="tc-venue-ctl">
+        <button type="button" class="tc-dot is-on" data-v="0"><span class="tc-sr">The counter</span></button>
+        <button type="button" class="tc-dot" data-v="1"><span class="tc-sr">The fire</span></button>
+        <button type="button" class="tc-dot" data-v="2"><span class="tc-sr">The house table</span></button>
+        <button type="button" class="tc-pause" id="tcVenuePause" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. THE TOUR PARTY ===================== -->
+  <section class="tc-company tc-sec" id="company" aria-labelledby="companyH">
+    <figure class="tc-wide tc-rv"><img src="/assets/travel-club/tc-11.jpg" alt="A long board of sliced bluefin, laid out for the table." loading="lazy" /></figure>
+    <div class="tc-company-in tc-rv">
+      <p class="tc-label tc-label--gold">The tour party</p>
+      <h2 class="tc-h" id="companyH">Small enough<br /><em>for one table.</em></h2>
+      <p class="tc-p">We talk to everyone before we say yes. Ten minutes, the same questions for each person. We are looking for people who show up on time, come hungry, and are good to sit next to.</p>
+      <hr class="tc-rule" />
+      <div class="tc-company-grid">
+        <div class="tc-glance">
+          <p class="tc-glance-h"><em>At a glance</em></p>
+          <ul>
+            <li><span data-seats>8</span> seats on Tour No. 01</li>
+            <li>Two nights, three days</li>
+            <li>Valid passport required</li>
+            <li>Hosted by Otoro Club</li>
+            <li>Tour manager: Paige Roberts</li>
+          </ul>
+        </div>
+        <div class="tc-tm">
+          <img class="tc-tm-img" src="/assets/travel-club/tour-manager.jpg" alt="Paige Roberts, smiling, in warm evening light." width="320" height="320" loading="lazy" />
+          <div>
+            <p class="tc-label tc-label--gold">Your tour manager</p>
+            <p class="tc-tm-name">Paige Roberts</p>
+            <p class="tc-p tc-p--sm">Six years of full-time travel and several working in tourism. Paige plans the route, the rooms and the timing, and gets the group from one table to the next.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. BUILD YOUR TOUR ===================== -->
+  <section class="tc-build tc-light-sec" id="build" aria-labelledby="buildH">
+    <div class="tc-build-top tc-rv">
+      <p class="tc-label">By invitation</p>
+      <h2 class="tc-h" id="buildH">Build<br /><em>your tour.</em></h2>
+      <p class="tc-p">Tell us how you travel. There are no wrong answers, and no prices yet.</p>
+    </div>
+    <form class="bld-app" id="weekend" onsubmit="return false" novalidate>
+      <div class="bld-steps">
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">01</span> Who is coming</legend>
+          <div class="bld-opts bld-opts--3">
+            <label class="bld-opt"><input type="radio" name="party" value="two" data-label="Two of us"><span class="bld-card"><span class="bld-t">Two of us</span><span class="bld-d">One room, one bed, two seats at the table.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="party" value="solo" data-label="On my own"><span class="bld-card"><span class="bld-t">On my own</span><span class="bld-d">You will know everyone by the first dinner.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="party" value="table" data-label="A full table"><span class="bld-card"><span class="bld-t">A full table</span><span class="bld-d">You bring the people. We take the whole tour for them.</span></span></label>
+          </div>
+          <fieldset class="bld-follow" id="tcRoom" hidden>
+            <legend class="tc-sr">Your room</legend>
+            <div class="bld-opts bld-opts--2">
+              <label class="bld-opt bld-opt--sm"><input type="radio" name="room" value="A room to myself" data-label="A room to myself"><span class="bld-card"><span class="bld-t">A room to myself</span></span></label>
+              <label class="bld-opt bld-opt--sm"><input type="radio" name="room" value="Happy to share" data-label="Happy to share"><span class="bld-card"><span class="bld-t">Happy to share</span></span></label>
+            </div>
+          </fieldset>
+          <div class="bld-follow" id="tcCount" hidden>
+            <label class="tc-label" for="tcCountIn">How many of you</label>
+            <div class="tc-stepper">
+              <button type="button" data-n="-1"><span aria-hidden="true">&minus;</span><span class="tc-sr">One fewer</span></button>
+              <input id="tcCountIn" name="count" type="number" min="6" max="16" value="8" inputmode="numeric" />
+              <button type="button" data-n="1"><span aria-hidden="true">+</span><span class="tc-sr">One more</span></button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">02</span> The pace</legend>
+          <div class="bld-opts bld-opts--2">
+            <label class="bld-opt"><input type="radio" name="pace" value="slow" data-label="Slow"><span class="bld-card"><span class="bld-t">Slow</span><span class="bld-d">Long lunches, good wine, an early night if you want it.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="pace" value="late" data-label="Late"><span class="bld-card"><span class="bld-t">Late</span><span class="bld-d">Dinner first. Then we go out.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">03</span> The water</legend>
+          <div class="bld-opts bld-opts--2">
+            <label class="bld-opt"><input type="radio" name="water" value="out" data-label="Take me out"><span class="bld-card"><span class="bld-t">Take me out</span><span class="bld-d">A boat, and the bluefin where they are raised, if we can arrange it for your tour.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="water" value="land" data-label="Keep me on land"><span class="bld-card"><span class="bld-t">Keep me on land</span><span class="bld-d">Same fish. You meet it at dinner.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">04</span> The stay</legend>
+          <div class="bld-opts bld-opts--3">
+            <label class="bld-opt"><input type="radio" name="stay" value="house" data-label="One house"><span class="bld-card"><span class="bld-t">One house</span><span class="bld-d">Your own room, a shared table, doors open.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="stay" value="hotel" data-label="A small hotel"><span class="bld-card"><span class="bld-t">A small hotel</span><span class="bld-d">A front desk, and quiet when you want it.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="stay" value="choose" data-label="You choose"><span class="bld-card"><span class="bld-t">You choose</span><span class="bld-d">We know a few places.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">05</span> The glass</legend>
+          <div class="bld-opts bld-opts--2">
+            <label class="bld-opt"><input type="radio" name="glass" value="pour" data-label="Pour for me"><span class="bld-card"><span class="bld-t">Pour for me</span><span class="bld-d">Add the drinks package.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="glass" value="none" data-label="Nothing for me"><span class="bld-card"><span class="bld-t">Nothing for me</span><span class="bld-d">No alcohol. You do not cover anyone else&rsquo;s.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">06</span> The crossing</legend>
+          <div class="bld-opts bld-opts--2">
+            <label class="bld-opt"><input type="radio" name="crossing" value="group" data-label="With the group"><span class="bld-card"><span class="bld-t">With the group</span><span class="bld-d">We walk across together.</span></span></label>
+            <label class="bld-opt"><input type="radio" name="crossing" value="solo" data-label="On my own"><span class="bld-card"><span class="bld-t">On my own</span><span class="bld-d">Meet us on the other side.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bld-step">
+          <legend><span class="bld-n">07</span> Before we write back</legend>
+          <div class="tc-fields">
+            <div class="tc-field"><label class="tc-label" for="tcName">First name</label><input id="tcName" name="name" type="text" maxlength="60" autocomplete="given-name" /></div>
+            <fieldset class="tc-field tc-field--pick"><legend class="tc-label">Valid passport</legend>
+              <div class="tc-pick"><label><input type="radio" name="passport" value="Yes" /><span>Yes</span></label><label><input type="radio" name="passport" value="Not yet" /><span>Not yet</span></label></div>
+            </fieldset>
+            <fieldset class="tc-field tc-field--pick"><legend class="tc-label">Raw fish</legend>
+              <div class="tc-pick"><label><input type="radio" name="raw" value="Happily" /><span>Happily</span></label><label><input type="radio" name="raw" value="Cooked, please" /><span>Cooked, please</span></label></div>
+            </fieldset>
+            <div class="tc-field tc-field--wide"><label class="tc-label" for="tcWhy">Why do you want to come?</label><textarea id="tcWhy" name="why" maxlength="280" rows="3" aria-describedby="tcWhyN"></textarea><p class="tc-count-n" id="tcWhyN">0 / 280</p></div>
+          </div>
+          <p class="bld-hint">We ask about allergies on the call.</p>
+        </fieldset>
+      </div>
+
+      <aside class="bld-sum" id="tcFile" aria-labelledby="tcFileH">
+        <div class="tc-file-head"><p class="bld-sum-label" id="tcFileH">Your tour file</p><p class="tc-status" id="tcStatus" aria-live="polite">Sealed</p></div>
+        <div class="bld-stats">
+          <div class="bld-stat bld-stat--wide"><span class="bld-v">3 days</span><span class="bld-k">Tour No. 01</span></div>
+          <div class="bld-stat"><span class="bld-v">2</span><span class="bld-k">nights</span></div>
+          <div class="bld-stat"><span class="bld-v" id="tcSeats" data-seats>8</span><span class="bld-k">at the table</span></div>
+        </div>
+        <dl class="tc-rows" id="tcRows">
+          <div data-row="party"><dt>Party</dt><dd><span class="tc-bar" aria-hidden="true"></span><span class="tc-val"></span><span class="tc-sr tc-pending">Not chosen yet</span></dd></div>
+          <div data-row="pace"><dt>Pace</dt><dd><span class="tc-bar" aria-hidden="true"></span><span class="tc-val"></span><span class="tc-sr tc-pending">Not chosen yet</span></dd></div>
+          <div data-row="water"><dt>Water</dt><dd><span class="tc-bar" aria-hidden="true"></span><span class="tc-val"></span><span class="tc-sr tc-pending">Not chosen yet</span></dd></div>
+          <div data-row="stay"><dt>Stay</dt><dd><span class="tc-bar" aria-hidden="true"></span><span class="tc-val"></span><span class="tc-sr tc-pending">Not chosen yet</span></dd></div>
+          <div data-row="glass"><dt>Glass</dt><dd><span class="tc-bar" aria-hidden="true"></span><span class="tc-val"></span><span class="tc-sr tc-pending">Not chosen yet</span></dd></div>
+          <div data-row="crossing"><dt>Crossing</dt><dd><span class="tc-bar" aria-hidden="true"></span><span class="tc-val"></span><span class="tc-sr tc-pending">Not chosen yet</span></dd></div>
+        </dl>
+        <p class="bld-sum-label tc-outline-label">The itinerary</p>
+        <ol class="tc-outline" id="tcOutline">
+          <li><span class="tc-o-day">Day 01</span><span class="tc-o-line" id="tcO1"></span></li>
+          <li><span class="tc-o-day">Day 02</span><span class="tc-o-line" id="tcO2"></span></li>
+          <li><span class="tc-o-day">Day 03</span><span class="tc-o-line">Breakfast. Last lunch. Home before dinner.</span></li>
+        </ol>
+        <p class="bld-note">An outline, not a promise. The final plan depends on the season, the sea and the group.</p>
+        <a class="tc-btn tc-btn--paper" id="tcSend" href="mailto:reservations@otoroclub.com?subject=Otoro%20Travel%20Club%3A%20invitation%20request">Request an invitation</a>
+        <p class="tc-mail">reservations@otoroclub.com</p>
+        <p class="tc-sent" id="tcSent" role="status" aria-live="polite"></p>
+      </aside>
+    </form>
+    <a class="tc-bar-mob" id="tcBarMob" href="#tcFile" aria-hidden="true" tabindex="-1">
+      <span>Your tour file &middot; <b id="tcBarStatus">Sealed</b></span><span>See it <span aria-hidden="true">&darr;</span></span>
+    </a>
+  </section>
+
+  <!-- ===================== 8. BETWEEN US ===================== -->
+  <section class="tc-close tc-light-sec" aria-labelledby="closeH">
+    <img class="tc-corner tc-corner--a" src="/assets/travel-club/tc-04-s.jpg" alt="" loading="lazy" />
+    <img class="tc-corner tc-corner--b" src="/assets/travel-club/tc-12-s.jpg" alt="" loading="lazy" />
+    <img class="tc-corner tc-corner--c" src="/assets/travel-club/tc-10-s.jpg" alt="" loading="lazy" />
+    <img class="tc-corner tc-corner--d" src="/assets/travel-club/tc-14-s.jpg" alt="" loading="lazy" />
+    <div class="tc-close-in tc-rv">
+      <h2 class="tc-h tc-h--xl" id="closeH">Keep it<br />between<br /><em>us.</em></h2>
+      <p class="tc-p">If you know someone who should come on tour, tell them in person.</p>
+      <a class="tc-btn tc-btn--ink" href="#build">Request an invitation</a>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="tc-foot">
+  <div class="tc-foot-top">
+    <div class="tc-foot-sign">
+      <p class="tc-label tc-label--gold">Stay quiet</p>
+      <p class="tc-h tc-h--foot">Word goes out<br /><em>once.</em></p>
+      <p class="tc-p tc-p--sm">We write when there is a tour to fill.</p>
+      <a class="tc-link" href="mailto:reservations@otoroclub.com?subject=Otoro%20Travel%20Club%3A%20tell%20me">Ask to be told</a>
+    </div>
+    <nav class="tc-foot-cols" aria-label="Footer">
+      <ul>
+        <li><a href="#weekend-days">The itinerary</a></li>
+        <li><a href="#table">The table</a></li>
+        <li><a href="#company">The tour party</a></li>
+        <li><a href="#build">Request an invitation</a></li>
+      </ul>
+      <ul>
+        <li><a href="/">Otoro Club</a></li>
+        <li><a href="/legal/privacy">Privacy</a></li>
+        <li><a href="/legal/food-safety-allergens">Food safety &amp; allergens</a></li>
+        <li><a href="https://www.instagram.com/otoroclub/" rel="noopener">@otoroclub</a></li>
+      </ul>
+    </nav>
+    <dl class="tc-facts">
+      <div><dt>Local time, south</dt><dd id="tcClock">&nbsp;</dd></div>
+      <div><dt>Tour</dt><dd>No. 01</dd></div>
+      <div><dt>Status</dt><dd>Not announced</dd></div>
+    </dl>
+  </div>
+  <!-- Seller-of-travel registration: if one is required, Kevin supplies the number
+       and it goes in this element before the page is public. Do not invent one. -->
+  <p class="tc-reg" id="tcSellerRegistration" hidden></p>
+  <p class="tc-small">Requesting an invitation is free and does not hold a seat. Before anyone pays, we send the destination, the full price, what is included, the refund terms and the current U.S. travel advisory in writing. Trips serve raw seafood. Consuming raw or undercooked seafood may increase your risk of foodborne illness, especially if you have certain medical conditions.</p>
+  <p class="tc-wordmark" aria-hidden="true">Otoro</p>
+</footer>
+<!-- ===================== COOKIE CONSENT (§7) =====================
+     Cream strip, bottom, above the mobile CTA. Choice persists in
+     localStorage (otoro.cookieConsent); analytics load only after Accept.
+     Hidden by default; script.js reveals it when no choice is stored. -->
+<div class="cookiebar" id="cookiebar" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
+  <p class="cookiebar-text">We use a small set of cookies to understand how the site is used. You can decline non-essential cookies, manage them, or accept.</p>
+  <div class="cookiebar-actions">
+    <button type="button" class="btn btn--sm btn--quiet" data-cookie="decline">Decline</button>
+    <a class="btn btn--sm btn--quiet" href="/legal/cookies" data-cookie="manage">Manage</a>
+    <button type="button" class="btn btn--sm" data-cookie="accept">Accept</button>
+  </div>
+</div>
+
+</body>
+</html>
