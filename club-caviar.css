@@ -75,7 +75,6 @@ html { overflow-x: clip; background: #07080A; -webkit-text-size-adjust: 100%; }
 
 .cc-by img { display: block; width: auto; height: 34px; }
 .cc-foot-logo { display: inline-flex; flex-direction: column; align-items: center; gap: 22px; margin-bottom: 44px; text-decoration: none; }
-.cc-foot-crest { display: block; width: auto; height: 132px; }
 .cc-foot-word { display: block; width: auto; height: 72px; }
 .cc-foot-logo span { padding: 15px 20px; border: 1px solid var(--cc-gold); font: 400 13px/1 var(--mono); text-transform: uppercase; }
 .cc-foot-logo:hover span { background: var(--cc-pearl); border-color: var(--cc-pearl); color: var(--cc-ink); }
